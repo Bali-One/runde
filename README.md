@@ -1,8 +1,8 @@
-# Spieleabend: Mau-Mau, Werwolf, Imposter, Spion, Wer bin ich?, Zeichnen
+# Runde: Mau-Mau, Werwolf, Imposter, Spion, Wer bin ich?, Zeichnen
 
 Der Fernseher oder PC ist der Tisch, die Karten hat jeder auf seinem Handy.
 
-- Öffnen: https://bali-one.github.io/mau-mau (Fernseher oder Handy wählen)
+- Öffnen: https://bali-one.github.io/runde (Fernseher oder Handy wählen)
 - Mitspielen: QR-Code scannen oder die drei Zahlen vom Tisch eingeben
 
 Kamerabilder und Karten laufen direkt zwischen Handy und Tisch und werden nicht gespeichert.
