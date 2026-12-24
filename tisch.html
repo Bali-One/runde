@@ -40,17 +40,18 @@ body.lobby #lobby{display:block}body.lobby #spielt{display:none}
 #lobby .code{font:400 84px/1 'Yeseva One',serif;color:#f1c766;letter-spacing:.08em;margin-top:22px}
 #qr{position:absolute;right:196px;top:262px;width:430px;height:430px;background:#fffaf0;border-radius:30px;padding:30px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
 #qr path{fill:#3b1018}#adr{position:absolute;right:136px;top:712px;width:550px;text-align:center;font-size:25px;color:#ffdfa0}
+#qk{position:absolute;left:18px;top:18px;width:218px;z-index:30;background:#fffaf0;border-radius:18px;padding:16px 16px 6px;color:#3b1018;text-align:center;font:400 34px/1.2 'Yeseva One',serif;letter-spacing:.06em;box-shadow:0 8px 22px rgba(0,0,0,.45)}#qk path{fill:#3b1018}#qk svg{height:186px}body.lobby #qk{display:none}
 #kn{position:absolute;left:216px;top:836px;display:flex;gap:18px}#kn button{font-size:32px;font-weight:900;background:#54101f;box-shadow:inset 0 0 0 3px #e8b44c;border-radius:42px;padding:17px 34px;cursor:pointer}#kn button.f{background:#e8b44c;color:#3b1018;transform:scale(1.060)}#kn button.aus{opacity:.45}
 #facher{position:absolute;left:830px;top:120px;width:10px;height:10px}
 /* Sieger */
-#sieg{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(42,15,24,.84);width:1340px}#sieg.an{display:flex}#sieg h2{font-size:130px;color:#f1c766;line-height:1.05;text-align:center;padding:0 80px}#sieg p{font-size:38px;margin-top:20px}#sieg button{margin-top:44px;font-size:34px;font-weight:900;background:#e8b44c;color:#3b1018;border-radius:42px;padding:18px 44px}
+#sieg{position:absolute;inset:0;z-index:25;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(42,15,24,.84);width:1340px}#sieg.an{display:flex}#sieg h2{font-size:130px;color:#f1c766;line-height:1.05;text-align:center;padding:0 80px}#sieg p{font-size:38px;margin-top:20px}#sieg button{margin-top:44px;font-size:34px;font-weight:900;background:#e8b44c;color:#3b1018;border-radius:42px;padding:18px 44px}
 #kf{position:absolute;inset:0;z-index:45;pointer-events:none}
 #fehler{position:absolute;left:50%;top:24px;transform:translateX(-50%);z-index:90;background:#fffaf0;color:#7a1d32;font-size:28px;padding:14px 30px;border-radius:30px;display:none;max-width:1300px;text-align:center}
 </style></head><body class="lobby"><div id="b">
 <div id="t"><div id="holz"></div><div id="filz"></div>
 <div id="spielt"><div id="titel" class="gross">Mau-Mau</div><div id="stapel"></div><div id="ablage"></div><div id="rest"></div><div id="strafe" class="gross"></div><div id="wunsch"></div><div id="wer" class="gross"></div><div id="info"></div></div>
 <div id="lobby"><h1>Mau-<br>Mau</h1><div class="ein">Scannt den Code mit der Handy-Kamera und setzt euch an den Tisch.<div class="code" id="code"></div></div><div id="qr"></div><div id="adr"></div><div id="kn"><button data-a="start">Karten geben</button><button data-a="plus">Computer dazu</button><button data-a="minus">Computer weg</button></div></div></div>
-<div id="r"></div><div id="sieg"><h2></h2><p></p><button>Noch eine Runde</button></div><canvas id="kf" width="960" height="540"></canvas><div id="fehler"></div></div>
+<div id="qk"></div><div id="r"></div><div id="sieg"><h2></h2><p></p><button>Noch eine Runde</button></div><canvas id="kf" width="960" height="540"></canvas><div id="fehler"></div></div>
 <script src="lib/peerjs.min.js"></script><script src="lib/qrcode.js"></script><script src="regeln.js"></script><script src="karten.js"></script><script src="netz.js"></script>
 <script>
 (function(){
@@ -112,7 +113,7 @@ function verbinde(){if(!window.RTCPeerConnection){hinweis('Dieses Gerät kann ke
   peer.on('disconnected',function(){setTimeout(function(){if(!peer.destroyed)peer.reconnect();},1500);});
   peer.on('error',function(e){if(e.type==='unavailable-id'){code='';peer.destroy();setTimeout(verbinde,400);}else if(e.type!=='peer-unavailable'&&e.type!=='webrtc'&&!peer.open)hinweis('Keine Verbindung zum Vermittler. Neuer Versuch …',true),setTimeout(function(){if(peer.disconnected&&!peer.destroyed)peer.reconnect();else if(peer.destroyed)verbinde();},4000);});}
 var warte={};function bild(a,st){a.st=st||a.st;var id=W[a.peer];delete warte[a.peer];if(id){V[id]=a.st;mal();}}
-function einladung(){var u=new URL('./',location.href);u.search=location.search;u.hash=code;$('code').textContent=code;$('adr').textContent=u.host+u.pathname.replace(/\/$/,'');var q=qrcode(0,'M');q.addData(u.href);q.make();var n=q.getModuleCount(),d='';for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x))d+='M'+x+' '+y+'h1v1h-1z';$('qr').innerHTML='<svg viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges"><path d="'+d+'"/></svg>';}
+function einladung(){var u=new URL('./',location.href);u.search=location.search;u.hash=code;$('code').textContent=code;$('adr').textContent=u.host+u.pathname.replace(/\/$/,'');var q=qrcode(0,'M');q.addData(u.href);q.make();var n=q.getModuleCount(),d='';for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x))d+='M'+x+' '+y+'h1v1h-1z';$('qr').innerHTML='<svg viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges"><path d="'+d+'"/></svg>';$('qk').innerHTML=$('qr').innerHTML+code;}
 // ---------- Fernbedienung, Controller, Maus ----------
 var fi=0,K=[].slice.call(document.querySelectorAll('#kn button'));
 function knoepfe(){var h=G.spieler.filter(function(s){return s.bot;}).length;K[0].classList.toggle('aus',G.spieler.length<2);K[1].classList.toggle('aus',G.spieler.length>5||h>4);K[2].classList.toggle('aus',!h);K.forEach(function(k,i){k.classList.toggle('f',i===fi);});}
