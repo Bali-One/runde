@@ -47,10 +47,29 @@
     morgen:function(p,t){[392,494,587,784].forEach(function(f,i){ton(p,t+i*.2,'triangle',f,f,.13,.03,.8);});for(var i=0;i<5;i++)ton(p,t+.9+i*.17,'sine',2300+R()*700,3100,.05,.01,.08);},
     abend:function(p,t){[330,262,220].forEach(function(f,i){ton(p,t+i*.32,'triangle',f,f*.99,.16,.05,1.100);});},
     welle:function(p,t){rausch(p,t,'lowpass',400,1700,.7,.5,.7,1.100);},
+    // Katapult
+    katapult:function(p,t){rausch(p,t,'bandpass',500,2600,1.200,.35,.03,.22);ton(p,t,'triangle',160,60,.5,.003,.3);for(var i=0;i<6;i++)ton(p,t+.12+i*.055,'triangle',230-i*18,190-i*18,.16/(i+1),.004,.07);},
+    schrei:function(p,t){[1,2,3].forEach(function(m,i){var o=A.createOscillator(),g=A.createGain(),v=A.createOscillator(),w=A.createGain();o.type='sawtooth';o.frequency.setValueAtTime(360*m,t);o.frequency.linearRampToValueAtTime(620*m,t+.35);o.frequency.linearRampToValueAtTime(300*m,t+1.700);v.frequency.value=11;w.gain.value=26*m;v.connect(w);w.connect(o.frequency);var f=A.createBiquadFilter();f.type='bandpass';f.frequency.value=[850,1250,2600][i];f.Q.value=4;huelle(g,t,.06,.34/(i+1),1.650);o.connect(f);f.connect(g);g.connect(p);o.start(t);v.start(t);o.stop(t+1.800);v.stop(t+1.800);});},
+    uff:function(p,t){ton(p,t,'sawtooth',290+R()*90,120,.16,.01,.2);rausch(p,t,'bandpass',700,400,1.200,.18,.004,.12);},
+    quietsch:function(p,t){ton(p,t,'sine',700+R()*300,1500,.16,.01,.09);ton(p,t+.1,'sine',1400,800,.13,.01,.1);},
+    boing:function(p,t){for(var i=0;i<7;i++)ton(p,t+i*.06,'triangle',170+(i%2)*110+i*14,220+(i%2)*90,.26/(1+i*.4),.004,.07);},
+    matsch:function(p,t){rausch(p,t,'lowpass',1500,220,3,.42,.004,.2);rausch(p,t+.07,'bandpass',900,320,4,.24,.01,.16);},
+    klirr:function(p,t){for(var i=0;i<9;i++)ton(p,t+R()*.22,'triangle',2100+R()*3200,1900+R()*1500,.07,.001,.1);rausch(p,t,'highpass',3200,5200,.7,.2,.001,.16);},
+    gack:function(p,t){[0,.11,.22].forEach(function(d,i){ton(p,t+d,'square',i===2?980:640,i===2?560:480,.08,.006,i===2?.19:.06);});},
+    pups:function(p,t){for(var i=0;i<14;i++)ton(p,t+i*.028+R()*.006,'sawtooth',96+R()*34-i*2,66,.19,.003,.024);rausch(p,t,'lowpass',420,150,2,.2,.01,.42);},
+    nies:function(p,t){rausch(p,t,'bandpass',900,1500,1,.12,.2,.05);rausch(p,t+.27,'highpass',1700,900,.8,.42,.004,.25);ton(p,t+.27,'sawtooth',420,190,.14,.004,.2);},
+    summ:function(p,t){ton(p,t,'sawtooth',210+R()*40,250,.09,.03,.3);ton(p,t,'sawtooth',228,196,.07,.03,.3);},
+    plopp:function(p,t){ton(p,t,'sine',240,900,.3,.004,.07);},
+    spuel:function(p,t){rausch(p,t,'bandpass',500,1700,1,.34,.15,.6);rausch(p,t+.7,'bandpass',1500,260,2.500,.3,.05,.8);},
+    ueberr:function(p,t){[392,370,349,494].forEach(function(f,i){ton(p,t+i*.09,'square',f,f,.08,.005,i===3?.35:.07);});},
+    foto:function(p,t){rausch(p,t,'highpass',2600,3600,1,.22,.001,.03);rausch(p,t+.08,'highpass',2000,2900,1,.2,.001,.05);},
+    trommel:function(p,t){for(var i=0;i<26;i++)rausch(p,t+i*.055,'bandpass',360+R()*60,240,1.500,.07+i*.004,.001,.045);},
+    tata:function(p,t){[523,523,784].forEach(function(f,i){[1,2].forEach(function(m){ton(p,t+[0,.13,.27][i],'sawtooth',f*m,f*m,.09/m,.01,i===2?.6:.09);});});},
+    oje:function(p,t){[311,294,277,247].forEach(function(f,i){ton(p,t+i*.27,'sawtooth',f,i===3?f*.88:f*.985,.13,.03,i===3?.8:.2);});},
     knister:function(p,t){for(var i=0;i<3;i++)rausch(p,t+R()*.5,'highpass',2400+R()*2600,2400,1,.05,.001,.03);}
   };
   // Jedes Geräusch höchstens so oft, dass es bei vielen Kämpfern kein Brei wird
-  var PAUSE={schwert:85,schild:110,bogen:100,huf:260,stapf:300,ramme:190,faellt:140,pick:240,knall:110,stampf:130,hack:120,schlag:120,schatten:500,knister:300,busch:150};
+  var PAUSE={schwert:85,schild:110,bogen:100,huf:260,stapf:300,ramme:190,faellt:140,pick:240,knall:110,stampf:130,hack:120,schlag:120,schatten:500,knister:300,busch:150,uff:260,quietsch:140,klirr:110,matsch:110,gack:200,schrei:900,summ:260};
   function spiel(n,x,laut){if(!A||A.state!=='running'||!L[n])return false;var j=performance.now();if(j-(zu[n]||0)<(PAUSE[n]||60))return false;zu[n]=j;an++;var p=weg(x),g=A.createGain();g.gain.value=laut===undefined?1:laut;g.connect(p);L[n](g,A.currentTime+.005);return true;}
   root.Klang={start:start,spiel:spiel,namen:Object.keys(L),get zahl(){return an;},get da(){return!!A;},roh:L,setz:function(c,g,b){A=c;aus=g;ra=b;}};
 })(window);
