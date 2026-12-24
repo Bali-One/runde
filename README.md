@@ -1,4 +1,4 @@
-# Runde: Mau-Mau, Werwolf, Imposter, Spion, Wer bin ich?, Zeichnen
+# Runde: Mau-Mau, Werwolf, Imposter, Spion, Wer bin ich?, Zeichnen, Buzzer-Quiz, Schätzfragen, Höher oder tiefer, Reaktion, Grimassen, Escape Room, Detektivfall
 
 Der Fernseher oder PC ist der Tisch, die Karten hat jeder auf seinem Handy.
 

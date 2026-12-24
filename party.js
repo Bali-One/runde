@@ -56,5 +56,5 @@
     offen:function(){var t=this,s={},p=this.phase,z=p==='loesung'||p==='ende';this.s.forEach(function(x){s[x.id]={z:x.punkte,m:p==='malen'&&t.hat[x.id]?'hat es!':p==='loesung'&&t.plus[x.id]?'+'+t.plus[x.id]:''};});return{spiel:'malen',dran:this.dran(),maler:this.maler,zug:this.zug,zuege:this.zuege,schild:s,muster:p==='malen'?this.wort.replace(/[^\s-]/g,'_'):null,wort:p==='loesung'?this.wort:null,sieger:p==='ende'?this.sieger:null};},
     sicht:function(id,j){var x=this.finde(id),m=id===this.maler,p=this.phase;if(!x)return null;return this.huelle(id,j,{dran:m&&this.laeuft(),frage:m?p==='waehlen'||p==='malen':p==='malen'&&!this.hat[id],auswahl:m&&p==='waehlen'?this.auswahl:null,wort:m&&p==='malen'?this.wort:null,hat:!!this.hat[id],tipp:this.tipps[id]||null,punkte:x.punkte});}
   });
-  root.Party={WerBin:WerBin,Malen:Malen};if(typeof module!=='undefined')module.exports=root.Party;
+  root.Party={WerBin:WerBin,Malen:Malen,mach:mach,mische:mische,norm:norm};if(typeof module!=='undefined')module.exports=root.Party;
 })(typeof window!=='undefined'?window:globalThis);
