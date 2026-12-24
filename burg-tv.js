@@ -91,11 +91,11 @@
   P.splitter=function(x,y,h,n,f,s,k){for(var i=0;i<n&&this.tl.length<260;i++){var a=Math.random()*6.300,v=s*(.4+Math.random()*.8);this.tl.push({x:x,y:h,z:y,vx:Math.cos(a)*v,vy:s*(.7+Math.random()*1.100),vz:Math.sin(a)*v,g:(k||.6)*(.5+Math.random()*.8),l:.7+Math.random()*.7,f:farb(f[i%f.length])});}};
   P.neuM=function(g,o){var m=new THREE.Mesh(g,this.hell);this.sz.add(m);o.m=m;o.t0=performance.now();this.akt.push(o);return m;};
   P.ring=function(x,y,f,r,d,n){for(var i=0;i<(n||1);i++){var g=new THREE.RingGeometry(.86,1,28);g.rotateX(-Math.PI/2);var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:f,transparent:true,opacity:.8,depthWrite:false}));m.position.set(x,.4,y);m.scale.setScalar(.1);this.sz.add(m);this.akt.push({m:m,t0:performance.now()+i*260,d:d,f:function(m,p){m.visible=p>=0;m.scale.setScalar(Math.max(.1,r*p));m.material.opacity=.8*(1-p);}});}};
-  P.effekt=function(f){var ich=this,x=f.x-50,y=f.y-38,x2=(f.x2||0)-50,y2=(f.y2||0)-38,di=f.t?-1:1,FE=['#ff8a2e','#ffd23d','#fff3d6','#6b5a4a'],ton=this.ton||function(){};
-    if(f.a==='pfeil'){this.akt.push({t0:performance.now(),d:(f.d||.3)*1000,pf:1,x:x,y:y,x2:x2,y2:y2,h:f.h?4.500:1.600});return;}
-    if(f.a==='tot'){this.splitter(x,y,1.200,7,[F[f.t],'#fff3d6','#8a8f96'],4,.55);return;}
-    if(f.a==='puff'||f.a==='bau'){this.splitter(x,y,.8,10,['#e8dcc0','#cbbd9c'],3.500,.7);return;}
-    if(f.a==='funken'){this.splitter(x,y,4,12,['#8fe3ff','#fff'],5,.35);return;}
+  P.effekt=function(f){var ich=this,x=f.x-50,y=f.y-38,x2=(f.x2||0)-50,y2=(f.y2||0)-38,di=f.t?-1:1,FE=['#ff8a2e','#ffd23d','#fff3d6','#6b5a4a'],kl=function(n,v){Klang.spiel(n,x/55,v);},ton=function(n){kl(n);};
+    if(f.a==='pfeil'){kl('bogen',.5);this.akt.push({t0:performance.now(),d:(f.d||.3)*1000,pf:1,x:x,y:y,x2:x2,y2:y2,h:f.h?4.500:1.600});return;}
+    if(f.a==='tot'){kl('faellt',.7);this.splitter(x,y,1.200,7,[F[f.t],'#fff3d6','#8a8f96'],4,.55);return;}
+    if(f.a==='puff'||f.a==='bau'){if(f.a==='bau')kl('hammer',.7);this.splitter(x,y,.8,10,['#e8dcc0','#cbbd9c'],3.500,.7);return;}
+    if(f.a==='funken'){kl('funken');this.splitter(x,y,4,12,['#8fe3ff','#fff'],5,.35);return;}
     if(f.a==='knall'){this.splitter(x,y,1.500,24,FE,9,.9);this.ring(x,y,'#ffd23d',7,500);this.beb=.5;ton('knall');return;}
     if(f.a==='stampf'){this.splitter(x,y,.5,14,['#c9b07a','#a8935c'],6,.7);this.ring(x,y,'#fff3d6',7,450);this.beb=.3;ton('stampf');return;}
     if(f.a==='bruch'){this.splitter(x,y,2,40,[STEIN,STEIND,'#cfc8ba'],9,1.100);this.beb=.8;ton('bruch');return;}
@@ -108,7 +108,7 @@
     if(f.a==='trompete'||f.a==='nebelhorn'){this.ring(x,y,f.a==='trompete'?'#ffd23d':'#cfe0ea',f.a==='trompete'?46:90,1500,4);ton(f.a);return;}
     if(f.a==='tauben'){for(i=0;i<14;i++)(function(i){var a0=i*.45,r=4+i%5*1.700;var m=ich.neuM(ich.geo.taube,{d:f.d*1000,f:function(m,p,ms){var a=a0+ms/900*(i%2?1:-1),e=Math.min(1,p*8),h=7+i%4+Math.sin(ms/130+i)*.4+(1-e)*16+(p>.9?(p-.9)*200:0);m.position.set(x+Math.cos(a)*r,h,y+Math.sin(a)*r*2.200);m.rotation.set(Math.sin(ms/60+i)*.5,-a+(i%2?-1.570:1.570),0);}});m.scale.setScalar(1.500);})(i);ton('tauben');}};
   // ---------- Bildschleife, gut 30 Bilder je Sekunde reichen ----------
-  P.runde=function(){var ich=this;if(!this.lauft)return;requestAnimationFrame(function(){ich.runde();});var j=performance.now();if(!this.da||j-this.zt<27)return;var luecke=j-this.zt;/* Kommt der Fernseher nicht nach, wird das Bild gröber statt ruckelig */if(luecke<400){this.lm=(this.lm||33)*.96+luecke*.04;if(this.lm>47&&++this.ln>70&&(this.gr||0)<2){this.gr=(this.gr||0)+1;this.ln=0;this.lm=33;this.r.setSize([1120,860,640][this.gr],[903,693,516][this.gr],false);}else if(this.lm<40)this.ln=0;}var dt=Math.min(.1,(j-this.zt)/1000);this.zt=j;this.uz.value=j/1000;this.mal(j,dt);};
+  P.runde=function(){var ich=this;if(!this.lauft)return;requestAnimationFrame(function(){ich.runde();});var j=performance.now();if(!this.da||j-this.zt<27)return;var luecke=j-this.zt;/* Kommt der Fernseher nicht nach, wird das Bild gröber statt ruckelig */if(luecke<400){this.lm=(this.lm||33)*.96+luecke*.04;if(this.lm>47&&++this.ln>70&&(this.gr||0)<2){this.gr=(this.gr||0)+1;this.ln=0;this.lm=33;this.r.setSize([1120,860,640][this.gr],[903,693,516][this.gr],false);}else if(this.lm<40)this.ln=0;}var dt=Math.min(.1,(j-this.zt)/1000);this.zt=j;this.uz.value=j/1000;this.mal(j,dt);this.laerm(dt);};
   P.mal=function(j,dt){var ich=this,o=this.o,n={},kn=[0,0],bn=[0,0,0],nq=new THREE.Quaternion(),cq=this.cam.quaternion;
     var balken=function(x,h,y,b,hp){if(bn[0]>=118)return;o.position.set(x,h,y);o.quaternion.copy(cq);o.scale.set(b+.24,.5,1);o.updateMatrix();ich.bal[0].setMatrixAt(bn[0]++,o.matrix);var i=hp>.4?1:2;o.position.set(x-b*(1-hp)/2,h,y);o.scale.set(Math.max(.05,b*hp),.28,1);o.updateMatrix();ich.bal[i].setMatrixAt(bn[i]++,o.matrix);};
     Object.keys(this.u).forEach(function(k){var u=ich.u[k],p=Math.min(1.150,(j-u.ab)/220),x=u.vx+(u.zx-u.vx)*p,y=u.vy+(u.zy-u.vy)*p,dx=x-u.x,dy=y-u.y,v=Math.hypot(dx,dy);u.x=x;u.y=y;if(v>.012){var w=-Math.atan2(dy,dx),d=((w-u.r+9.4248)%6.2832)-3.1416;u.r+=d*Math.min(1,dt*9);u.g=1;}else u.g=(u.g||0)*.8;u.s=Math.min(1,u.s+dt*4);var m=ich.fig[u.k][u.t],i=n[u.k+u.t]||0;if(i>=(u.k==='riese'?24:48))return;n[u.k+u.t]=i+1;
@@ -126,6 +126,8 @@
     // Kamera: zum Start einmal über die Karte zur eigenen Burg, dann fest von schräg oben
     var c=this.cam,z=[0,126,85],zi=[0,0,1.500];if(this.flug){var f=(j-this.flug.t)/6000;if(f>=1)this.flug=null;else{var b=this.flug.v===1?1:-1,e=function(a){return a*a*(3-2*a);},q=f<.62?e(f/.62):1,r=f>.62?e((f-.62)/.38):0,sx=-b*42+(b*84)*q,ho=26+Math.sin(q*Math.PI)*16;z=[(sx-b*20)*(1-r),ho*(1-r)+126*r,34*(1-r)+85*r];zi=[(sx)*(1-r),0,1.500*r];}}
     this.beb=Math.max(0,(this.beb||0)-dt*1.800);var bb=this.beb*this.beb;c.position.set(z[0]+(Math.random()-.5)*bb*2,z[1],z[2]+(Math.random()-.5)*bb*2);c.lookAt(zi[0],zi[1],zi[2]);this.r.render(this.sz,c);};
+  // Kampflärm aus dem, was dieser Fernseher zeigt. Was im Nebel passiert, bleibt still
+  P.laerm=function(dt){var ich=this,w=Math.random;Object.keys(this.u).forEach(function(k){var u=ich.u[k],p=(u.x-50)/55,f=dt*(u.z===1?1.900:u.z===2?1.500:.7);if(w()>f)return;if(u.k==='arbeiter'){if(u.g<.2)Klang.spiel('pick',p,.35);return;}if(u.z===1){if(u.k==='riese')Klang.spiel('stampf',p,.8);else if(u.k!=='bogen'&&u.k!=='stroh')Klang.spiel(w()<.72?'schwert':'schild',p,.55+w()*.4);}else if(u.z===2)Klang.spiel(u.k==='bogen'?'bogen':'ramme',p,u.k==='riese'?1:.6);else if(u.g>.3){if(u.k==='reiter')Klang.spiel('huf',p,.45);else if(u.k==='riese')Klang.spiel('stapf',p,.75);}});};
   P.fliege=function(v){this.flug={t:performance.now(),v:v};};
   // Teamwahl und Schluss stehen als Schrift über der Karte
   P.text=function(h){var e=this.el.querySelector('.bt');if(e.innerHTML!==h)e.innerHTML=h;e.style.display=h?'':'none';this.el.classList.toggle('mitt',!!h);};
