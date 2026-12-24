@@ -2,12 +2,12 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"><title>Runde: der Tisch</title>
 <link rel="stylesheet" href="stil.css"><link rel="stylesheet" href="szene.css"><style>
 #rahmen{position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden}
-html,body{height:100%;overflow:hidden;background:#1c0a11}
-#b{position:absolute;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#2a0f18}
+html,body{height:100%;overflow:hidden;background:#031518}
+#b{position:absolute;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:radial-gradient(ellipse at 36% 46%,#0c3a3f,#062226 58%,#031518)}
 /* Holztisch mit Filz */
 #t{position:absolute;left:0;top:0;width:1480px;height:1080px;transform:scale(.905);transform-origin:0 50%}
 #holz{position:absolute;inset:44px 30px 44px 44px;border-radius:300px;background:linear-gradient(170deg,#8a5432,#5a3220 55%,#3f2116);box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 3px 0 rgba(255,220,170,.35)}
-#filz{position:absolute;inset:80px 66px 80px 80px;border-radius:266px;background:radial-gradient(ellipse at 50% 42%,#9c2b41 0%,#7a1d32 48%,#54101f 100%);box-shadow:inset 0 14px 50px rgba(0,0,0,.55),inset 0 0 0 3px rgba(232,180,76,.55),0 0 0 4px #331a10}
+#filz{position:absolute;inset:80px 66px 80px 80px;border-radius:266px;background:radial-gradient(ellipse at 50% 42%,#2b7a62 0%,#17574a 48%,#0a332d 100%);box-shadow:inset 0 14px 50px rgba(0,0,0,.55),inset 0 0 0 3px rgba(232,180,76,.55),0 0 0 4px #331a10}
 #filz:after{content:'';position:absolute;inset:34px;border-radius:236px;border:2px solid rgba(232,180,76,.28)}
 #titel{position:absolute;left:0;right:0;top:142px;text-align:center;font-size:54px;color:#f1c766}
 #wer{position:absolute;left:0;right:0;bottom:150px;text-align:center;font-size:62px;line-height:1.1}
@@ -21,13 +21,13 @@ html,body{height:100%;overflow:hidden;background:#1c0a11}
 #wunsch{position:absolute;left:1082px;top:392px;width:180px;height:180px;border-radius:50%;background:#fffaf0;padding:36px;box-shadow:0 8px 22px rgba(0,0,0,.4),inset 0 0 0 7px #e8b44c;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}#wunsch.an{transform:scale(1)}
 #strafe{position:absolute;left:560px;top:290px;font-size:64px;background:#e8b44c;color:#3b1018;border-radius:50px;padding:4px 28px;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1);z-index:9}#strafe.an{transform:scale(1) rotate(-6deg)}
 /* Mitspieler am Rand */
-#r{position:absolute;right:0;top:0;bottom:0;width:580px;display:grid;grid-auto-rows:minmax(0,1fr);gap:8px;padding:8px;background:#1c0a11}#r.zwei{grid-template-columns:1fr 1fr}#r.zwei .s:last-child:nth-child(odd){grid-column:span 2}
-#r:empty:after{content:'Hier erscheinen eure Gesichter';display:flex;align-items:center;justify-content:center;text-align:center;font:400 46px/1.25 'Yeseva One',serif;color:#f1c766;background:#46202c;border-radius:22px;padding:60px}
-.s{position:relative;min-height:0;min-width:0;border-radius:22px;overflow:hidden;background:#46202c}
+#r{position:absolute;right:0;top:0;bottom:0;width:580px;display:grid;grid-auto-rows:minmax(0,1fr);gap:8px;padding:8px;background:#04191c}#r.zwei{grid-template-columns:1fr 1fr}#r.zwei .s:last-child:nth-child(odd){grid-column:span 2}
+#r:empty:after{content:'Hier erscheinen eure Gesichter';display:flex;align-items:center;justify-content:center;text-align:center;font:400 46px/1.25 'Yeseva One',serif;color:#cfe0d9;background:linear-gradient(160deg,#0d3a3f,#072529);border-radius:22px;padding:60px}
+.s{position:relative;min-height:0;min-width:0;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#114549,#08292d)}
 .s.dran:after{content:'';position:absolute;inset:0;border-radius:22px;border:9px solid #e8b44c;box-shadow:inset 0 0 40px rgba(232,180,76,.5)}.s.fort{opacity:.5}
 .s video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scaleX(-1)}
 .s .ini{position:absolute;inset:0 0 40px;display:flex;align-items:center;justify-content:center;font-size:150px;color:#f1c766}
-.s .fuss{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(28,10,17,.85) 75%);display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.s .fuss{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(3,20,23,.85) 75%);display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 .s .nm{font-size:33px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s .sg{font-size:23px;color:#ffdfa0;font-weight:700;margin-left:8px}
 .s .f{position:relative;height:56px;flex:none}.s .f i{position:absolute;bottom:0;width:38px;height:53px}
 .s .n{position:absolute;right:14px;top:12px;min-width:56px;height:56px;border-radius:28px;background:#e8b44c;color:#3b1018;font-size:35px;font-weight:900;text-align:center;line-height:56px;padding:0 10px}
@@ -40,18 +40,18 @@ body.lobby #lobby{display:block}body.lobby #spielt{display:none}
 #lobby .ein{position:absolute;left:216px;top:424px;width:620px;font-size:35px;line-height:1.35}
 #lobby .code{font:400 84px/1 'Yeseva One',serif;color:#f1c766;letter-spacing:.08em;margin-top:22px}
 #qr{position:absolute;right:196px;top:196px;width:430px;height:430px;background:#fffaf0;border-radius:30px;padding:30px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
-#qr path{fill:#3b1018}#adr{position:absolute;right:136px;top:644px;width:550px;text-align:center;font-size:25px;color:#ffdfa0}
-#qk{position:absolute;left:18px;top:18px;width:218px;z-index:30;background:#fffaf0;border-radius:18px;padding:16px 16px 6px;color:#3b1018;text-align:center;font:400 50px/1.15 'Yeseva One',serif;letter-spacing:.06em;box-shadow:0 8px 22px rgba(0,0,0,.45)}#qk path{fill:#3b1018}#qk svg{height:186px}body.lobby #qk{display:none}
-#kn{position:absolute;left:216px;top:704px;width:1000px;display:flex;align-items:center;gap:14px}#kn button{font-size:31px;font-weight:900;color:#fff3d6;background:rgba(20,6,12,.42);border-radius:12px;padding:15px 28px;cursor:pointer;transition:transform .15s}#kn button.f{background:#fffaf0;color:#3b1018;transform:scale(1.060)}#kn button.aus{opacity:.45}
+#qr path{fill:#0b2f33}#adr{position:absolute;right:136px;top:644px;width:550px;text-align:center;font-size:25px;color:#ffdfa0}
+#qk{position:absolute;left:18px;top:18px;width:218px;z-index:30;background:#fffaf0;border-radius:18px;padding:16px 16px 6px;color:#3b1018;text-align:center;font:400 50px/1.15 'Yeseva One',serif;letter-spacing:.06em;box-shadow:0 8px 22px rgba(0,0,0,.45)}#qk path{fill:#0b2f33}#qk svg{height:186px}body.lobby #qk{display:none}
+#kn{position:absolute;left:216px;top:704px;width:1000px;display:flex;align-items:center;gap:14px}#kn button{font-size:31px;font-weight:900;color:#fff3d6;background:rgba(2,14,16,.45);border-radius:12px;padding:15px 28px;cursor:pointer;transition:transform .15s}#kn button.f{background:#fffaf0;color:#3b1018;transform:scale(1.060)}#kn button.aus{opacity:.45}
 /* Spielauswahl: eine Reihe Kacheln */
-#band{position:absolute;left:0;top:722px;width:1340px;height:358px;display:none;z-index:15;pointer-events:none;background:linear-gradient(transparent,rgba(12,4,8,.62) 38%,rgba(12,4,8,.86))}body.lobby #band{display:block}
+#band{position:absolute;left:0;top:722px;width:1340px;height:358px;display:none;z-index:15;pointer-events:none;background:linear-gradient(transparent,rgba(2,11,13,.62) 38%,rgba(2,11,13,.86))}body.lobby #band{display:block}
 #sicht{position:absolute;left:0;right:0;top:44px;bottom:0;overflow:hidden}#zug{position:absolute;left:64px;top:26px;display:flex;align-items:flex-start;gap:28px;pointer-events:auto;transition:transform .32s cubic-bezier(.2,.7,.2,1)}
 .ka{position:relative;flex:none;width:264px;text-align:left;background:none;cursor:pointer;transition:transform .2s;transform-origin:50% 40%}.ka .bi{background:#160a10;height:166px;border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.45)}.ka .bi svg{transition:opacity .2s}.ka b{display:block;font-size:27px;font-weight:900;line-height:1.2;margin-top:12px;white-space:nowrap;opacity:.82}.ka small{display:block;font-size:21px;line-height:1.2;color:#ffdfa0}.ka em{position:absolute;right:10px;top:10px;min-width:44px;height:44px;border-radius:22px;padding:0 12px;background:#e8b44c;color:#3b1018;font:900 25px/44px Nunito,sans-serif;text-align:center}
 .ka.zu .bi svg{opacity:.42}.ka.zu b{opacity:.55}.ka.jetzt b{color:#f1c766;opacity:1}.ka.f{transform:scale(1.090);z-index:2}.ka.f .bi{box-shadow:0 0 0 5px #fffaf0,0 14px 34px rgba(0,0,0,.6)}.ka.f b{opacity:1}.ka.f.zu .bi svg{opacity:.75}
-.pf{position:absolute;top:70px;height:166px;width:52px;background:rgba(12,4,8,.7);pointer-events:auto;cursor:pointer;z-index:4}.pf svg{width:30px;height:60px;margin:auto}.pf.l{left:0;border-radius:0 14px 14px 0}.pf.r{right:0;border-radius:14px 0 0 14px}.pf.weg{visibility:hidden}
+.pf{position:absolute;top:70px;height:166px;width:52px;background:rgba(2,11,13,.7);pointer-events:auto;cursor:pointer;z-index:4}.pf svg{width:30px;height:60px;margin:auto}.pf.l{left:0;border-radius:0 14px 14px 0}.pf.r{right:0;border-radius:14px 0 0 14px}.pf.weg{visibility:hidden}
 #facher{position:absolute;left:830px;top:120px;width:10px;height:10px}
 /* Sieger */
-#sieg{position:absolute;inset:0;z-index:25;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(42,15,24,.84);width:1340px}#sieg.an{display:flex}#sieg h2{font-size:130px;color:#f1c766;line-height:1.05;text-align:center;padding:0 80px}#sieg p{font-size:38px;margin-top:20px}#sieg button{margin-top:44px;font-size:34px;font-weight:900;background:#e8b44c;color:#3b1018;border-radius:42px;padding:18px 44px}
+#sieg{position:absolute;inset:0;z-index:25;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(4,26,29,.88);width:1340px}#sieg.an{display:flex}#sieg h2{font-size:130px;color:#f1c766;line-height:1.05;text-align:center;padding:0 80px}#sieg p{font-size:38px;margin-top:20px}#sieg button{margin-top:44px;font-size:34px;font-weight:900;background:#e8b44c;color:#3b1018;border-radius:42px;padding:18px 44px}
 #kf{position:absolute;inset:0;z-index:45;pointer-events:none}
 #fehler{position:absolute;left:50%;top:24px;transform:translateX(-50%);z-index:90;background:#fffaf0;color:#7a1d32;font-size:28px;padding:14px 30px;border-radius:30px;display:none;max-width:1300px;text-align:center}
 /* Wer bin ich, Zeichnen */
@@ -68,7 +68,7 @@ body.imposter #scheibe .kr,body.spion #scheibe .kr{display:none}
 #dkarte{position:absolute;left:126px;top:330px;width:800px;text-align:center;background:#fffaf0;color:#3b1018;border-radius:36px;padding:34px 30px;font-size:34px;display:none;z-index:3}#dkarte b{display:block;font:400 92px/1.1 'Yeseva One',serif;color:#7a1d32}#dorf.ende #dkarte.an{display:block}
 body.imposter #dorf.ende #scheibe,body.spion #dorf.ende #scheibe{display:none}
 /* Startmenü und Nachfrage */
-#menu{position:absolute;inset:0;z-index:70;background:#031b1e;display:none;flex-direction:column;align-items:flex-start;justify-content:center;gap:34px;padding-left:130px}#menu.an{display:flex}#menu:before{content:'';position:absolute;right:0;top:0;width:1080px;height:1080px;background:url(start.jpg) 0 0/100% 100%}#menu:after{content:'';position:absolute;right:780px;top:0;width:310px;height:1080px;background:linear-gradient(90deg,#031b1e,rgba(3,27,30,0))}#menu>*{position:relative;z-index:2}
+#menu{position:absolute;inset:0;z-index:70;background:#031b1e;display:flex;visibility:hidden;opacity:0;transition:opacity .6s,visibility .6s;flex-direction:column;align-items:flex-start;justify-content:center;gap:34px;padding-left:130px}#menu.an{visibility:visible;opacity:1}#menu:before{content:'';position:absolute;right:0;top:0;width:1080px;height:1080px;background:url(start.jpg) 0 0/100% 100%}#menu:after{content:'';position:absolute;right:780px;top:0;width:310px;height:1080px;background:linear-gradient(90deg,#031b1e,rgba(3,27,30,0))}#menu>*{position:relative;z-index:2}
 #menu h2{font-size:168px;line-height:1}#menu.co h2{font-size:92px}#menu p{font-size:32px;line-height:1.35;color:#c9ddd6;min-height:88px;max-width:680px}
 #menu .wa{display:flex;flex-direction:column;gap:18px}#menu .wa button{width:600px;padding:26px 34px;border-radius:14px;background:rgba(255,250,240,.09);font-size:28px;line-height:1.35;text-align:left;transition:transform .15s}#menu .wa b{display:block;font-size:42px;font-weight:900;line-height:1.2;margin-bottom:4px}
 #menu .f{background:#fffaf0!important;color:#0b2f33;transform:scale(1.050)}#frag .f{background:#e8b44c!important;color:#3b1018;transform:scale(1.05)}
@@ -249,7 +249,7 @@ function mk(){return[].slice.call($('menu').querySelectorAll('button'));}
 function mzeig(){mk().forEach(function(b,i){b.classList.toggle('f',i===mf);});if(ms==='code')[].slice.call($('menu').querySelectorAll('.zi i')).forEach(function(e,i){e.textContent=mc[i]||'';});}
 function mfok(){audio();if(ms==='start'){if(mf)menu('code');else{menu('');verbinde();}return;}var t=mk()[mf].textContent;if(t==='Löschen'){mc=mc.slice(0,-1);mzeig();}else if(t==='Zurück')menu('start');else ziffer(t);}
 function ziffer(z){if(ms!=='code'||mc.length>2||gast)return;mc+=z;mzeig();if(mc.length===3){code=mc;setTimeout(mitschauen,150);}}
-function mtaste(d){if(gast&&d!=='z')return;var n=mk().length,s=ms==='code'?6:2;if(d==='l'&&mf%s)mf--;if(d==='r'&&mf%s<s-1)mf++;if(d==='h'&&mf>=s)mf-=s;if(d==='t'&&mf+s<n)mf+=s;if(d==='ok')return mfok();if(d==='z'){if(ms==='code'){if(gast){gast=false;var p=peer;peer=null;p.destroy();}return menu('start');}var y=window.webOSSystem||window.PalmSystem;if(y&&y.platformBack)y.platformBack();}mzeig();}
+function mtaste(d){if(gast&&d!=='z')return;var n=mk().length,s=ms==='code'?6:1;if(d==='l'&&mf%s)mf--;if(d==='r'&&mf%s<s-1)mf++;if(d==='h'&&mf>=s)mf-=s;if(d==='t'&&mf+s<n)mf+=s;if(d==='ok')return mfok();if(d==='z'){if(ms==='code'){if(gast){gast=false;var p=peer;peer=null;p.destroy();}return menu('start');}var y=window.webOSSystem||window.PalmSystem;if(y&&y.platformBack)y.platformBack();}mzeig();}
 function verbinde(){if(!window.RTCPeerConnection){hinweis('Dieses Gerät kann keine Direktverbindung aufbauen. Öffnet den Tisch am PC und verbindet ihn mit dem Fernseher.',true);return;}
   code=code||Netz.code();peer=new Peer(Netz.tisch(code),Netz.opt);peer.on('open',function(){$('fehler').style.display='none';einladung();});
   peer.on('connection',function(c){var id=null;c.on('data',function(m){if(TV[c.peer]===c){return;}if(!id){if(m&&m.t==='tv'&&typeof m.k==='string'){neuerTv(c,m.k.slice(0,40));return;}if(!m||m.t!=='hallo'||typeof m.id!=='string')return;id='s-'+m.id.slice(0,40);var alt=C[id],s=G.dazu(id,String(m.name||'Gast').trim().slice(0,12)||'Gast');if(!s){c.send({t:'voll'});return;}if(alt&&alt!==c)alt.close();C[id]=c;ORT[id]=String(m.ort||'').slice(0,8)||'x'+id;W[c.peer]=id;if(warte[c.peer])bild(warte[c.peer]);ton(520,0,.12,.14);ton(780,.1,.2,.14);alle();if(M==='malen'&&W2.phase==='malen'&&W2.maler===id)c.send({t:'bild',s:W2.striche});}else befehl(id,m);});
