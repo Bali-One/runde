@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mau-Mau: der Tisch</title>
+<link rel="stylesheet" href="stil.css"><style>
+html,body{height:100%;overflow:hidden;background:#1c0a11}
+#b{position:absolute;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#2a0f18}
+/* Holztisch mit Filz */
+#t{position:absolute;left:0;top:0;width:1480px;height:1080px;transform:scale(.905);transform-origin:0 50%}
+#holz{position:absolute;inset:44px 30px 44px 44px;border-radius:300px;background:linear-gradient(170deg,#8a5432,#5a3220 55%,#3f2116);box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 3px 0 rgba(255,220,170,.35)}
+#filz{position:absolute;inset:80px 66px 80px 80px;border-radius:266px;background:radial-gradient(ellipse at 50% 42%,#9c2b41 0%,#7a1d32 48%,#54101f 100%);box-shadow:inset 0 14px 50px rgba(0,0,0,.55),inset 0 0 0 3px rgba(232,180,76,.55),0 0 0 4px #331a10}
+#filz:after{content:'';position:absolute;inset:34px;border-radius:236px;border:2px solid rgba(232,180,76,.28)}
+#titel{position:absolute;left:0;right:0;top:142px;text-align:center;font-size:54px;color:#f1c766}
+#wer{position:absolute;left:0;right:0;bottom:150px;text-align:center;font-size:62px;line-height:1.1}
+#info{position:absolute;left:0;right:0;bottom:108px;text-align:center;font-size:29px;color:#ffdfa0;height:38px}
+.k{position:absolute;width:236px;height:330px}
+.k svg{filter:none}
+#stapel{left:398px;top:318px}#stapel .k{box-shadow:0 5px 12px rgba(0,0,0,.35);border-radius:19px}
+#ablage{left:788px;top:318px}#stapel,#ablage{position:absolute}
+#ablage .k{border-radius:19px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+#rest{position:absolute;left:398px;top:668px;width:236px;text-align:center;font-size:27px;color:#ffdfa0}
+#wunsch{position:absolute;left:1082px;top:392px;width:180px;height:180px;border-radius:50%;background:#fffaf0;padding:36px;box-shadow:0 8px 22px rgba(0,0,0,.4),inset 0 0 0 7px #e8b44c;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}#wunsch.an{transform:scale(1)}
+#strafe{position:absolute;left:560px;top:290px;font-size:64px;background:#e8b44c;color:#3b1018;border-radius:50px;padding:4px 28px;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1);z-index:9}#strafe.an{transform:scale(1) rotate(-6deg)}
+/* Mitspieler am Rand */
+#r{position:absolute;right:0;top:0;bottom:0;width:580px;display:grid;grid-auto-rows:minmax(0,1fr);gap:8px;padding:8px;background:#1c0a11}#r.zwei{grid-template-columns:1fr 1fr}#r.zwei .s:last-child:nth-child(odd){grid-column:span 2}
+#r:empty:after{content:'Hier erscheinen eure Gesichter';display:flex;align-items:center;justify-content:center;text-align:center;font:400 46px/1.25 'Yeseva One',serif;color:#f1c766;background:#46202c;border-radius:22px;padding:60px}
+.s{position:relative;min-height:0;min-width:0;border-radius:22px;overflow:hidden;background:#46202c}
+.s.dran:after{content:'';position:absolute;inset:0;border-radius:22px;border:9px solid #e8b44c;box-shadow:inset 0 0 40px rgba(232,180,76,.5)}.s.fort{opacity:.5}
+.s video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scaleX(-1)}
+.s .ini{position:absolute;inset:0 0 40px;display:flex;align-items:center;justify-content:center;font-size:150px;color:#f1c766}
+.s .fuss{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(28,10,17,.85) 75%);display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.s .nm{font-size:33px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s .sg{font-size:23px;color:#ffdfa0;font-weight:700;margin-left:8px}
+.s .f{position:relative;height:56px;flex:none}.s .f i{position:absolute;bottom:0;width:38px;height:53px}
+.s .n{position:absolute;right:14px;top:12px;min-width:56px;height:56px;border-radius:28px;background:#e8b44c;color:#3b1018;font-size:35px;font-weight:900;text-align:center;line-height:56px;padding:0 10px}
+.ruf{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(0);background:#fffaf0;color:#a11c30;font:400 76px/1 'Yeseva One',serif;padding:16px 34px 20px;border-radius:44px;white-space:nowrap;z-index:5}.ruf.an{animation:ruf 2.100s}@keyframes ruf{0%{transform:translate(-50%,-50%) scale(0)}14%{transform:translate(-50%,-50%) scale(1.150) rotate(-5deg)}22%,82%{transform:translate(-50%,-50%) scale(1) rotate(-4deg)}100%{transform:translate(-50%,-50%) scale(0)}}
+.flug{position:absolute;z-index:50;width:236px;height:330px;transform-origin:0 0;will-change:transform}
+/* Einladung */
+#lobby{position:absolute;left:0;top:0;width:1480px;height:1080px;display:none;z-index:20}
+body.lobby #lobby{display:block}body.lobby #spielt{display:none}
+#lobby h1{position:absolute;left:210px;top:196px;font-size:170px;line-height:.9;color:#fff3d6}
+#lobby .ein{position:absolute;left:216px;top:556px;width:610px;font-size:37px;line-height:1.35}
+#lobby .code{font:400 84px/1 'Yeseva One',serif;color:#f1c766;letter-spacing:.08em;margin-top:22px}
+#qr{position:absolute;right:196px;top:262px;width:430px;height:430px;background:#fffaf0;border-radius:30px;padding:30px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+#qr path{fill:#3b1018}#adr{position:absolute;right:136px;top:712px;width:550px;text-align:center;font-size:25px;color:#ffdfa0}
+#kn{position:absolute;left:216px;top:836px;display:flex;gap:18px}#kn button{font-size:32px;font-weight:900;background:#54101f;box-shadow:inset 0 0 0 3px #e8b44c;border-radius:42px;padding:17px 34px;cursor:pointer}#kn button.f{background:#e8b44c;color:#3b1018;transform:scale(1.060)}#kn button.aus{opacity:.45}
+#facher{position:absolute;left:830px;top:120px;width:10px;height:10px}
+/* Sieger */
+#sieg{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(42,15,24,.84);width:1340px}#sieg.an{display:flex}#sieg h2{font-size:130px;color:#f1c766;line-height:1.05;text-align:center;padding:0 80px}#sieg p{font-size:38px;margin-top:20px}#sieg button{margin-top:44px;font-size:34px;font-weight:900;background:#e8b44c;color:#3b1018;border-radius:42px;padding:18px 44px}
+#kf{position:absolute;inset:0;z-index:45;pointer-events:none}
+#fehler{position:absolute;left:50%;top:24px;transform:translateX(-50%);z-index:90;background:#fffaf0;color:#7a1d32;font-size:28px;padding:14px 30px;border-radius:30px;display:none;max-width:1300px;text-align:center}
+</style></head><body class="lobby"><div id="b">
+<div id="t"><div id="holz"></div><div id="filz"></div>
+<div id="spielt"><div id="titel" class="gross">Mau-Mau</div><div id="stapel"></div><div id="ablage"></div><div id="rest"></div><div id="strafe" class="gross"></div><div id="wunsch"></div><div id="wer" class="gross"></div><div id="info"></div></div>
+<div id="lobby"><h1>Mau-<br>Mau</h1><div class="ein">Scannt den Code mit der Handy-Kamera und setzt euch an den Tisch.<div class="code" id="code"></div></div><div id="qr"></div><div id="adr"></div><div id="kn"><button data-a="start">Karten geben</button><button data-a="plus">Computer dazu</button><button data-a="minus">Computer weg</button></div></div></div>
+<div id="r"></div><div id="sieg"><h2></h2><p></p><button>Noch eine Runde</button></div><canvas id="kf" width="960" height="540"></canvas><div id="fehler"></div></div>
+<script src="lib/peerjs.min.js"></script><script src="lib/qrcode.js"></script><script src="regeln.js"></script><script src="karten.js"></script><script src="netz.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},b=$('b'),G=new MauMau.Spiel(),V={},C={},S={},BOTS=['Greta','Kalle','Frieda','Otto','Ilse'],code='',fl=0;
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);b.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')';}addEventListener('resize',fit);fit();
+// ---------- Klang ----------
+var A=null;function ton(f,t,l,v,ty){if(!A)return;var o=A.createOscillator(),g=A.createGain(),n=A.currentTime+t;o.type=ty||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+l);o.connect(g);g.connect(A.destination);o.start(n);o.stop(n+l+.05);}
+function klack(v){if(!A)return;var n=A.createBuffer(1,A.sampleRate*.09,A.sampleRate),d=n.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,5);var s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();f.type='lowpass';f.frequency.value=2400;g.gain.value=v||.8;s.buffer=n;s.connect(f);f.connect(g);g.connect(A.destination);s.start();}
+function audio(){try{A=A||new(window.AudioContext||window.webkitAudioContext)();if(A.state==='suspended')A.resume();}catch(e){}}audio();
+// ---------- Anzeige ----------
+function sitze(){var r=$('r'),ids={};G.spieler.forEach(function(s){ids[s.id]=1;var e=S[s.id];if(!e){e=S[s.id]=document.createElement('div');e.className='s';e.innerHTML='<div class="ini gross"></div><div class="n"></div><div class="ruf"></div><div class="fuss"><div class="nm"><span></span><span class="sg"></span></div><div class="f"></div></div>';r.appendChild(e);}
+    e.querySelector('.ini').textContent=(s.name||'?').charAt(0).toUpperCase();e.querySelector('.nm span').textContent=s.name;e.querySelector('.sg').textContent=s.siege?s.siege+(s.siege>1?' Siege':' Sieg'):'';var im=G.phase==='spiel';e.querySelector('.n').textContent=s.hand.length;e.querySelector('.n').style.display=im?'':'none';
+    e.classList.toggle('dran',im&&G.spieler[G.dran]===s);e.classList.toggle('fort',!s.da);var f=e.querySelector('.f'),n=im?Math.min(s.hand.length,8):0;if(f.dataset.n!=n){f.dataset.n=n;f.style.width=(n?38+(n-1)*11:0)+'px';f.innerHTML='';for(var i=0;i<n;i++){var k=document.createElement('i');k.style.left=i*11+'px';k.innerHTML=Karten.ruecken();f.appendChild(k);}}
+    var v=V[s.id],old=e.querySelector('video');if(v&&!old){var el=document.createElement('video');el.autoplay=el.muted=true;el.playsInline=true;el.onloadedmetadata=el.onresize=function(){sitze();};el.srcObject=v;e.insertBefore(el,e.children[1]);el.play().catch(function(){});}else if(v&&old&&old.srcObject!==v){old.srcObject=v;old.play().catch(function(){});}else if(!v&&old)old.remove();});
+  // Aufteilung so wählen, dass von den Gesichtern möglichst wenig abgeschnitten wird
+  var N=G.spieler.length,vs=[].slice.call(r.querySelectorAll('video')).filter(function(v){return v.videoWidth;}),se=vs.length?vs.reduce(function(a,v){return a+Math.log(v.videoWidth/v.videoHeight);},0)/vs.length:Math.log(.75),ab=function(c){return Math.abs(Math.log((572/c)/(1064/Math.ceil(N/c)))-se);};r.className=N>4||(N>2&&ab(2)<ab(1))?'zwei':'';
+  Object.keys(S).forEach(function(i){if(!ids[i]){S[i].remove();delete S[i];}});}
+var liegt=[];function karteAuf(k){var d=document.createElement('div');d.className='k';d.style.transform='rotate('+(k.n*47%19-9)+'deg) translate('+(k.n*31%15-7)+'px,'+(k.n*17%13-6)+'px)';d.innerHTML=Karten.karte(k);$('ablage').appendChild(d);liegt.push(d);if(liegt.length>5)liegt.shift().remove();return d;}
+function mal(){document.body.classList.toggle('lobby',G.phase==='lobby');sitze();if(G.phase==='lobby'){knoepfe();return;}
+  var n=Math.min(6,Math.ceil(G.stapel.length/4)),st=$('stapel');if(st.childElementCount!==n){st.innerHTML='';for(var i=0;i<n;i++){var d=document.createElement('div');d.className='k';d.style.transform='translate('+-i*3+'px,'+-i*4+'px)';d.innerHTML=Karten.ruecken();st.appendChild(d);}}
+  $('rest').textContent=G.stapel.length+' im Stapel';$('wunsch').className=G.wunsch?'an':'';if(G.wunsch)$('wunsch').innerHTML=Karten.symbol(G.wunsch);$('strafe').className='gross'+(G.ziehen?' an':'');if(G.ziehen)$('strafe').textContent='+'+G.ziehen;
+  var s=G.spieler[G.dran];if(G.phase==='spiel'&&s)$('wer').textContent=s.name+' ist dran';}
+function ort(el){var s=b.getBoundingClientRect().width/1920,o=b.getBoundingClientRect(),r=el.getBoundingClientRect();return[(r.left-o.left)/s,(r.top-o.top)/s,r.width/s];}
+function flug(von,nach,html,ms,dann){var a=ort(von),z=ort(nach),f=document.createElement('div');f.className='flug';f.innerHTML=html;b.appendChild(f);fl++;var s1=Math.min(1,a[2]/236*.55),an=f.animate([{transform:'translate('+a[0]+'px,'+a[1]+'px) scale('+s1+') rotate(-25deg)'},{transform:'translate('+(a[0]+z[0])/2+'px,'+(Math.min(a[1],z[1])-60)+'px) scale(.9) rotate(-6deg)',offset:.55},{transform:'translate('+z[0]+'px,'+z[1]+'px) scale('+Math.min(1,z[2]/236)+') rotate(0)'}],{duration:ms,easing:'cubic-bezier(.3,.7,.3,1)'});var fertig=false,e=function(){if(fertig)return;fertig=true;fl--;f.remove();dann&&dann();};an.onfinish=e;setTimeout(e,ms+300);}
+var anker=function(q){var d=document.createElement('div');d.style.cssText='position:absolute;width:236px;height:330px;left:0;top:0';q.appendChild(d);return d;},an1=anker($('ablage'));
+function ruf(id,t){var e=S[id]&&S[id].querySelector('.ruf');if(!e)return;e.textContent=t;e.style.fontSize=t.length>6?'44px':'';e.classList.remove('an');void e.offsetWidth;e.classList.add('an');}
+var infoT;function info(t){$('info').textContent=t;clearTimeout(infoT);infoT=setTimeout(function(){$('info').textContent='';},4200);}
+function nm(id){var s=G.finde(id);return s?s.name:'';}
+G.melde=function(e){
+  if(e.art==='start'){liegt.forEach(function(d){d.remove();});liegt=[];$('sieg').className='';karteAuf(G.oben());$('info').textContent='';mal();var i=0;G.spieler.forEach(function(s,k){for(var c=0;c<5;c++)setTimeout(function(){if(S[s.id]){klack(.35);flug($('stapel'),S[s.id].querySelector('.fuss'),Karten.ruecken(),380);}},(c*G.spieler.length+k)*85);});sperre=Date.now()+5*G.spieler.length*85+500;}
+  if(e.art==='legen'){var q=S[e.wer];if(q)flug(q,an1,Karten.karte(e.karte),430,function(){karteAuf(e.karte);klack();});else karteAuf(e.karte);}
+  if(e.art==='ziehen'){info(nm(e.wer)+(e.strafe?' muss '+e.n+' Karten ziehen':' zieht eine Karte'));for(var j=0;j<Math.min(e.n,6);j++)setTimeout(function(){klack(.4);if(S[e.wer])flug($('stapel'),S[e.wer].querySelector('.fuss'),Karten.ruecken(),420);},j*130);if(e.strafe)ruf(e.wer,'+'+e.n);}
+  if(e.art==='mau'){ruf(e.wer,'Mau!');ton(660,0,.16,.2);ton(880,.13,.3,.2);}
+  if(e.art==='vergessen'){ruf(e.wer,'+2');info(nm(e.wer)+' hat Mau vergessen und zieht 2 Karten');ton(170,0,.4,.2,'sawtooth');}
+  if(e.art==='wunsch'){info(nm(e.wer)+' wünscht sich '+Karten.N[e.farbe]);ton(520,.2,.3,.14);}
+  if(e.art==='aussetzen'){info(nm(e.wer)+' muss aussetzen');ruf(e.wer,'Pause');}
+  if(e.art==='sieg')setTimeout(function(){if(G.phase!=='ende')return;$('sieg').querySelector('h2').textContent=nm(e.wer)+' gewinnt!';var o=G.spieler.filter(function(s){return s.siege;}).sort(function(x,y){return y.siege-x.siege;}).map(function(s){return s.name+' '+s.siege;}).join('  ·  ');$('sieg').querySelector('p').textContent='Mau-Mau!  Siege:  '+o;$('sieg').className='an';[0,4,7,12,16,19].forEach(function(k,i){ton(330*Math.pow(2,k/12),i*.1,.6,.16);});konfetti();},900);
+};
+var kt=[];function konfetti(){for(var i=0;i<130;i++)kt.push({x:370+(Math.random()-.5)*300,y:300,vx:(Math.random()-.5)*13,vy:-5-Math.random()*9,r:4+Math.random()*5,c:['#e8b44c','#fffaf0','#c33a50','#2f8f8b'][i%4],a:Math.random()*6});if(kt.length===130)kz();}
+function kz(){var c=$('kf').getContext('2d');c.clearRect(0,0,960,540);kt=kt.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.vx*=.985;p.a+=.15;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;c.fillRect(-p.r,-p.r/2,p.r*2,p.r);c.restore();return p.y<560;});if(kt.length)requestAnimationFrame(kz);}
+// ---------- Ablauf ----------
+var sperre=0,botAb=0;
+function alle(){mal();Object.keys(C).forEach(schick);}
+function schick(id){var c=C[id];if(c&&c.open)try{c.send(G.sicht(id));}catch(e){}}
+function start(){if(G.spieler.length<2){hinweis('Es fehlt noch jemand. Holt einen Mitspieler oder einen Computer dazu.');return;}if(G.phase==='spiel')return;audio();G.start();botAb=0;alle();}
+function plus(){var n=BOTS.filter(function(x){return!G.finde('bot-'+x);})[0];if(n&&G.phase!=='spiel'){G.dazu('bot-'+n,n,true);alle();}}
+function minus(){var l=G.spieler.filter(function(s){return s.bot;});if(l.length&&G.phase!=='spiel'){G.weg(l[l.length-1].id);alle();}}
+setInterval(function(){var j=Date.now();if(G.uhr(j))alle();if(G.phase!=='spiel'||j<sperre||fl)return;var s=G.spieler[G.dran];if(!s)return;
+  var fort=!s.bot&&!s.da;if(s.bot||fort){if(!botAb){botAb=j+(fort?9000:G.gezogen?800:1100+Math.random()*900);return;}if(j<botAb)return;botAb=0;if(fort){if(!G.zieh(s.id))G.passe(s.id);}else G.bot(s.id,j);alle();}else botAb=0;},120);
+function befehl(id,m){if(!m||typeof m!=='object')return;var ok=false;if(m.t==='lege')ok=Date.now()>sperre&&G.lege(id,+m.n,m.wunsch);else if(m.t==='zieh')ok=Date.now()>sperre&&G.zieh(id);else if(m.t==='passe')ok=G.passe(id);else if(m.t==='mau')ok=G.mau(id);else if(m.t==='start')start();else if(m.t==='plus')plus();else if(m.t==='minus')minus();else if(m.t==='tschuess'){G.weg(id);delete V[id];}botAb=0;alle();}
+// ---------- Verbindung ----------
+function hinweis(t,fest){var f=$('fehler');f.textContent=t;f.style.display='block';clearTimeout(hinweis.t);if(!fest)hinweis.t=setTimeout(function(){f.style.display='none';},4500);}
+var peer,W={};
+function verbinde(){if(!window.RTCPeerConnection){hinweis('Dieses Gerät kann keine Direktverbindung aufbauen. Öffnet den Tisch am PC und verbindet ihn mit dem Fernseher.',true);return;}
+  code=code||Netz.code();peer=new Peer(Netz.tisch(code),Netz.opt);peer.on('open',function(){$('fehler').style.display='none';einladung();});
+  peer.on('connection',function(c){var id=null;c.on('data',function(m){if(!id){if(!m||m.t!=='hallo'||typeof m.id!=='string')return;id='s-'+m.id.slice(0,40);var alt=C[id],s=G.dazu(id,String(m.name||'Gast').trim().slice(0,12)||'Gast');if(!s){c.send({t:'voll'});return;}if(alt&&alt!==c)alt.close();C[id]=c;W[c.peer]=id;if(warte[c.peer])bild(warte[c.peer]);ton(520,0,.12,.14);ton(780,.1,.2,.14);alle();}else befehl(id,m);});
+    var zu=function(){if(id&&C[id]===c){delete C[id];var s=G.finde(id);if(s){s.da=false;delete V[id];if(G.phase!=='spiel')setTimeout(function(){var s=G.finde(id);if(s&&!s.da&&G.phase!=='spiel'){G.weg(id);alle();}},8000);}alle();}};c.on('close',zu);c.on('error',zu);});
+  peer.on('call',function(a){a.answer();a.on('stream',function(st){if(W[a.peer])bild(a,st);else{a.st=st;warte[a.peer]=a;}});a.on('close',function(){var id=W[a.peer];if(id&&V[id]===a.st){delete V[id];mal();}});});
+  peer.on('disconnected',function(){setTimeout(function(){if(!peer.destroyed)peer.reconnect();},1500);});
+  peer.on('error',function(e){if(e.type==='unavailable-id'){code='';peer.destroy();setTimeout(verbinde,400);}else if(e.type!=='peer-unavailable'&&e.type!=='webrtc'&&!peer.open)hinweis('Keine Verbindung zum Vermittler. Neuer Versuch …',true),setTimeout(function(){if(peer.disconnected&&!peer.destroyed)peer.reconnect();else if(peer.destroyed)verbinde();},4000);});}
+var warte={};function bild(a,st){a.st=st||a.st;var id=W[a.peer];delete warte[a.peer];if(id){V[id]=a.st;mal();}}
+function einladung(){var u=new URL('./',location.href);u.search=location.search;u.hash=code;$('code').textContent=code;$('adr').textContent=u.host+u.pathname.replace(/\/$/,'');var q=qrcode(0,'M');q.addData(u.href);q.make();var n=q.getModuleCount(),d='';for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(q.isDark(y,x))d+='M'+x+' '+y+'h1v1h-1z';$('qr').innerHTML='<svg viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges"><path d="'+d+'"/></svg>';}
+// ---------- Fernbedienung, Controller, Maus ----------
+var fi=0,K=[].slice.call(document.querySelectorAll('#kn button'));
+function knoepfe(){var h=G.spieler.filter(function(s){return s.bot;}).length;K[0].classList.toggle('aus',G.spieler.length<2);K[1].classList.toggle('aus',G.spieler.length>5||h>4);K[2].classList.toggle('aus',!h);K.forEach(function(k,i){k.classList.toggle('f',i===fi);});}
+function druck(i){fi=i;audio();[start,plus,minus][i]();knoepfe();}K.forEach(function(k,i){k.onclick=function(){druck(i);};});$('sieg').querySelector('button').onclick=start;
+function taste(d){if(G.phase==='lobby'){if(d==='l')fi=Math.max(0,fi-1);if(d==='r')fi=Math.min(2,fi+1);if(d==='ok')druck(fi);knoepfe();}else if(G.phase==='ende'&&d==='ok'&&$('sieg').className==='an')start();
+  if(d==='z'){var s=window.webOSSystem||window.PalmSystem;if(s&&s.platformBack)s.platformBack();else if(G.phase==='ende'){G.phase='lobby';$('sieg').className='';alle();}}}
+var pz=-1e9;addEventListener('keydown',function(e){var k=e.keyCode,d={37:'l',39:'r',13:'ok',32:'ok',461:'z',27:'z'}[k];if(!d)return;e.preventDefault();if(performance.now()-pz<200)return;taste(d);});
+var pv={};(function p(){requestAnimationFrame(p);var g=[];try{g=navigator.getGamepads?navigator.getGamepads():[];}catch(e){}for(var i=0;i<g.length;i++){var q=g[i];if(!q||!q.connected)continue;var B=function(n){return q.buttons[n]&&q.buttons[n].pressed;},x=q.axes[0]||0,st=q.mapping==='standard',h=!st&&q.axes.length>=8&&q.axes.length<10?q.axes[6]:0,n={ok:!st&&q.axes.length>=10?B(1):B(0),l:x<-.6||(st&&B(14))||h<-.5,r:x>.6||(st&&B(15))||h>.5};for(var k in n){if(n[k]&&!pv[i+k]){pz=performance.now();taste(k);}pv[i+k]=n[k];}}})();
+var fa=['kreuz','herz','pik','karo'],fw=['B','D','K','A'];
+verbinde();mal();if(/[?&]test/.test(location.search))window.T={G:G,plus:plus,start:start,C:C,V:V,get code(){return code;},alle:alle};
+})();
+</script></body></html>

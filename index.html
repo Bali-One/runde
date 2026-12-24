@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#5b1425"><meta name="apple-mobile-web-app-capable" content="yes"><title>Mau-Mau</title>
+<script>if(/Web0S|webOS|SMART-TV|Tizen/i.test(navigator.userAgent)&&!location.hash)location.replace('tisch.html');</script>
+<link rel="stylesheet" href="stil.css"><style>
+html,body{height:100%;overflow:hidden}body{background:radial-gradient(ellipse at 50% 20%,#8d2439,#5b1425 60%,#3a0c18);touch-action:manipulation;font-size:17px}
+.v{position:fixed;inset:0;display:none;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.v.an{display:flex}
+.kn{background:#e8b44c;color:#3b1018;font-weight:900;font-size:19px;border-radius:28px;min-height:56px;padding:0 26px}.kn:active{transform:scale(.97)}.kn:disabled{opacity:.4}.leer{background:none;color:#fff3d6;box-shadow:inset 0 0 0 2px #e8b44c}
+#rein{align-items:center;justify-content:center;text-align:center;gap:14px;overflow:auto}#rein h1{font-size:62px;line-height:1}#rein form{width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px;margin-top:6px}
+#rein input[type=text]{background:#fffaf0;color:#3b1018;border-radius:16px;height:56px;padding:0 18px;font-size:19px;width:100%;text-align:center;-webkit-user-select:text;user-select:text}
+label.cam{display:flex;align-items:center;gap:12px;justify-content:center;min-height:44px}label.cam input{width:24px;height:24px;accent-color:#e8b44c}
+#deko{width:210px;height:130px;position:relative}#deko div{position:absolute;left:62px;top:4px;width:84px;transform-origin:50% 130%}
+#tl{color:#ffdfa0;padding:12px;display:none}@media(min-width:900px){#tl{display:block}}
+#mel{color:#ffdfa0;min-height:26px}
+#warten{align-items:center;justify-content:center;text-align:center;gap:16px}#warten h2{font-size:34px}#leute{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:380px}#leute span{background:#3a0c18;border-radius:20px;padding:8px 16px}
+#spiel{padding-left:0;padding-right:0;gap:8px}
+#kopf{display:flex;gap:8px;overflow-x:auto;padding:0 14px;flex:none;scrollbar-width:none}#kopf::-webkit-scrollbar{display:none}
+.g{flex:none;background:rgba(40,8,16,.6);border-radius:16px;padding:6px 12px;font-size:15px;display:flex;gap:8px;align-items:center}.g b{background:#fffaf0;color:#3b1018;border-radius:10px;min-width:24px;text-align:center;font-weight:900;padding:0 5px}.g.d{background:#e8b44c;color:#3b1018}
+#mitte{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:20px;position:relative}
+#mitte .kk{height:min(100%,190px);aspect-ratio:100/140;width:auto;position:relative}@supports not (aspect-ratio:1){#mitte .kk{width:120px;height:168px}}
+#mitte button.kk{background:none;border-radius:11px}#mitte button.kk.los{animation:puls 1.300s infinite}@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(232,180,76,.9)}50%{box-shadow:0 0 0 9px rgba(232,180,76,.25)}}
+#pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#e8b44c;color:#3b1018;border-radius:18px;padding:3px 12px;font-weight:900;white-space:nowrap;font-size:16px}
+#wu{position:absolute;right:-16px;top:-12px;width:54px;height:54px;border-radius:50%;background:#fffaf0;padding:10px;box-shadow:0 0 0 4px #e8b44c;display:none}
+#sag{text-align:center;font-size:23px;padding:0 16px;flex:none;min-height:32px}
+#akt{display:flex;gap:10px;justify-content:center;padding:0 14px;flex:none;min-height:56px}#maub{background:#fffaf0;color:#a11c30;font:400 26px 'Yeseva One',serif}#maub.ruf{animation:wa .5s infinite}@keyframes wa{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.060)}}
+#hand{flex:none;height:min(38vh,232px);position:relative;margin:26px 0 4px}
+#hand button{position:absolute;bottom:0;background:none;padding:0;border-radius:11px;transition:transform .18s,left .2s;transform-origin:50% 100%}#hand button.nein svg{opacity:1;filter:brightness(.62) saturate(.7)}
+#ich{position:absolute;right:14px;bottom:0;width:74px;height:98px;border-radius:14px;object-fit:cover;transform:scaleX(-1);box-shadow:0 0 0 2px #e8b44c;display:none}
+#wahl{background:rgba(42,12,20,.94);z-index:9;align-items:center;justify-content:center;gap:20px}#wahl h2{font-size:32px;text-align:center}#wahl div{display:grid;grid-template-columns:1fr 1fr;gap:16px}#wahl button{background:#fffaf0;width:min(34vw,136px);height:min(34vw,136px);border-radius:24px;padding:26px}
+@media(orientation:landscape) and (max-height:520px){#hand{height:44vh;margin-top:14px}#mitte .kk{height:100%}#sag{font-size:18px;min-height:24px}.kn{min-height:44px}#akt{min-height:44px}#deko{display:none}#rein h1{font-size:40px}}
+</style></head><body>
+<section class="v an" id="rein"><div id="deko"></div><h1>Mau-Mau</h1><form><input type="text" id="name" maxlength="12" placeholder="Dein Name" autocomplete="off" required><input type="text" id="raum" maxlength="5" placeholder="Code vom Fernseher" autocomplete="off" autocapitalize="characters" required><label class="cam"><input type="checkbox" id="mitbild" checked> Mein Kamerabild am Fernseher zeigen</label><button class="kn">An den Tisch setzen</button></form><p id="mel" role="status"></p><a id="tl" href="tisch.html">Dieses Gerät ist der Tisch (Fernseher oder PC)</a></section>
+<section class="v" id="warten"><h2 id="wt">Du sitzt am Tisch</h2><p id="wp"></p><div id="leute"></div><button class="kn" id="los">Karten geben</button><button class="kn leer" id="plus">Computer dazusetzen</button></section>
+<section class="v" id="spiel"><div id="kopf"></div><div id="mitte"><button class="kk" id="zug" aria-label="Karte ziehen"></button><div class="kk"><div id="ob"></div><div id="wu"></div></div><video id="ich" autoplay muted playsinline></video></div><div id="sag" class="gross"></div><div id="akt"><button class="kn" id="maub">Mau!</button><button class="kn leer" id="pass">Weiter</button></div><div id="hand"></div></section>
+<section class="v" id="wahl"><h2>Welche Farbe wünschst du dir?</h2><div></div><button class="kn leer" id="abbr" style="width:auto;height:auto;padding:0 26px;background:none">Zurück</button></section>
+<script src="lib/peerjs.min.js"></script><script src="karten.js"></script><script src="netz.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},ls={g:function(k){try{return localStorage.getItem('mm_'+k);}catch(e){return null;}},s:function(k,v){try{localStorage.setItem('mm_'+k,v);}catch(e){}}};
+var id=ls.g('id');if(!id){id=Array.from(crypto.getRandomValues(new Uint32Array(3)),function(x){return x.toString(36);}).join('');ls.s('id',id);}
+if(/[?&]test/.test(location.search)&&/ich=/.test(location.search))id=new URLSearchParams(location.search).get('ich');
+$('name').value=ls.g('name')||'';$('raum').value=location.hash.slice(1).toUpperCase();addEventListener('hashchange',function(){$('raum').value=location.hash.slice(1).toUpperCase();});
+$('deko').innerHTML=[['kreuz','D'],['herz','B'],['pik','A']].map(function(k,i){return'<div style="transform:rotate('+(i-1)*17+'deg)">'+Karten.karte({f:k[0],w:k[1]})+'</div>';}).join('');$('zug').innerHTML=Karten.ruecken()+'<span id="pl"></span>';
+['kreuz','pik','herz','karo'].forEach(function(f){var b=document.createElement('button');b.innerHTML=Karten.symbol(f);b.onclick=function(){var n=wahlK;zeig('spiel');wahlK=null;send({t:'lege',n:n,wunsch:f});};$('wahl').querySelector('div').appendChild(b);});
+var peer,con,ruf,strom,st=null,wahlK=null,drin=false,vers=0,gesperrt=false;
+function zeig(v){['rein','warten','spiel','wahl'].forEach(function(x){$(x).classList.toggle('an',x===v);});}
+function send(m){if(con&&con.open){con.send(m);if(navigator.vibrate)navigator.vibrate(18);}}
+function mel(t){$('mel').textContent=t;}
+$('rein').querySelector('form').onsubmit=function(e){e.preventDefault();var n=$('name').value.trim();if(!n)return;ls.s('name',n);$('raum').value=$('raum').value.trim().toUpperCase();document.activeElement&&document.activeElement.blur();mel('Verbinde …');
+  var los=function(){drin=true;vers=0;auf();if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){});};
+  if(!$('mitbild').checked){stopp();return los();}if(strom)return los();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){mel('Kamera geht hier nicht, du spielst ohne Bild.');return los();}
+  navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:480},height:{ideal:360},frameRate:{ideal:15,max:20}}}).then(function(s){strom=s;$('ich').srcObject=s;$('ich').style.display='block';los();},function(){mel('Ohne Kamera-Erlaubnis spielst du ohne Bild.');los();});};
+function stopp(){if(strom)strom.getTracks().forEach(function(t){t.stop();});strom=null;$('ich').style.display='none';}
+function auf(){if(peer)peer.destroy();var t=Netz.tisch($('raum').value),p=peer=new Peer(Netz.opt);
+  p.on('open',function(){con=p.connect(t,{reliable:true});var c=con;c.on('open',function(){vers=0;c.send({t:'hallo',id:id,name:$('name').value});if(strom){ruf=p.call(t,strom);if(ruf&&ruf.peerConnection)setTimeout(function(){ruf.peerConnection.getSenders().forEach(function(s){if(!s.track)return;var q=s.getParameters();if(q.encodings&&q.encodings[0]){q.encodings[0].maxBitrate=450000;s.setParameters(q).catch(function(){});}});},1500);}});
+    c.on('data',function(m){if(m.t==='voll'){drin=false;zeig('rein');mel('Der Tisch ist voll.');return;}if(m.t==='stand'){st=m;mal();}});c.on('close',function(){if(p===peer)neu();});});
+  p.on('error',function(e){if(p!==peer)return;if(e.type==='peer-unavailable'){if(st)neu();else{drin=false;mel('Diesen Tisch gibt es nicht. Stimmt der Code?');}}else neu();});p.on('disconnected',function(){if(p===peer&&!p.destroyed&&con&&con.open)p.reconnect();});}
+var nt;function neu(){if(!drin)return;clearTimeout(nt);vers++;if(st){$('sag').textContent='Verbindung weg, ich versuche es wieder …';}else mel('Keine Verbindung. Neuer Versuch …');nt=setTimeout(auf,Math.min(6000,1200*vers));}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&drin&&(!con||!con.open)){vers=0;neu();}});
+function mal(){var me=st.ich;if(!me){drin=false;zeig('rein');return;}
+  if(st.phase!=='spiel'||me.wartet){zeig('warten');wahlK=null;var s=st.spieler.filter(function(x){return x.id===st.sieger;})[0];$('wt').textContent=me.wartet?'Gleich bist du dabei':st.phase==='ende'&&s?(s.id===me.id?'Du hast gewonnen!':s.name+' hat gewonnen'):'Du sitzt am Tisch';$('wp').textContent=me.wartet?'In der nächsten Runde bekommst du Karten.':st.spieler.length<2?'Warte auf Mitspieler oder setz einen Computer dazu.':'Wenn alle da sind, kann es losgehen.';
+    $('leute').innerHTML='';st.spieler.forEach(function(x){var e=document.createElement('span');e.textContent=x.name+(x.siege?' · '+x.siege:'');$('leute').appendChild(e);});$('los').style.display=me.wartet?'none':'';$('los').disabled=st.spieler.length<2;$('los').textContent=st.phase==='ende'?'Noch eine Runde':'Karten geben';$('plus').style.display=me.wartet||st.spieler.length>5?'none':'';return;}
+  if(!$('wahl').classList.contains('an')||!me.dran)zeig('spiel');if(me.dran&&!gesperrt&&navigator.vibrate)navigator.vibrate([40,60,40]);gesperrt=me.dran;
+  $('kopf').innerHTML='';st.spieler.forEach(function(x){if(x.id===me.id)return;var e=document.createElement('div');e.className='g'+(x.dran?' d':'');var a=document.createElement('span'),b=document.createElement('b');a.textContent=x.name;b.textContent=x.n;e.appendChild(a);e.appendChild(b);$('kopf').appendChild(e);});
+  $('ob').innerHTML=Karten.karte(st.oben);$('wu').style.display=st.wunsch?'block':'none';if(st.wunsch)$('wu').innerHTML=Karten.symbol(st.wunsch);
+  var kann=me.hand.some(function(k){return k.ok;}),zieh=me.dran&&!me.gezogen;$('zug').className='kk'+(zieh&&!kann?' los':'');$('zug').disabled=!zieh;$('pl').style.display=zieh?'':'none';$('pl').textContent=st.ziehen?st.ziehen+' ziehen':'Ziehen';
+  var w=st.spieler.filter(function(x){return x.dran;})[0];$('sag').textContent=me.dran?(st.ziehen?(kann?'Leg eine 7 oder zieh '+st.ziehen:'Du musst '+st.ziehen+' ziehen'):st.wunsch?'Du bist dran: '+Karten.N[st.wunsch]+' ist gewünscht':me.gezogen?'Legen oder weiter?':kann?'Du bist dran':'Nichts passt, zieh eine Karte'):(w?w.name+' ist dran':'');
+  $('pass').style.display=me.dran&&me.gezogen?'':'none';$('maub').style.display=me.mauMoeglich?'':'none';$('maub').className='kn'+(me.hand.length===1?' ruf':'');haende();}
+function haende(){if(!st||!st.ich)return;var h=st.ich.hand.slice().sort(function(a,b){var F=['kreuz','herz','pik','karo'],W=['7','8','9','10','D','K','A','B'];return(a.w==='B')-(b.w==='B')||F.indexOf(a.f)-F.indexOf(b.f)||W.indexOf(a.w)-W.indexOf(b.w);}),el=$('hand'),H=el.clientHeight,Wd=el.clientWidth-28,kw=Math.min(H/1.4,Wd/3.1),n=h.length,ab=n>1?Math.min(kw*.86,(Wd-kw)/(n-1)):0,x0=(Wd+28-(kw+ab*(n-1)))/2,da={};
+  h.forEach(function(k,i){var b=el.querySelector('[data-n="'+k.n+'"]');if(!b){b=document.createElement('button');b.dataset.n=k.n;b.innerHTML=Karten.karte(k);b.onclick=function(){leg(k.n);};el.appendChild(b);}da[k.n]=1;var u=n>1?i/(n-1)-.5:0;b.style.cssText='width:'+kw+'px;height:'+kw*1.4+'px;left:'+(x0+i*ab)+'px;z-index:'+i+';transform:translateY('+(Math.abs(u)*14-(k.ok?18:0))+'px) rotate('+u*Math.min(16,n*3)+'deg)';b.className=st.ich.dran&&!k.ok?'nein':'';});
+  [].slice.call(el.children).forEach(function(b){if(!da[b.dataset.n])b.remove();});}
+function leg(n){var k=st.ich.hand.filter(function(x){return x.n===n;})[0];if(!k||!k.ok)return;if(k.w==='B'&&st.ich.hand.length>1){wahlK=n;$('wahl').classList.add('an');return;}send({t:'lege',n:n});}
+$('abbr').onclick=function(){$('wahl').classList.remove('an');wahlK=null;};$('zug').onclick=function(){send({t:'zieh'});};$('pass').onclick=function(){send({t:'passe'});};$('maub').onclick=function(){send({t:'mau'});};$('los').onclick=function(){send({t:'start'});};$('plus').onclick=function(){send({t:'plus'});};addEventListener('resize',haende);
+if($('raum').value.length===5)$('raum').style.display='none';
+if(/[?&]test/.test(location.search))window.T={get st(){return st;},leg:leg,send:send};
+})();
+</script></body></html>
