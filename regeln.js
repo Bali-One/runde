@@ -4,7 +4,7 @@
   function mische(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
   function Spiel(){this.spieler=[];this.phase='lobby';this.stapel=[];this.ablage=[];this.dran=0;this.ziehen=0;this.wunsch=null;this.gezogen=false;this.runde=0;this.melde=function(){};this.sieger=null;}
   Spiel.prototype={
-    dazu:function(id,name,bot){var s=this.finde(id);if(s){s.name=name||s.name;s.da=true;return s;}if(this.spieler.length>=6)return null;s={id:id,name:name,bot:!!bot,da:true,hand:[],siege:0,mau:false,frist:0,wartet:this.phase==='spiel'};this.spieler.push(s);return s;},
+    dazu:function(id,name,bot){var s=this.finde(id);if(s){s.name=name||s.name;s.da=true;return s;}if(this.spieler.length>=(this.max||6))return null;s={id:id,name:name,bot:!!bot,da:true,hand:[],siege:0,mau:false,frist:0,wartet:this.phase==='spiel'};this.spieler.push(s);return s;},
     finde:function(id){for(var i=0;i<this.spieler.length;i++)if(this.spieler[i].id===id)return this.spieler[i];return null;},
     weg:function(id){var i=this.spieler.indexOf(this.finde(id));if(i<0)return;var s=this.spieler[i];this.stapel=mische(this.stapel.concat(s.hand));this.spieler.splice(i,1);if(this.phase!=='spiel')return;
       if(this.aktive().length<2){this.phase='lobby';this.spieler.forEach(function(x){x.hand=[];x.wartet=false;});return;}if(i<this.dran)this.dran--;else if(i===this.dran){this.dran=(this.dran+this.spieler.length-1)%this.spieler.length;this.weiter();}},
