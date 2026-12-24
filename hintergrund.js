@@ -53,5 +53,5 @@
       var L=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,7],[0,6],[6,8]];
       return kegel(670,-60,0,1100,620,.28)+P.map(function(p,i){return f(p[0],p[1],i);}).join('')+'<g stroke="#d9334a" stroke-width="4" opacity=".85">'+L.map(function(l){var a=P[l[0]],b=P[l[1]],o=function(i){return i<5?54:66;};return'<path d="M'+a[0]+' '+(a[1]-o(l[0]))+'L'+b[0]+' '+(b[1]-o(l[1]))+'"/>';}).join('')+'</g>';}
   };
-  root.Hintergrund=function(k){return A[k]?'<svg viewBox="0 0 1340 1080" preserveAspectRatio="xMidYMid slice"><defs>'+LI+'</defs>'+A[k]()+'</svg>':'';};
+  root.Hintergrund=function(k){if(!A[k]&&root.Modul&&Modul.L[k]){var m=Kacheln(k).replace(/<svg[^>]*>|<\/svg>|<defs>.*?<\/defs>|<rect width="264"[^>]*>/g,'');return'<svg viewBox="0 0 1340 1080" preserveAspectRatio="xMidYMid slice"><defs>'+LI+'</defs>'+kegel(670,-60,0,1100,620,.22)+'<g transform="translate(150 -10) scale(4.500)" opacity=".2">'+m+'</g></svg>';}return A[k]?'<svg viewBox="0 0 1340 1080" preserveAspectRatio="xMidYMid slice"><defs>'+LI+'</defs>'+A[k]()+'</svg>':'';};
 })(window);

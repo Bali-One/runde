@@ -47,6 +47,14 @@
     morgen:function(p,t){[392,494,587,784].forEach(function(f,i){ton(p,t+i*.2,'triangle',f,f,.13,.03,.8);});for(var i=0;i<5;i++)ton(p,t+.9+i*.17,'sine',2300+R()*700,3100,.05,.01,.08);},
     abend:function(p,t){[330,262,220].forEach(function(f,i){ton(p,t+i*.32,'triangle',f,f*.99,.16,.05,1.100);});},
     welle:function(p,t){rausch(p,t,'lowpass',400,1700,.7,.5,.7,1.100);},
+    // Neuere Spiele
+    tick:function(p,t){ton(p,t,'square',1150,1050,.09,.001,.035);},
+    karte:function(p,t){rausch(p,t,'bandpass',2600,1100,1,.3,.002,.07);ton(p,t,'sine',190,120,.16,.001,.05);},
+    chip:function(p,t){[0,.05,.09].forEach(function(d){ton(p,t+d,'triangle',2700+R()*700,2400,.12,.001,.05);});},
+    klopf:function(p,t){[0,.16].forEach(function(d){ton(p,t+d,'sine',190,110,.45,.001,.08);rausch(p,t+d,'lowpass',900,300,1,.3,.001,.04);});},
+    klack:function(p,t){ton(p,t,'triangle',900+R()*500,500,.2,.001,.05);rausch(p,t,'bandpass',1700,900,2,.14,.001,.04);},
+    golf:function(p,t){rausch(p,t,'highpass',1500,3200,1,.18,.06,.05);ton(p,t+.08,'triangle',1700,800,.4,.001,.05);rausch(p,t+.08,'bandpass',2300,1200,1,.3,.001,.05);},
+    loch:function(p,t){for(var i=0;i<5;i++)ton(p,t+i*.07,'triangle',700-i*70,500-i*60,.24/(1+i*.4),.001,.06);[523,659,784].forEach(function(f,i){ton(p,t+.42+i*.09,'triangle',f,f,.16,.005,.25);});},
     // Katapult
     katapult:function(p,t){rausch(p,t,'bandpass',500,2600,1.200,.35,.03,.22);ton(p,t,'triangle',160,60,.5,.003,.3);for(var i=0;i<6;i++)ton(p,t+.12+i*.055,'triangle',230-i*18,190-i*18,.16/(i+1),.004,.07);},
     schrei:function(p,t){[1,2,3].forEach(function(m,i){var o=A.createOscillator(),g=A.createGain(),v=A.createOscillator(),w=A.createGain();o.type='sawtooth';o.frequency.setValueAtTime(360*m,t);o.frequency.linearRampToValueAtTime(620*m,t+.35);o.frequency.linearRampToValueAtTime(300*m,t+1.700);v.frequency.value=11;w.gain.value=26*m;v.connect(w);w.connect(o.frequency);var f=A.createBiquadFilter();f.type='bandpass';f.frequency.value=[850,1250,2600][i];f.Q.value=4;huelle(g,t,.06,.34/(i+1),1.650);o.connect(f);f.connect(g);g.connect(p);o.start(t);v.start(t);o.stop(t+1.800);v.stop(t+1.800);});},
