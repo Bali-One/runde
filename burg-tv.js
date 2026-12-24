@@ -131,5 +131,5 @@
   P.fliege=function(v){this.flug={t:performance.now(),v:v};};
   // Teamwahl und Schluss stehen als Schrift über der Karte
   P.text=function(h){var e=this.el.querySelector('.bt');if(e.innerHTML!==h)e.innerHTML=h;e.style.display=h?'':'none';this.el.classList.toggle('mitt',!!h);};
-  root.BurgTV=BurgTV;BurgTV.F=F;
+  root.BurgTV=BurgTV;BurgTV.hilf={teil:teil,eins:eins,K:K,Z:Z,C:C,S:S};BurgTV.F=F;
 })(window);
