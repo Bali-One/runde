@@ -1,9 +1,9 @@
-# Mau-Mau
+# Spieleabend: Mau-Mau, Werwolf, Imposter, Spion
 
 Der Fernseher oder PC ist der Tisch, die Karten hat jeder auf seinem Handy.
 
-- Tisch öffnen: https://bali-one.github.io/mau-mau/tisch.html
-- Mitspielen: QR-Code vom Tisch scannen
+- Öffnen: https://bali-one.github.io/mau-mau (Fernseher oder Handy wählen)
+- Mitspielen: QR-Code scannen oder die drei Zahlen vom Tisch eingeben
 
 Kamerabilder und Karten laufen direkt zwischen Handy und Tisch und werden nicht gespeichert.
 
