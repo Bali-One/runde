@@ -1,4 +1,4 @@
-# Runde: Mau-Mau, Werwolf, Imposter, Spion, Wer bin ich?, Zeichnen, Buzzer-Quiz, Schätzfragen, Höher oder tiefer, Reaktion, Grimassen, Escape Room, Detektivfall
+# Runde: Burgfunk, Mau-Mau, Werwolf, Imposter, Spion, Wer bin ich?, Zeichnen, Buzzer-Quiz, Schätzfragen, Höher oder tiefer, Reaktion, Grimassen, Escape Room, Detektivfall
 
 Der Fernseher oder PC ist der Tisch, die Karten hat jeder auf seinem Handy.
 
@@ -7,4 +7,4 @@ Der Fernseher oder PC ist der Tisch, die Karten hat jeder auf seinem Handy.
 
 Kamerabilder und Karten laufen direkt zwischen Handy und Tisch und werden nicht gespeichert.
 
-Verwendet: [PeerJS](https://peerjs.com) (MIT), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT), Schriften Yeseva One und Nunito (OFL).
+Verwendet: [three.js](https://threejs.org) (MIT), [PeerJS](https://peerjs.com) (MIT), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT), Schriften Yeseva One und Nunito (OFL).
