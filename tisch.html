@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mau-Mau: der Tisch</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no"><title>Mau-Mau: der Tisch</title>
 <link rel="stylesheet" href="stil.css"><style>
+#rahmen{position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden}
 html,body{height:100%;overflow:hidden;background:#1c0a11}
 #b{position:absolute;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#2a0f18}
 /* Holztisch mit Filz */
@@ -81,16 +82,18 @@ body.lobby #scheibe,body.lobby #haeuser,body.lobby #dt,body.lobby #dn{display:no
 .s .sch2{position:absolute;inset:0;background:#0d1030;opacity:0;transition:opacity 1.2s}body.schlaf .s .sch2{opacity:.8}.s.raus .sch2,body.schlaf .s.raus .sch2{opacity:.72;background:#2b2430}
 .s .rl{position:absolute;left:0;right:0;top:0;padding:10px 14px;font-size:30px;font-weight:900;display:none;text-align:center;background:#fffaf0;color:#7a1d32}.s .rl.wolf{background:#2b2350;color:#ffd36b}
 .s .an{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-size:30px;font-weight:900;color:#3b1018;display:none}.s .an span{background:#e8b44c;border-radius:20px;padding:3px 16px}
-</style></head><body class="lobby"><div id="b">
+</style></head><body class="lobby"><div id="rahmen"><div id="b">
 <div id="dorf"></div><div id="t"><div id="holz"></div><div id="filz"></div>
 <div id="spielt"><div id="titel" class="gross">Mau-Mau</div><div id="stapel"></div><div id="ablage"></div><div id="rest"></div><div id="strafe" class="gross"></div><div id="wunsch"></div><div id="wer" class="gross"></div><div id="info"></div></div>
 <div id="lobby"><h1 id="lt"></h1><div class="ein">Scannt den Code mit der Handy-Kamera und setzt euch an den Tisch.<div class="code" id="code"></div></div><div id="qr"></div><div id="adr"></div><div id="kn"><button data-a="start">Karten geben</button><button data-a="plus">Computer dazu</button><button data-a="minus">Computer weg</button><i></i><button data-a="mau">Mau-Mau</button><button data-a="wolf">Werwolf</button><button data-a="imposter">Imposter</button><button data-a="spion">Spion</button><button data-a="werbin">Wer bin ich?</button><button data-a="malen">Zeichnen</button></div></div></div>
 <div id="qk"></div><div id="r"></div><div id="sieg"><h2></h2><p></p><button>Noch eine Runde</button></div><canvas id="kf" width="960" height="540"></canvas><div id="menu"></div><div id="frag"></div><div id="fehler"></div></div>
-<script src="lib/peerjs.min.js"></script><script src="lib/qrcode.js"></script><script src="regeln.js"></script><script src="werwolf.js"></script><script src="woerter.js"></script><script src="bluff.js"></script><script src="party.js"></script><script src="dorf.js"></script><script src="karten.js"></script><script src="netz.js"></script>
+</div><script src="lib/peerjs.min.js"></script><script src="lib/qrcode.js"></script><script src="regeln.js"></script><script src="werwolf.js"></script><script src="woerter.js"></script><script src="bluff.js"></script><script src="party.js"></script><script src="dorf.js"></script><script src="karten.js"></script><script src="netz.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);},b=$('b'),G=new MauMau.Spiel(),V={},C={},S={},BOTS=['Greta','Kalle','Frieda','Otto','Ilse','Rudi','Hilde'],RU={wolf:new Werwolf.Spiel(),imposter:new Bluff('imposter'),spion:new Bluff('spion'),werbin:new Party.WerBin(),malen:new Party.Malen()},W2=RU.wolf,MODI={mau:['Mau-<br>Mau','Karten geben',2,6,'Mau-Mau'],wolf:['Wer-<br>wolf','Rollen verteilen',4,12,'Werwolf'],imposter:['Im-<br>poster','Wörter verteilen',3,12,'Imposter'],spion:['Spi-<br>on','Ort verteilen',3,12,'Spion'],werbin:['Wer bin<br>ich?','Namen verteilen',2,12,'Wer bin ich?'],malen:['Zeich-<br>nen','Losmalen',2,12,'Zeichnen']},OPT={wort:'alle',art:'ohne'},D=new Dorf($('dorf')),_t=$('dorf').insertAdjacentHTML('beforeend','<canvas id="blatt" width="1000" height="760"></canvas><div id="tafel"></div><div id="dkarte"></div>'),M='mau',code='',fl=0;
-function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);b.style.transform='translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')';}addEventListener('resize',fit);fit();
+// Sichtbare Fläche nehmen, nicht innerWidth: manche Fernseher-Browser melden dort die Größe des Inhalts und zeigen dann nur einen Ausschnitt
+var fa0='';function fit(){var v=window.visualViewport,d=document.documentElement,w=v&&v.width||d.clientWidth||innerWidth,h=v&&v.height||d.clientHeight||innerHeight,x=v?v.offsetLeft:0,y=v?v.offsetTop:0,s=Math.min(w/1920,h/1080),t='translate('+(x+(w-1920*s)/2)+'px,'+(y+(h-1080*s)/2)+'px) scale('+s+')';if(s>0&&t!==fa0){fa0=t;b.style.transform=t;}}
+addEventListener('resize',fit);addEventListener('load',fit);if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);}setInterval(fit,1000);fit();
 // ---------- Klang ----------
 var A=null;function ton(f,t,l,v,ty){if(!A)return;var o=A.createOscillator(),g=A.createGain(),n=A.currentTime+t;o.type=ty||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+l);o.connect(g);g.connect(A.destination);o.start(n);o.stop(n+l+.05);}
 function klack(v){if(!A)return;var n=A.createBuffer(1,A.sampleRate*.09,A.sampleRate),d=n.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,5);var s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();f.type='lowpass';f.frequency.value=2400;g.gain.value=v||.8;s.buffer=n;s.connect(f);f.connect(g);g.connect(A.destination);s.start();}
