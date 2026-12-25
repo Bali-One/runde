@@ -2,7 +2,7 @@
 (function(root){
   var R=Math.random,PI=Math.PI,T,lerp=function(a,b,t){return a+(b-a)*t;},klemm=function(x,a,b){return x<a?a:x>b?b:x;},weich=function(t){t=klemm(t,0,1);return t*t*(3-2*t);};
   // Fernseher zeigen Videos auf einer eigenen Ebene und übergehen dabei oft das Spiegeln. Dort deshalb gar nicht spiegeln, dann passen Bild und Mütze immer zusammen
-  var SP=root.Spiegel=!/Web0S|webOS|SMART-TV|SmartTV|Tizen|HbbTV|NetCast|BRAVIA|Android TV|GoogleTV|AFT[A-Z]|CrKey/i.test(navigator.userAgent);if(!SP)document.documentElement.classList.add('gerade');
+  var SP=root.Spiegel=!/Web0S|webOS|SMART-TV|SmartTV|Tizen|HbbTV|NetCast|BRAVIA|Android TV|GoogleTV|AFT[A-Z]|CrKey|Titan|Philips|NETTV|VIDAA|Hisense/i.test(navigator.userAgent);if(!SP)document.documentElement.classList.add('gerade');
   // Zufall, der auf jedem Fernseher am Tisch gleich ausfällt: hängt nur an der Nummer des Wurfs
   function zz(n,i){var x=Math.sin((n||0)*127.1+i*311.7)*43758.5453;return x-Math.floor(x);}
   function WurfTV(b,r,kachel,klang){var t=this;this.r=r;this.kachel=kachel;this.klang=klang||function(){};this.K={};this.flug={};this.am=[];this.teile=[];this.warte=[];
