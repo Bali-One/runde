@@ -1,7 +1,7 @@
 // Werfen und Verschenken: Herz, Kissen, Torte, Zombie … Preise, Regeln und Glücksrad. Der Ablauf läuft nur auf dem Tisch-Gerät
 (function(root){
   const DING={
-    herz:{n:'Herz',ms:1700,p:2,gut:1,gibt:2},kuss:{n:'Kuss',ms:2300,p:3,gut:1,gibt:2},konfetti:{n:'Konfetti',p:3,gut:1,gibt:1},
+    herz:{n:'Herz',ms:1700,p:2,gut:1,gibt:2},kuss:{n:'Kuss',ms:2300,p:3,gut:1,gibt:2},konfetti:{n:'Tröte',ms:120,p:3,gut:1,gibt:1},
     kissen:{n:'Kissen',p:3},box:{n:'Boxschlag',ms:700,p:4},schnee:{n:'Schneeball',p:4},fisch:{n:'Fisch',ms:1000,p:5},wasser:{n:'Wasserbombe',p:5},torte:{n:'Torte',p:6},
     huhn:{n:'Huhn',p:8,besuch:1},zombie:{n:'Zombie',p:10,besuch:1}
   };
@@ -71,7 +71,7 @@
   const Z={
     herz:'<path d="M24 41C8 29 5 21 8 14.500c3-6 12-6 16 1 4-7 13-7 16-1C43 21 40 29 24 41z" fill="#ff7a6b"/><path d="M14 15c-2 2-2.500 5-1.500 8" fill="none" stroke="#ffd9cf" stroke-width="3" stroke-linecap="round"/>',
     kuss:'<path d="M4 23c6-3 11-10 15-10 2 0 3 2 5 2s3-2 5-2c4 0 9 7 15 10-5 8-12 13-20 13S9 31 4 23z" fill="#ee4f6a"/><path d="M4 23c8 0 12-2 20-1 8-1 12 1 20 1-8 2-12 4-20 4S12 25 4 23z" fill="#8e2440"/>',
-    konfetti:'<path d="M6 43l9-24 15 15z" fill="#e8b44c"/><path d="M10 33l5-14 4 4-6 13z" fill="#fff3d6"/><g fill="#52c3b4"><rect x="27" y="6" width="6" height="6" transform="rotate(20 30 9)"/><rect x="38" y="24" width="6" height="6" transform="rotate(50 41 27)"/></g><g fill="#ff7a6b"><rect x="18" y="8" width="5" height="5"/><rect x="36" y="13" width="5" height="5" transform="rotate(30 38 15)"/></g><path d="M25 24q8-1 8-9M30 30q6-6 11 2" fill="none" stroke="#fff3d6" stroke-width="2.500" stroke-linecap="round"/>',
+    konfetti:'<path d="M4 33l25-12 3 7L7 40z" fill="#fff3d6"/><path d="M10 30l5-2.300 3.200 7-5 2.300zM20 25.300l5-2.300 3 7-5 2.300z" fill="#2f8f8b"/><path d="M30 25c7-5 13 1 10 7-3 5-10 2-8-2 1-3 5-2 4 0" fill="none" stroke="#ff7a6b" stroke-width="4.500" stroke-linecap="round"/><path d="M2 33l5-2 3.500 8.500L6 42z" fill="#e8b44c"/><g fill="#52c3b4"><rect x="12" y="8" width="5" height="5" transform="rotate(20 14 10)"/><rect x="38" y="10" width="5" height="5" transform="rotate(40 40 12)"/></g><rect x="25" y="5" width="5" height="5" fill="#e8b44c" transform="rotate(35 27 7)"/><rect x="19" y="14" width="4" height="4" fill="#ff7a6b"/>',
     kissen:'<path d="M7 9q17 6 34 0 3 1 2 4-5 11 0 22 1 3-2 4-17-6-34 0-3-1-2-4 5-11 0-22-1-3 2-4z" fill="#f6ead0"/><path d="M16 11.500v24.500M24 12v24M32 11.500v24.500" stroke="#2f8f8b" stroke-width="3"/>',
     box:'<path d="M13 27C6 14 13 5 25 5s18 8 16 18c-1 5-5 8-9 9l-1 4H16z" fill="#f0682c"/><path d="M13 27c1-6 7-8 12-5 3 2 1 6-3 6" fill="none" stroke="#9c3a10" stroke-width="3" stroke-linecap="round"/><rect x="14" y="35" width="19" height="9" rx="2" fill="#fff3d6"/>',
     schnee:'<circle cx="24" cy="25" r="17" fill="#e9f6fb"/><path d="M12 34a17 17 0 0 0 28-3 19 19 0 0 1-28 3z" fill="#a9d3e2"/><circle cx="18" cy="19" r="2" fill="#bfe0ec"/><circle cx="28" cy="15" r="1.700" fill="#bfe0ec"/><circle cx="29" cy="27" r="2" fill="#bfe0ec"/>',
