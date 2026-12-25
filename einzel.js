@@ -10,7 +10,7 @@
   Sender.prototype.zu=function(k){var c=this.z[k];delete this.z[k];if(c)try{c.close();}catch(e){}};
   Sender.prototype.alleZu=function(){var t=this;Object.keys(this.z).forEach(function(k){t.zu(k);});};
   Sender.prototype.lauf=function(){if(this.an)return;this.an=true;var t=this,f=function(){var o=Object.keys(t.z).map(function(k){return t.z[k];}).filter(Boolean);if(!o.length){t.an=false;return;}var a=performance.now(),dann=function(){setTimeout(f,Math.max(20,82-(performance.now()-a)));};
-      o=o.filter(function(c){return c.open&&c.dataChannel&&c.dataChannel.bufferedAmount<24000;});var v=t.v;if(!o.length||!v.videoWidth||v.readyState<2||document.hidden)return dann();
+      o=o.filter(function(c){return c.open&&c.dataChannel&&c.dataChannel.bufferedAmount<(c.eng||24000);});var v=t.v;if(!o.length||!v.videoWidth||v.readyState<2||document.hidden)return dann();
       var s=Math.min(1,440/Math.max(v.videoWidth,v.videoHeight)),w=Math.round(v.videoWidth*s),h=Math.round(v.videoHeight*s),c=t.c||(t.c=document.createElement('canvas'));if(c.width!==w||c.height!==h){c.width=w;c.height=h;}try{c.getContext('2d').drawImage(v,0,0,w,h);}catch(e){return dann();}
       c.toBlob(function(b){if(!b)return dann();b.arrayBuffer?b.arrayBuffer().then(raus,dann):new Response(b).arrayBuffer().then(raus,dann);function raus(d){var u=new Uint8Array(d.byteLength+8);new DataView(u.buffer).setUint32(0,++t.nr);if(t.nr%12===1)t.hell=hell(c);u[4]=t.hell||0;u[5]=1;u.set(new Uint8Array(d),8);o.forEach(function(x){try{if(x.open)x.send(u.buffer);}catch(e){}});t.kb=d.byteLength/1024;dann();}},'image/jpeg',.5);};f();};
   // ---------- Fernseher: annehmen und malen ----------
