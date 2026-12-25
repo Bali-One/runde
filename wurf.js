@@ -39,7 +39,8 @@
       if(d.besuch){this.stand['b'+zu]=j+8000;this.h.tv({e:'besuch',a,z:zu,v:von});this.kopf(zu,8500);if(!z.bot)this.h.handy(zu,{t:'warn',a,v:w.name,ms:0});this.sag(von);return'';}
       const ms=(c.ff&&!frei?SCHNELL:d.ms||FLUG)*this.tempo,f={n:++this.nr,a,von,zu,auf:j+ms,ms};this.flug.push(f);this.h.tv({e:'w',n:f.n,a,v:von,z:zu,ms});this.kopf(zu,ms+5500);
       if(!z.bot)this.h.handy(zu,{t:'warn',n:f.n,a,v:w.name,ms:d.gut?0:ms,s:this.konto(zu).sch<=j?1:0});else if(!d.gut&&Math.random()<.15)f.block=true;this.sag(von);return'';}
-    kopf(id,ms){const x=this.wer(id);if(x&&!x.bot)this.h.handy(id,{t:'kopfan',ms});}
+    // Der Auftrag wird alle vier Sekunden erneuert: Lädt das Handy neu oder verliert kurz die Verbindung, geht die Erkennung trotzdem weiter
+    kopf(id,ms){const x=this.wer(id),j=Date.now(),b=this.kb||(this.kb={});if(x&&!x.bot){b[id]=Math.max(b[id]||0,j+ms);this.h.handy(id,{t:'kopfan',ms});}}
     block(id,n,j){const f=this.flug.find(x=>x.n===n),c=this.konto(id);if(!f||f.zu!==id||f.zurueck||DING[f.a].gut||c.sch>j)return false;if(!this.test)c.sch=j+SCHILD;f.block=true;this.sag(id);return true;}
     an_(f,j){const d=DING[f.a],z=this.wer(f.zu),v=this.wer(f.von);if(!z)return;
       if(f.block&&f.von===f.zu){this.h.tv({e:'ab',n:f.n,a:f.a,v:f.von,z:f.zu,ms:SCHNELL*this.tempo});return;}
@@ -48,6 +49,7 @@
       if(z.bot&&v&&!v.bot&&!f.zurueck&&!d.gut&&Math.random()<.4&&!(this.rache>j)){this.rache=j+5000;this.spaeter(900+Math.random()*900,()=>this.wirf(f.zu,['kissen','kissen','schnee','fisch','torte'][Math.floor(Math.random()*5)],f.von,Date.now(),true));}}
     takt(j,s){// s: {laeuft, ende, sieger, letzter}
       if(s.laeuft&&!this.lief)this.beginn(j);if(!s.laeuft&&this.lief&&s.ende)this.schluss(j,s);this.lief=!!s.laeuft;if(!this.an)return;
+      if(this.kb&&!(j-this.kj<4000)){this.kj=j;Object.keys(this.kb).forEach(i=>{const r=this.kb[i]-j;if(r<500)delete this.kb[i];else if(this.wer(i))this.h.handy(i,{t:'kopfan',ms:r});});}
       if(s.laeuft&&j-this.zul>8000){this.zul=j;this.h.leute().forEach(x=>{if(!x.bot){const c=this.konto(x.id);if(c.t<40)c.t++;}});}
       const l=this.flug.filter(f=>j>=f.auf);if(l.length){this.flug=this.flug.filter(f=>j<f.auf);l.forEach(f=>this.an_(f,j));}
       const p=this.plan.filter(x=>j>=x[0]);if(p.length){this.plan=this.plan.filter(x=>j<x[0]);p.forEach(x=>x[1]());}

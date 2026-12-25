@@ -1,6 +1,9 @@
 // Werwolf: reine Spielregeln, ohne Anzeige. Läuft nur auf dem Tisch-Gerät (Fernseher).
 (function(root){
-  var ZEIT={rollen:45e3,nacht:50e3,hexe:30e3,morgen:9e3,jaeger:30e3,schuss:7e3,tag:180e3,wahl:45e3,ergebnis:10e3};
+  // 0: keine Uhr, es geht weiter, wenn alle so weit sind. Nur die Ansagen des Fernsehers laufen von selbst durch
+  var ZEIT={rollen:0,nacht:0,hexe:0,morgen:10e3,jaeger:0,schuss:8e3,tag:0,wahl:0,ergebnis:11e3},IMPULS=28e3;
+  // Womit der Fernseher das Gespräch in Gang hält. A wird angesprochen, B ist jemand anders
+  var REDE=['A, wen verdächtigst du? Und warum?','A, was hältst du von B?','Wer war bis jetzt auffällig still?','A, warum bist du es nicht?','Zeigt alle gleichzeitig auf jemanden: 3, 2, 1, jetzt!','A, wem vertraust du am meisten?','Wer hat gerade gelogen?','A, stell B eine Frage. Alle achten auf die Antwort.','Wer wechselt ständig das Thema?','A, auf wen würdest du jetzt tippen?'];
   function mische(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
   function zufall(a){return a[Math.floor(Math.random()*a.length)];}
   function Wolf(){this.s=[];this.phase='aus';this.melde=function(){};this.zeit=Object.assign({},ZEIT);}
@@ -11,8 +14,14 @@
     leben:function(){return this.s.filter(function(x){return x.lebt;});},
     // plaetze: die Sitzplätze des Tisches ({id,name,bot,da})
     start:function(plaetze,j){if(plaetze.length<4)return false;var r=mische(Wolf.rollen(plaetze.length));this.s=plaetze.map(function(p,i){return{id:p.id,p:p,rolle:r[i],lebt:true};});this.nacht=0;this.ruhig=plaetze.length<6;this.heil=true;this.gift=true;this.hatHexe=r.indexOf('hexe')>=0;this.blick={};this.tote=[];this.schuetze=null;this.sieger=null;this.stimmen=null;this.geh('rollen',j);return true;},
-    geh:function(ph,j){this.phase=ph;this.wahl={};this.ok={};this.botAb={};this.seit=j;this.bis=ph==='ende'?0:j+this.zeit[ph];this.melde({art:ph});},
+    geh:function(ph,j){this.phase=ph;this.wahl={};this.ok={};this.botAb={};this.seit=j;this.bis=this.zeit[ph]?j+this.zeit[ph]:0;if(ph==='tag'){this.impuls=null;this.rede=[0].concat(mische(REDE.map(function(x,i){return i;}).slice(1)));this.dranR=mische(this.s.map(function(x){return x.id;}));this.sprich(j);}this.melde({art:ph});},
     stirb:function(ids,grund){var t=this;ids.forEach(function(id){var x=t.finde(id);if(!x||!x.lebt)return;x.lebt=false;t.tote.push(id);if(x.rolle==='jaeger')t.schuetze=id;});this.grund=grund;},
+    // Nächste Frage am Fernseher: reihum wird jeder einmal angesprochen, Computer nicht
+    sprich:function(j){var t=this,i=this.rede.shift(),l=this.leben(),q=this.dranR.filter(function(k){var x=t.finde(k);return x.lebt&&!x.p.bot&&x.p.da;}),s=REDE[i],a=null,b;this.rede.push(i);if(/A/.test(s.charAt(0))){if(!q.length){this.impuls={text:'Wer benimmt sich verdächtig?',wer:null,j:j};return;}a=q[0];this.dranR=this.dranR.filter(function(k){return k!==a;}).concat(a);b=zufall(l.filter(function(x){return x.id!==a;}));s=t.finde(a).p.name+s.slice(1).replace(/\bB\b/,function(){return b.p.name;});}this.impuls={text:s,wer:a,j:j};},
+    // Genug geredet: der Fernseher springt zur Abstimmung
+    abstimmen:function(j){if(this.phase!=='tag')return false;this.kand=null;this.geh('wahl',j);return true;},
+    // Wie viele Menschen sind fertig, und wer fehlt noch?
+    stand:function(){var t=this,m=this.s.filter(function(x){return!x.p.bot&&x.p.da&&t.frage(x.id);}),o=m.filter(function(x){return!t.ok[x.id];});return{n:m.length,ok:m.length-o.length,fehlt:this.phase==='rollen'||this.phase==='wahl'?o.map(function(x){return x.id;}):[]};},
     gewinner:function(){var l=this.leben(),w=l.filter(function(x){return x.rolle==='wolf';}).length;return!w?'dorf':w*2>=l.length?'wolf':null;},
     // Was wird dieser Spieler gerade gefragt?
     frage:function(id){var x=this.finde(id),t=this,l=this.leben().map(function(y){return y.id;}),o=l.filter(function(y){return y!==id;});if(!x)return null;
@@ -38,14 +47,14 @@
     danach:function(j){if(this.schuetze){this.geh('jaeger',j);return;}var g=this.gewinner();if(g){this.sieger=g;this.s.forEach(function(x){if((x.rolle==='wolf')===(g==='wolf'))x.p.siege++;});this.geh('ende',j);return;}if(this.nachTag)this.nachts(j);else{this.tote=[];this.geh('tag',j);}},
     morgens:function(j){var a=[],h=this.s.filter(function(x){return x.rolle==='hexe';})[0],w=h&&this.phase==='hexe'?this.wahl[h.id]:null;if(this.opfer){if(w==='heil')this.heil=false;else a.push(this.opfer);}if(w&&w!=='heil'){this.gift=false;if(a.indexOf(w)<0)a.push(w);}this.stirb(a,'nacht');this.nachTag=false;this.geh('morgen',j);},
     // Einmal pro Takt aufrufen. true: es hat sich etwas geändert
-    uhr:function(j){if(!this.laeuft())return false;var r=this.bots(j);if(j<this.bis&&!this.fertig(j))return r;var t=this;
+    uhr:function(j){if(!this.laeuft())return false;var r=this.bots(j);if(this.phase==='tag'&&j-this.impuls.j>=IMPULS){this.sprich(j);r=true;}if((!this.bis||j<this.bis)&&!this.fertig(j))return r;var t=this;
       switch(this.phase){
         case'rollen':this.nachts(j);break;
         case'nacht':var m=this.meiste(this.leben().filter(function(x){return x.rolle==='wolf';}).map(function(x){return x.id;}));this.opfer=m.length&&!this.stille()?zufall(m):null;var h=this.s.filter(function(x){return x.rolle==='hexe';})[0];if(h&&h.lebt)this.geh('hexe',j);else this.morgens(j);break;
         case'hexe':this.morgens(j);break;
         case'morgen':case'schuss':case'ergebnis':this.danach(j);break;
         case'jaeger':var z=this.ok[this.schuetze]?this.wahl[this.schuetze]:null;this.letzter=this.schuetze;this.schuetze=null;this.tote=[];if(z)this.stirb([z],'schuss');this.geh('schuss',j);break;
-        case'tag':this.kand=null;this.geh('wahl',j);break;
+        case'tag':this.abstimmen(j);break;
         case'wahl':var l=this.leben().map(function(x){return x.id;});l.forEach(function(i){if(!t.ok[i])t.wahl[i]=null;});var q=this.meiste(l),st=this.wahl;if(q.length>1&&!this.kand){this.kand=q;this.geh('wahl',j);this.melde({art:'stich'});break;}this.tote=[];if(q.length===1)this.stirb(q,'wahl');this.stimmen=st;this.nachTag=true;this.geh('ergebnis',j);break;}
       return true;},
     bots:function(j){var r=false,t=this;this.s.forEach(function(x){if(!x.p.bot||t.ok[x.id])return;var f=t.frage(x.id);if(!f)return;if(!t.botAb[x.id]){t.botAb[x.id]=j+1500+Math.random()*(t.phase==='tag'?9000:4500);return;}if(j<t.botAb[x.id])return;r=true;var m={t:'fest'},wolf=(t.blick[x.id]||[]).filter(function(b){return b.wolf&&t.finde(b.id).lebt;})[0];
@@ -59,7 +68,7 @@
     verdaechtig:function(x,z,wolf){var t=this;z=z.filter(function(y){return y!==x.id;});if(wolf&&z.indexOf(wolf.id)>=0)return wolf.id;if(x.rolle==='wolf'){var o=z.filter(function(y){return t.finde(y).rolle!=='wolf';});z=o.length?o:z;}var gut=(this.blick[x.id]||[]).filter(function(b){return!b.wolf;}).map(function(b){return b.id;}),r=z.filter(function(y){return gut.indexOf(y)<0;});return zufall(r.length?r:z);},
     // Was ein einzelner Spieler wissen darf: eigene Rolle, Wölfe kennen sich, aufgedeckte Rollen der Ausgeschiedenen
     sicht:function(id,j){var x=this.finde(id),t=this,aus=this.phase==='ende',w=x&&x.rolle==='wolf',f=x&&this.frage(id);if(!x)return null;
-      return{t:'wolf',phase:this.phase,nacht:this.nacht,rest:this.bis?Math.max(0,this.bis-j):0,sieger:this.sieger,tote:this.tote,stich:!!this.kand,rollenZahl:Wolf.rollen(this.s.length),
+      return{t:'wolf',phase:this.phase,nacht:this.nacht,rest:0,sieger:this.sieger,tote:this.tote,stich:!!this.kand,rollenZahl:Wolf.rollen(this.s.length),
         ich:{id:id,rolle:x.rolle,lebt:x.lebt,frage:f,wahl:this.wahl[id]||null,fertig:!!this.ok[id],blick:this.blick[id]||[]},
         spieler:this.s.map(function(y){var o={id:y.id,name:y.p.name,lebt:y.lebt,rolle:aus||!y.lebt||y===x||(w&&y.rolle==='wolf')?y.rolle:null};if(w&&x.lebt&&y.lebt&&y.rolle==='wolf'&&t.phase==='nacht'&&y!==x)o.will=t.wahl[y.id]||null;return o;})};}
   };
