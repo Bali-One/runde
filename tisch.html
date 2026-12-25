@@ -275,7 +275,9 @@ function wertung(){var zu=function(l){return l.length?l[Math.floor(Math.random()
 setInterval(function(){if(gast)return;var ph=M==='mau'?G.phase:W2.phase,la=M==='mau'?ph==='spiel':ph!=='aus'&&ph!=='ende',en=ph==='ende',w=WF.lief&&en?wertung():{s:null,l:null};WF.takt(Date.now(),{laeuft:la,ende:en,sieger:w.s,letzter:w.l});},100);
 function wurfBefehl(id,m){if(m.t==='kopf'){var p=m.p;if(p!==null&&!(Array.isArray(p)&&p.length===11&&p.every(function(x){return typeof x==='number'&&isFinite(x)&&Math.abs(x)<9;})))return;wurfTv({e:'kopf',id:id,p:p});return;}
   if(m.t==='gesicht'){/* kleines Bild für die Leiste der anderen, nur JPEG */if(typeof m.d!=='string'||m.d.length>16000||!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(m.d))return;GF[id]=m.d;var d={};d[id]=m.d;Object.keys(C).forEach(function(i){if(i!==id)anHandy(i,{t:'gesichter',d:d});});return;}
-  if(m.a==='an'){if(id===chef())WF.schalt(!!m.w);return;}if(m.a==='bilder'){if(id===chef())wurfTv({e:'bilder'});return;}if(m.a==='test'){if(id===chef())WF.pruef(!!m.w);return;}WF.befehl(id,m,Date.now());}
+  if(m.a==='an'){if(id===chef())WF.schalt(!!m.w);return;}if(m.a==='bilder'){if(id===chef())wurfTv({e:'bilder'});return;}if(m.a==='test'){if(id===chef()){WF.pruef(!!m.w);try{localStorage.setItem('wtest',m.w?Date.now():0);}catch(e){}}return;}WF.befehl(id,m,Date.now());}
+// Der Testmodus übersteht ein Neuladen des Fernsehers, längstens zwölf Stunden
+try{if(Date.now()-(+localStorage.getItem('wtest')||0)<432e5)WF.pruef(true);}catch(e){}
 function wurfDa(id){WF.neu(id);var d={},n=0;Object.keys(GF).forEach(function(i){if(i!==id&&G.finde(i)){d[i]=GF[i];n++;}});if(n)anHandy(id,{t:'gesichter',d:d});setTimeout(function(){WTV.hol();},2500);}
 var ORT={},CHEF=null,WUNSCH={},chefWeg=0;
 function chef(){var c=CHEF&&G.finde(CHEF),da=G.spieler.filter(function(s){return!s.bot&&s.da;});if(c&&c.da){chefWeg=0;return CHEF;}if(c&&da.length){if(!chefWeg)chefWeg=Date.now();if(Date.now()-chefWeg<20000)return CHEF;}else if(c)return CHEF;chefWeg=0;var h=da.filter(function(s){return ORT[s.id]==='h';})[0]||da[0];CHEF=h?h.id:null;return CHEF;}
