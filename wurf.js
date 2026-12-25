@@ -16,7 +16,7 @@
     {k:'clown',n:'Clown',t:'ist jetzt der Clown am Tisch.',hut:'clown'},
     {k:'glueck',n:'Glück gehabt',t:'kommt diesmal davon.'}
   ];
-  const START=12,FLUG=1250,SCHNELL=750,SCHILD=120000,HUT=90000,FEUER=10000,DREH=4600;
+  const START=12,FLUG=1200,SCHNELL=600,SCHILD=120000,HUT=90000,FEUER=10000,DREH=4600;
   class Wurf{
     // h: leute() alle am Tisch, tv(e) an alle Fernseher, handy(id,m) an ein Handy, sperre() Grund, warum gerade nicht geworfen wird
     constructor(h){this.h=h;this.k={};this.flug=[];this.plan=[];this.nr=0;this.lief=false;this.an=true;this.zul=0;this.rad=null;this.ff=null;this.nach=null;this.stand={};this.tempo=1;this.test=false;this.tf=0;}

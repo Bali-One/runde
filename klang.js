@@ -76,6 +76,9 @@
     oje:function(p,t){[311,294,277,247].forEach(function(f,i){ton(p,t+i*.27,'sawtooth',f,i===3?f*.88:f*.985,.13,.03,i===3?.8:.2);});},
     // Werfen
     kissen:function(p,t){rausch(p,t,'lowpass',900,160,.7,.6,.004,.2);ton(p,t,'sine',150,60,.4,.004,.14);rausch(p,t+.08,'bandpass',2600,1500,.8,.1,.05,.35);},
+    wumm:function(p,t){ton(p,t,'sine',150,32,1,.002,.55);ton(p,t,'triangle',210,48,.6,.001,.2);rausch(p,t,'lowpass',3200,90,.7,.85,.001,.28);rausch(p,t,'highpass',2400,1500,.7,.35,.001,.035);},
+    wusch:function(p,t){rausch(p,t,'bandpass',500,3400,1.300,.5,.3,.09);},
+    spann:function(p,t){for(var i=0;i<9;i++)ton(p,t+i*.075,'triangle',150+i*26,165+i*28,.1,.004,.05);},
     klatsch:function(p,t){rausch(p,t,'bandpass',1900,700,.8,.6,.001,.07);rausch(p,t+.03,'lowpass',900,260,1.500,.28,.002,.12);ton(p,t,'sine',330,120,.2,.001,.06);},
     herz:function(p,t){[659,880].forEach(function(f,i){ton(p,t+i*.09,'sine',f,f*1.02,.18,.01,.22);});},
     kuss:function(p,t){ton(p,t,'sine',620,1500,.2,.03,.09);rausch(p,t+.1,'highpass',2600,4600,1,.26,.002,.05);ton(p,t+.12,'sine',1250,700,.13,.002,.07);},
