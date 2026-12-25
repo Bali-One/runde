@@ -252,6 +252,8 @@ setInterval(function(){if(gast||!modulAn())return;if(W2.uhr(Date.now()))alle();v
 [[G,false]].concat(Object.keys(RU).map(function(k){return[RU[k],true];})).forEach(function(q){var f=q[0].melde;q[0].melde=function(e){f(e);tvs(e,q[1]);};});
 // ---------- Werfen, Besuch, Glücksrad (wurf.js) ----------
 var WTV=new WurfTV(b,$('r'),function(i){return S[i];},function(n,x,v){Klang.spiel(n,x,v);}),GF={};
+// Alle Kamerabilder neu anhängen, falls der Fernseher sie verloren hat
+WTV.rette=function(){Object.keys(S).forEach(function(i){var v=S[i].querySelector('video');if(v&&V[i]){v.srcObject=null;v.srcObject=V[i];v.play().catch(function(){});}});};
 function wurfTv(e){WTV.nimm(e);Object.keys(TV).forEach(function(i){var c=TV[i];if(c.open&&(e.e!=='kopf'||!c.dataChannel||c.dataChannel.bufferedAmount<40000))try{c.send({t:'wf',m:e});}catch(x){}});}
 function anHandy(i,m){var c=C[i];if(c&&c.open)try{c.send(m);}catch(e){}}
 var WF=new Wurf.Ablauf({leute:function(){return G.spieler;},tv:wurfTv,handy:anHandy,chef:function(){return chef();},zustand:function(){return WTV.zustand();},sperre:function(){return M==='wolf'&&(W2.phase==='nacht'||W2.phase==='hexe')?'Nachts wird geschlafen.':'';}});
@@ -266,7 +268,7 @@ function wertung(){var zu=function(l){return l.length?l[Math.floor(Math.random()
 setInterval(function(){if(gast)return;var ph=M==='mau'?G.phase:W2.phase,la=M==='mau'?ph==='spiel':ph!=='aus'&&ph!=='ende',en=ph==='ende',w=WF.lief&&en?wertung():{s:null,l:null};WF.takt(Date.now(),{laeuft:la,ende:en,sieger:w.s,letzter:w.l});},100);
 function wurfBefehl(id,m){if(m.t==='kopf'){var p=m.p;if(p!==null&&!(Array.isArray(p)&&p.length===11&&p.every(function(x){return typeof x==='number'&&isFinite(x)&&Math.abs(x)<9;})))return;wurfTv({e:'kopf',id:id,p:p});return;}
   if(m.t==='gesicht'){/* kleines Bild für die Leiste der anderen, nur JPEG */if(typeof m.d!=='string'||m.d.length>16000||!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(m.d))return;GF[id]=m.d;var d={};d[id]=m.d;Object.keys(C).forEach(function(i){if(i!==id)anHandy(i,{t:'gesichter',d:d});});return;}
-  if(m.a==='an'){if(id===chef())WF.schalt(!!m.w);return;}if(m.a==='test'){if(id===chef())WF.pruef(!!m.w);return;}WF.befehl(id,m,Date.now());}
+  if(m.a==='an'){if(id===chef())WF.schalt(!!m.w);return;}if(m.a==='bilder'){if(id===chef())wurfTv({e:'bilder'});return;}if(m.a==='test'){if(id===chef())WF.pruef(!!m.w);return;}WF.befehl(id,m,Date.now());}
 function wurfDa(id){WF.neu(id);var d={},n=0;Object.keys(GF).forEach(function(i){if(i!==id&&G.finde(i)){d[i]=GF[i];n++;}});if(n)anHandy(id,{t:'gesichter',d:d});setTimeout(function(){WTV.hol();},2500);}
 var ORT={},CHEF=null,WUNSCH={},chefWeg=0;
 function chef(){var c=CHEF&&G.finde(CHEF),da=G.spieler.filter(function(s){return!s.bot&&s.da;});if(c&&c.da){chefWeg=0;return CHEF;}if(c&&da.length){if(!chefWeg)chefWeg=Date.now();if(Date.now()-chefWeg<20000)return CHEF;}else if(c)return CHEF;chefWeg=0;var h=da.filter(function(s){return ORT[s.id]==='h';})[0]||da[0];CHEF=h?h.id:null;return CHEF;}
