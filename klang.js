@@ -74,6 +74,13 @@
     trommel:function(p,t){for(var i=0;i<26;i++)rausch(p,t+i*.055,'bandpass',360+R()*60,240,1.500,.07+i*.004,.001,.045);},
     tata:function(p,t){[523,523,784].forEach(function(f,i){[1,2].forEach(function(m){ton(p,t+[0,.13,.27][i],'sawtooth',f*m,f*m,.09/m,.01,i===2?.6:.09);});});},
     oje:function(p,t){[311,294,277,247].forEach(function(f,i){ton(p,t+i*.27,'sawtooth',f,i===3?f*.88:f*.985,.13,.03,i===3?.8:.2);});},
+    // Werfen
+    kissen:function(p,t){rausch(p,t,'lowpass',900,160,.7,.6,.004,.2);ton(p,t,'sine',150,60,.4,.004,.14);rausch(p,t+.08,'bandpass',2600,1500,.8,.1,.05,.35);},
+    klatsch:function(p,t){rausch(p,t,'bandpass',1900,700,.8,.6,.001,.07);rausch(p,t+.03,'lowpass',900,260,1.500,.28,.002,.12);ton(p,t,'sine',330,120,.2,.001,.06);},
+    herz:function(p,t){[659,880].forEach(function(f,i){ton(p,t+i*.09,'sine',f,f*1.02,.18,.01,.22);});},
+    kuss:function(p,t){ton(p,t,'sine',620,1500,.2,.03,.09);rausch(p,t+.1,'highpass',2600,4600,1,.26,.002,.05);ton(p,t+.12,'sine',1250,700,.13,.002,.07);},
+    zombie:function(p,t){[1,2,3].forEach(function(m,i){var o=A.createOscillator(),g=A.createGain(),f=A.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(74*m,t);o.frequency.linearRampToValueAtTime(104*m,t+.5);o.frequency.linearRampToValueAtTime(62*m,t+1.700);f.type='bandpass';f.Q.value=5;f.frequency.setValueAtTime([420,900,2100][i],t);f.frequency.linearRampToValueAtTime([700,1200,2500][i],t+.6);f.frequency.linearRampToValueAtTime([360,800,2000][i],t+1.700);huelle(g,t,.2,.5/(i+1),1.600);o.connect(f);f.connect(g);g.connect(p);o.start(t);o.stop(t+1.900);});rausch(p,t,'bandpass',500,260,3,.12,.2,1.500);},
+    knabber:function(p,t){for(var i=0;i<4;i++)rausch(p,t+i*.12,'bandpass',1500+R()*900,700,2.500,.26,.002,.05);},
     knister:function(p,t){for(var i=0;i<3;i++)rausch(p,t+R()*.5,'highpass',2400+R()*2600,2400,1,.05,.001,.03);}
   };
   // Jedes Geräusch höchstens so oft, dass es bei vielen Kämpfern kein Brei wird

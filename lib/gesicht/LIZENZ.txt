@@ -1,0 +1,3 @@
+MediaPipe Face Mesh 0.4.1633559619, Copyright The MediaPipe Authors, Apache License 2.0
+https://www.apache.org/licenses/LICENSE-2.0
+Gekuerzt: Augen-Zusatzmodell entfernt.

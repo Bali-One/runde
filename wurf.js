@@ -1,0 +1,83 @@
+// Werfen und Verschenken: Herz, Kissen, Torte, Zombie … Preise, Regeln und Glücksrad. Der Ablauf läuft nur auf dem Tisch-Gerät
+(function(root){
+  const DING={
+    herz:{n:'Herz',p:2,gut:1,gibt:2},kuss:{n:'Kuss',p:3,gut:1,gibt:2},konfetti:{n:'Konfetti',p:3,gut:1,gibt:1},
+    kissen:{n:'Kissen',p:3},box:{n:'Boxschlag',p:4},schnee:{n:'Schneeball',p:4},fisch:{n:'Fisch',p:5},wasser:{n:'Wasserbombe',p:5},torte:{n:'Torte',p:6},
+    huhn:{n:'Huhn',p:8,besuch:1},zombie:{n:'Zombie',p:10,besuch:1}
+  };
+  // Felder am Glücksrad. sek: so lange läuft die Aufgabe, danach dürfen die anderen nachhelfen
+  const RAD=[
+    {k:'esel',n:'Eselsmütze',t:'trägt jetzt die Eselsmütze.',hut:'esel'},
+    {k:'grimasse',n:'Grimasse',t:'hält zehn Sekunden lang die schlimmste Grimasse.',sek:10},
+    {k:'zombie',n:'Zombie',t:'bekommt Besuch.',ding:'zombie'},
+    {k:'singen',n:'Singen',t:'singt zehn Sekunden lang, was gerade passiert ist.',sek:10},
+    {k:'torten',n:'Tortenregen',t:'bekommt Torten von allen Seiten.',torten:6},
+    {k:'tier',n:'Tierlaut',t:'macht zehn Sekunden lang ein Tier nach, die anderen raten.',sek:10},
+    {k:'clown',n:'Clown',t:'ist jetzt der Clown am Tisch.',hut:'clown'},
+    {k:'glueck',n:'Glück gehabt',t:'kommt diesmal davon.'}
+  ];
+  const START=12,FLUG=1250,SCHNELL=750,SCHILD=120000,HUT=90000,FEUER=10000,DREH=4600;
+  class Wurf{
+    // h: leute() alle am Tisch, tv(e) an alle Fernseher, handy(id,m) an ein Handy, sperre() Grund, warum gerade nicht geworfen wird
+    constructor(h){this.h=h;this.k={};this.flug=[];this.plan=[];this.nr=0;this.lief=false;this.an=true;this.zul=0;this.rad=null;this.ff=null;this.nach=null;this.stand={};this.tempo=1;}
+    wer(id){return this.h.leute().find(x=>x.id===id)||null;}
+    konto(id){return this.k[id]||(this.k[id]={t:START,sch:0,z:0});}
+    sag(id,extra){const c=this.konto(id),j=Date.now(),f=this.ff&&this.ff.id===id?(this.ff.bis?Math.max(1,this.ff.bis-j):-1):0,n=this.nach&&this.nach.id!==id&&this.nach.bis>j&&(this.nach.r[id]===undefined?3:this.nach.r[id])>0?{id:this.nach.id,r:this.nach.r[id]===undefined?3:this.nach.r[id]}:null;
+      const m={t:'wurf',an:this.an?1:0,k:c.t,s:c.sch<=j?1:0,f,n,l:this.h.leute().map(x=>({id:x.id,n:x.name}))};const q=JSON.stringify([m.an,m.k,m.s,f>0?1:f,n,m.l]);if(!extra&&this.stand[id]===q)return;this.stand[id]=q;this.h.handy(id,m);}
+    alle(){this.h.leute().forEach(x=>x.bot||this.sag(x.id));}
+    neu(id){delete this.stand[id];this.sag(id);}
+    spaeter(ms,f){this.plan.push([Date.now()+ms,f]);}
+    schalt(an){this.an=!!an;if(!an){this.flug=[];this.plan=[];this.rad=this.ff=this.nach=null;this.h.tv({e:'leer'});}this.alle();}
+    // Ein Wurf. frei: kostet nichts (Rache vom Computer, Tortenregen)
+    wirf(von,a,zu,j,frei){const d=Object.prototype.hasOwnProperty.call(DING,a)?DING[a]:null,w=this.wer(von),z=this.wer(zu);if(!this.an||!d||!z||!w||von===zu)return'';const c=this.konto(von);
+      if(!frei){const s=this.h.sperre();if(s)return s;const ff=this.ff&&this.ff.id===von&&this.ff.bis>j,n=this.nach,na=n&&n.bis>j&&n.id===zu&&!d.gut&&!d.besuch&&(n.r[von]===undefined?3:n.r[von]);
+        if(j-c.z<(ff?170:600))return'';if(this.flug.filter(f=>f.zu===zu).length>=(ff?7:4))return'Warte kurz, da fliegt schon genug.';if(d.besuch&&this.stand['b'+zu]>j)return z.name+' hat schon Besuch.';
+        if(!ff){if(na)n.r[von]=na-1;else{if(c.t<d.p)return'Dafür fehlen dir noch '+(d.p-c.t)+' Taler.';c.t-=d.p;}}c.z=j;c.ff=ff;}
+      if(d.besuch){this.stand['b'+zu]=j+7500;this.h.tv({e:'besuch',a,z:zu,v:von});this.kopf(zu,7500);if(!z.bot)this.h.handy(zu,{t:'warn',a,v:w.name,ms:0});this.sag(von);return'';}
+      const ms=(c.ff&&!frei?SCHNELL:FLUG)*this.tempo,f={n:++this.nr,a,von,zu,auf:j+ms,ms};this.flug.push(f);this.h.tv({e:'w',n:f.n,a,v:von,z:zu,ms});this.kopf(zu,ms+5500);
+      if(!z.bot)this.h.handy(zu,{t:'warn',n:f.n,a,v:w.name,ms:d.gut?0:ms,s:this.konto(zu).sch<=j?1:0});else if(!d.gut&&Math.random()<.15)f.block=true;this.sag(von);return'';}
+    kopf(id,ms){const x=this.wer(id);if(x&&!x.bot)this.h.handy(id,{t:'kopfan',ms});}
+    block(id,n,j){const f=this.flug.find(x=>x.n===n),c=this.konto(id);if(!f||f.zu!==id||f.zurueck||DING[f.a].gut||c.sch>j)return false;c.sch=j+SCHILD;f.block=true;this.sag(id);return true;}
+    an_(f,j){const d=DING[f.a],z=this.wer(f.zu),v=this.wer(f.von);if(!z)return;
+      if(f.block&&!f.zurueck&&v){this.h.tv({e:'ab',n:f.n,a:f.a,v:f.von,z:f.zu,ms:SCHNELL*this.tempo});this.flug.push({n:f.n,a:f.a,von:f.zu,zu:f.von,auf:j+SCHNELL*this.tempo,zurueck:true});this.kopf(f.von,SCHNELL+5500);if(!z.bot)this.h.handy(f.zu,{t:'ok'});return;}
+      this.h.tv({e:'i',n:f.n,a:f.a,v:f.von,z:f.zu,b:f.zurueck?1:0});if(d.gibt&&!z.bot){this.konto(f.zu).t+=d.gibt;this.sag(f.zu);}
+      if(z.bot&&v&&!v.bot&&!f.zurueck&&!d.gut&&Math.random()<.4&&!(this.rache>j)){this.rache=j+5000;this.spaeter(900+Math.random()*900,()=>this.wirf(f.zu,['kissen','kissen','schnee','fisch','torte'][Math.floor(Math.random()*5)],f.von,Date.now(),true));}}
+    takt(j,s){// s: {laeuft, ende, sieger, letzter}
+      if(s.laeuft&&!this.lief)this.beginn(j);if(!s.laeuft&&this.lief&&s.ende)this.schluss(j,s);this.lief=!!s.laeuft;if(!this.an)return;
+      if(s.laeuft&&j-this.zul>8000){this.zul=j;this.h.leute().forEach(x=>{if(!x.bot){const c=this.konto(x.id);if(c.t<40)c.t++;}});}
+      const l=this.flug.filter(f=>j>=f.auf);if(l.length){this.flug=this.flug.filter(f=>j<f.auf);l.forEach(f=>this.an_(f,j));}
+      const p=this.plan.filter(x=>j>=x[0]);if(p.length){this.plan=this.plan.filter(x=>j<x[0]);p.forEach(x=>x[1]());}
+      if(this.ff&&this.ff.bis&&j>=this.ff.bis)this.ff=null;if(this.ff&&!this.ff.bis&&j>this.ff.weg)this.ff=null;if(this.nach&&j>this.nach.bis)this.nach=null;if(this.rad&&!this.rad.los&&j>this.rad.weg)this.rad=null;
+      if(!this.z2||j-this.z2>900){this.z2=j;this.alle();}}
+    beginn(j){this.plan=[];this.rad=this.ff=this.nach=null;this.zul=j;this.h.leute().forEach(x=>{const c=this.konto(x.id);c.sch=0;if(c.t<START)c.t=START;});this.h.tv({e:'los'});this.alle();}
+    schluss(j,s){const mensch=i=>{const x=i&&this.wer(i);return x&&!x.bot&&x.da!==false;};this.h.leute().forEach(x=>{if(!x.bot)this.konto(x.id).t+=x.id===s.sieger?20:10;});if(!this.an)return;
+      if(mensch(s.sieger)&&this.h.leute().length>1)this.ff={id:s.sieger,bis:0,weg:j+90000};
+      if(mensch(s.letzter)&&s.letzter!==s.sieger){this.rad={id:s.letzter,weg:j+90000};this.spaeter(3800,()=>{if(this.rad&&!this.rad.los)this.h.handy(this.rad.id,{t:'raddran'});});}this.alle();}
+    feuer(id,j){const f=this.ff;if(!f||f.id!==id||f.bis)return;f.bis=j+FEUER;const w=this.wer(id);this.h.tv({e:'ff',id,n:w?w.name:'',ms:FEUER});this.sag(id);}
+    dreh(id,j,feld){const r=this.rad,w=this.wer(id);if(!r||r.id!==id||r.los||!w)return;r.los=true;const f=feld===undefined?Math.floor(Math.random()*RAD.length):feld,q=RAD[f];this.h.tv({e:'rad',id,n:w.name,f,ms:DREH-400,sek:q.sek||0});this.kopf(id,DREH+(q.sek||0)*1000+4000);
+      this.spaeter(DREH,()=>{const d=Date.now();if(q.hut)this.hut(id,q.hut);if(q.ding)this.wirf2(q.ding,id);
+        if(q.torten){const l=this.h.leute().filter(x=>x.id!==id);for(let i=0;i<q.torten;i++)this.spaeter(i*330,()=>{if(l.length)this.wirf(l[i%l.length].id,'torte',id,Date.now(),true);});}
+        if(q.sek){this.spaeter(q.sek*1000,()=>{this.nach={id,bis:Date.now()+20000,r:{}};this.h.leute().forEach(x=>{if(!x.bot&&x.id!==id)this.sag(x.id);});});}});
+      this.spaeter(DREH+(q.sek?q.sek*1000+1500:5500),()=>{this.rad=null;this.h.tv({e:'radweg'});});}
+    wirf2(a,zu){const l=this.h.leute().filter(x=>x.id!==zu);if(l.length)this.wirf(l[Math.floor(Math.random()*l.length)].id,a,zu,Date.now(),true);}
+    hut(id,a){this.h.tv({e:'hut',a,z:id,ms:HUT});this.kopf(id,HUT);}
+    befehl(id,m,j){let t='';if(m.a==='w')t=this.wirf(id,String(m.d),String(m.z),j);else if(m.a==='s')this.block(id,+m.n,j);else if(m.a==='ff')this.feuer(id,j);else if(m.a==='rad')this.dreh(id,j);if(t)this.h.handy(id,{t:'wnein',x:t});}
+  }
+  // Zeichen für das Handy, 48 x 48
+  const Z={
+    herz:'<path d="M24 41C8 29 5 21 8 14.500c3-6 12-6 16 1 4-7 13-7 16-1C43 21 40 29 24 41z" fill="#ff7a6b"/><path d="M14 15c-2 2-2.500 5-1.500 8" fill="none" stroke="#ffd9cf" stroke-width="3" stroke-linecap="round"/>',
+    kuss:'<path d="M4 23c6-3 11-10 15-10 2 0 3 2 5 2s3-2 5-2c4 0 9 7 15 10-5 8-12 13-20 13S9 31 4 23z" fill="#ee4f6a"/><path d="M4 23c8 0 12-2 20-1 8-1 12 1 20 1-8 2-12 4-20 4S12 25 4 23z" fill="#8e2440"/>',
+    konfetti:'<path d="M6 43l9-24 15 15z" fill="#e8b44c"/><path d="M10 33l5-14 4 4-6 13z" fill="#fff3d6"/><g fill="#52c3b4"><rect x="27" y="6" width="6" height="6" transform="rotate(20 30 9)"/><rect x="38" y="24" width="6" height="6" transform="rotate(50 41 27)"/></g><g fill="#ff7a6b"><rect x="18" y="8" width="5" height="5"/><rect x="36" y="13" width="5" height="5" transform="rotate(30 38 15)"/></g><path d="M25 24q8-1 8-9M30 30q6-6 11 2" fill="none" stroke="#fff3d6" stroke-width="2.500" stroke-linecap="round"/>',
+    kissen:'<path d="M7 9q17 6 34 0 3 1 2 4-5 11 0 22 1 3-2 4-17-6-34 0-3-1-2-4 5-11 0-22-1-3 2-4z" fill="#f6ead0"/><path d="M16 11.500v24.500M24 12v24M32 11.500v24.500" stroke="#2f8f8b" stroke-width="3"/>',
+    box:'<path d="M13 27C6 14 13 5 25 5s18 8 16 18c-1 5-5 8-9 9l-1 4H16z" fill="#f0682c"/><path d="M13 27c1-6 7-8 12-5 3 2 1 6-3 6" fill="none" stroke="#9c3a10" stroke-width="3" stroke-linecap="round"/><rect x="14" y="35" width="19" height="9" rx="2" fill="#fff3d6"/>',
+    schnee:'<circle cx="24" cy="25" r="17" fill="#e9f6fb"/><path d="M12 34a17 17 0 0 0 28-3 19 19 0 0 1-28 3z" fill="#a9d3e2"/><circle cx="18" cy="19" r="2" fill="#bfe0ec"/><circle cx="28" cy="15" r="1.700" fill="#bfe0ec"/><circle cx="29" cy="27" r="2" fill="#bfe0ec"/>',
+    fisch:'<path d="M4 25c6-10 18-14 28-5l11-8c-2 8-2 16 1 25l-12-8C22 38 10 35 4 25z" fill="#7fb6c9"/><path d="M4 25c8 5 20 7 28 4C22 38 10 35 4 25z" fill="#d8ecf0"/><circle cx="13" cy="21" r="3" fill="#fff"/><circle cx="13" cy="21" r="1.500" fill="#12242a"/><path d="M20 17q4 7 0 14" fill="none" stroke="#3f7488" stroke-width="2"/>',
+    wasser:'<path d="M24 6c11 0 17 8 17 17 0 11-9 17-15 18l2 4h-8l2-4C16 40 7 34 7 23 7 14 13 6 24 6z" fill="#3fa9d6"/><path d="M14 18c1-4 4-6 8-7" fill="none" stroke="#d6f1fb" stroke-width="3.500" stroke-linecap="round"/>',
+    torte:'<path d="M6 28h36l-4 13H10z" fill="#d9964a"/><path d="M5 28c-1-6 4-7 6-7 0-6 6-8 10-6 3-7 12-5 12 1 5-1 7 3 6 6 4 0 5 3 4 6z" fill="#fffaf0"/><circle cx="25" cy="10" r="4" fill="#e0402f"/><path d="M14 31l2 8M24 31v8M34 31l-2 8" stroke="#a8682a" stroke-width="2"/>',
+    huhn:'<path d="M8 27c0-6 6-3 10-6 4-4 4-13 11-13 6 0 8 6 7 11 3 12-3 21-13 21S8 34 8 27z" fill="#fff8ea"/><path d="M25 8c0-4 3-4 4-2 1-3 5-2 4 1 3 0 3 3 0 4z" fill="#e0402f"/><path d="M36 15l7 3-7 3z" fill="#e8a02c"/><circle cx="31" cy="15" r="2" fill="#12242a"/><path d="M14 28c5 6 12 5 14-1" fill="none" stroke="#d9c7a0" stroke-width="3" stroke-linecap="round"/><path d="M20 40v5M27 40v5" stroke="#e8a02c" stroke-width="3" stroke-linecap="round"/>',
+    zombie:'<path d="M10 20C10 9 16 4 24 4s14 5 14 16v11c0 5-4 7-6 7v5H16v-5c-3 0-6-2-6-7z" fill="#8fb36a"/><path d="M10 18C9 6 18 3 24 3s15 3 14 15l-5-7-4 4-5-6-5 6-3-4z" fill="#39452e"/><circle cx="18" cy="23" r="5" fill="#f7f3d8"/><circle cx="31" cy="23" r="4" fill="#f7f3d8"/><circle cx="19" cy="24" r="1.800" fill="#1d241a"/><circle cx="31" cy="23" r="1.500" fill="#1d241a"/><path d="M16 33h16" stroke="#2b331f" stroke-width="5"/><path d="M19 31v4M24 31v4M29 31v4" stroke="#f7f3d8" stroke-width="2"/>',
+    schild:'<path d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z" fill="#2f8f8b"/><path d="M24 9l11 4v9c0 8-5 13-11 16z" fill="#6fd0c4"/>',
+    taler:'<circle cx="24" cy="24" r="18" fill="#b57e1c"/><circle cx="24" cy="22" r="18" fill="#f0c25a"/><circle cx="24" cy="22" r="12.500" fill="none" stroke="#b57e1c" stroke-width="2.500"/><path d="M24 14.500l2.300 4.900 5.300.6-3.900 3.700 1 5.300-4.700-2.600-4.700 2.600 1-5.300-3.900-3.700 5.300-.6z" fill="#b57e1c"/>'
+  };
+  root.Wurf={Ablauf:Wurf,DING,RAD,zeichen:k=>'<svg viewBox="0 0 48 48">'+(Z[k]||'')+'</svg>'};
+})(typeof window!=='undefined'?window:global);
