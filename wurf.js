@@ -19,25 +19,28 @@
   const START=12,FLUG=1250,SCHNELL=750,SCHILD=120000,HUT=90000,FEUER=10000,DREH=4600;
   class Wurf{
     // h: leute() alle am Tisch, tv(e) an alle Fernseher, handy(id,m) an ein Handy, sperre() Grund, warum gerade nicht geworfen wird
-    constructor(h){this.h=h;this.k={};this.flug=[];this.plan=[];this.nr=0;this.lief=false;this.an=true;this.zul=0;this.rad=null;this.ff=null;this.nach=null;this.stand={};this.tempo=1;}
+    constructor(h){this.h=h;this.k={};this.flug=[];this.plan=[];this.nr=0;this.lief=false;this.an=true;this.zul=0;this.rad=null;this.ff=null;this.nach=null;this.stand={};this.tempo=1;this.test=false;this.tf=0;}
     wer(id){return this.h.leute().find(x=>x.id===id)||null;}
     konto(id){return this.k[id]||(this.k[id]={t:START,sch:0,z:0});}
     sag(id,extra){const c=this.konto(id),j=Date.now(),f=this.ff&&this.ff.id===id?(this.ff.bis?Math.max(1,this.ff.bis-j):-1):0,n=this.nach&&this.nach.id!==id&&this.nach.bis>j&&(this.nach.r[id]===undefined?3:this.nach.r[id])>0?{id:this.nach.id,r:this.nach.r[id]===undefined?3:this.nach.r[id]}:null;
-      const m={t:'wurf',an:this.an?1:0,k:c.t,s:c.sch<=j?1:0,f,n,l:this.h.leute().map(x=>({id:x.id,n:x.name}))};const q=JSON.stringify([m.an,m.k,m.s,f>0?1:f,n,m.l]);if(!extra&&this.stand[id]===q)return;this.stand[id]=q;this.h.handy(id,m);}
+      const m={t:'wurf',an:this.an?1:0,k:c.t,s:c.sch<=j?1:0,f,n,test:this.test?(this.h.chef&&this.h.chef()===id?2:1):0,l:this.h.leute().map(x=>({id:x.id,n:x.name}))};const q=JSON.stringify([m.an,m.k,m.s,f>0?1:f,n,m.test,m.l]);if(!extra&&this.stand[id]===q)return;this.stand[id]=q;this.h.handy(id,m);}
     alle(){this.h.leute().forEach(x=>x.bot||this.sag(x.id));}
     neu(id){delete this.stand[id];this.sag(id);}
     spaeter(ms,f){this.plan.push([Date.now()+ms,f]);}
     schalt(an){this.an=!!an;if(!an){this.flug=[];this.plan=[];this.rad=this.ff=this.nach=null;this.h.tv({e:'leer'});}this.alle();}
+    // Testmodus: nichts kostet, der Schild lädt nicht, der Spielleiter startet Freifeuer und Rad selbst (Felder der Reihe nach)
+    darf(id){return this.an&&this.test&&!!this.h.chef&&this.h.chef()===id;}
+    pruef(an){this.test=!!an;this.tf=0;if(an)Object.keys(this.k).forEach(i=>{this.k[i].sch=0;});this.alle();}
     // Ein Wurf. frei: kostet nichts (Rache vom Computer, Tortenregen)
     wirf(von,a,zu,j,frei){const d=Object.prototype.hasOwnProperty.call(DING,a)?DING[a]:null,w=this.wer(von),z=this.wer(zu);if(!this.an||!d||!z||!w||von===zu)return'';const c=this.konto(von);
       if(!frei){const s=this.h.sperre();if(s)return s;const ff=this.ff&&this.ff.id===von&&this.ff.bis>j,n=this.nach,na=n&&n.bis>j&&n.id===zu&&!d.gut&&!d.besuch&&(n.r[von]===undefined?3:n.r[von]);
-        if(j-c.z<(ff?170:600))return'';if(this.flug.filter(f=>f.zu===zu).length>=(ff?7:4))return'Warte kurz, da fliegt schon genug.';if(d.besuch&&this.stand['b'+zu]>j)return z.name+' hat schon Besuch.';
-        if(!ff){if(na)n.r[von]=na-1;else{if(c.t<d.p)return'Dafür fehlen dir noch '+(d.p-c.t)+' Taler.';c.t-=d.p;}}c.z=j;c.ff=ff;}
+        if(j-c.z<(ff?170:this.test?300:600))return'';if(this.flug.filter(f=>f.zu===zu).length>=(ff?7:4))return'Warte kurz, da fliegt schon genug.';if(d.besuch&&this.stand['b'+zu]>j)return z.name+' hat schon Besuch.';
+        if(!ff&&!this.test){if(na)n.r[von]=na-1;else{if(c.t<d.p)return'Dafür fehlen dir noch '+(d.p-c.t)+' Taler.';c.t-=d.p;}}c.z=j;c.ff=ff;}
       if(d.besuch){this.stand['b'+zu]=j+7500;this.h.tv({e:'besuch',a,z:zu,v:von});this.kopf(zu,7500);if(!z.bot)this.h.handy(zu,{t:'warn',a,v:w.name,ms:0});this.sag(von);return'';}
       const ms=(c.ff&&!frei?SCHNELL:FLUG)*this.tempo,f={n:++this.nr,a,von,zu,auf:j+ms,ms};this.flug.push(f);this.h.tv({e:'w',n:f.n,a,v:von,z:zu,ms});this.kopf(zu,ms+5500);
       if(!z.bot)this.h.handy(zu,{t:'warn',n:f.n,a,v:w.name,ms:d.gut?0:ms,s:this.konto(zu).sch<=j?1:0});else if(!d.gut&&Math.random()<.15)f.block=true;this.sag(von);return'';}
     kopf(id,ms){const x=this.wer(id);if(x&&!x.bot)this.h.handy(id,{t:'kopfan',ms});}
-    block(id,n,j){const f=this.flug.find(x=>x.n===n),c=this.konto(id);if(!f||f.zu!==id||f.zurueck||DING[f.a].gut||c.sch>j)return false;c.sch=j+SCHILD;f.block=true;this.sag(id);return true;}
+    block(id,n,j){const f=this.flug.find(x=>x.n===n),c=this.konto(id);if(!f||f.zu!==id||f.zurueck||DING[f.a].gut||c.sch>j)return false;if(!this.test)c.sch=j+SCHILD;f.block=true;this.sag(id);return true;}
     an_(f,j){const d=DING[f.a],z=this.wer(f.zu),v=this.wer(f.von);if(!z)return;
       if(f.block&&!f.zurueck&&v){this.h.tv({e:'ab',n:f.n,a:f.a,v:f.von,z:f.zu,ms:SCHNELL*this.tempo});this.flug.push({n:f.n,a:f.a,von:f.zu,zu:f.von,auf:j+SCHNELL*this.tempo,zurueck:true});this.kopf(f.von,SCHNELL+5500);if(!z.bot)this.h.handy(f.zu,{t:'ok'});return;}
       this.h.tv({e:'i',n:f.n,a:f.a,v:f.von,z:f.zu,b:f.zurueck?1:0});if(d.gibt&&!z.bot){this.konto(f.zu).t+=d.gibt;this.sag(f.zu);}
@@ -53,8 +56,8 @@
     schluss(j,s){const mensch=i=>{const x=i&&this.wer(i);return x&&!x.bot&&x.da!==false;};this.h.leute().forEach(x=>{if(!x.bot)this.konto(x.id).t+=x.id===s.sieger?20:10;});if(!this.an)return;
       if(mensch(s.sieger)&&this.h.leute().length>1)this.ff={id:s.sieger,bis:0,weg:j+90000};
       if(mensch(s.letzter)&&s.letzter!==s.sieger){this.rad={id:s.letzter,weg:j+90000};this.spaeter(3800,()=>{if(this.rad&&!this.rad.los)this.h.handy(this.rad.id,{t:'raddran'});});}this.alle();}
-    feuer(id,j){const f=this.ff;if(!f||f.id!==id||f.bis)return;f.bis=j+FEUER;const w=this.wer(id);this.h.tv({e:'ff',id,n:w?w.name:'',ms:FEUER});this.sag(id);}
-    dreh(id,j,feld){const r=this.rad,w=this.wer(id);if(!r||r.id!==id||r.los||!w)return;r.los=true;const f=feld===undefined?Math.floor(Math.random()*RAD.length):feld,q=RAD[f];this.h.tv({e:'rad',id,n:w.name,f,ms:DREH-400,sek:q.sek||0});this.kopf(id,DREH+(q.sek||0)*1000+4000);
+    feuer(id,j){if(this.darf(id)&&!(this.ff&&this.ff.bis))this.ff={id,bis:0,weg:j+90000};const f=this.ff;if(!f||f.id!==id||f.bis)return;f.bis=j+FEUER;const w=this.wer(id);this.h.tv({e:'ff',id,n:w?w.name:'',ms:FEUER});this.sag(id);}
+    dreh(id,j,feld){if(this.darf(id)&&!(this.rad&&this.rad.los)){this.rad={id,weg:j+90000};if(feld===undefined)feld=this.tf++%RAD.length;}const r=this.rad,w=this.wer(id);if(!r||r.id!==id||r.los||!w)return;r.los=true;const f=feld===undefined?Math.floor(Math.random()*RAD.length):feld,q=RAD[f];this.h.tv({e:'rad',id,n:w.name,f,ms:DREH-400,sek:q.sek||0});this.kopf(id,DREH+(q.sek||0)*1000+4000);
       this.spaeter(DREH,()=>{const d=Date.now();if(q.hut)this.hut(id,q.hut);if(q.ding)this.wirf2(q.ding,id);
         if(q.torten){const l=this.h.leute().filter(x=>x.id!==id);for(let i=0;i<q.torten;i++)this.spaeter(i*330,()=>{if(l.length)this.wirf(l[i%l.length].id,'torte',id,Date.now(),true);});}
         if(q.sek){this.spaeter(q.sek*1000,()=>{this.nach={id,bis:Date.now()+20000,r:{}};this.h.leute().forEach(x=>{if(!x.bot&&x.id!==id)this.sag(x.id);});});}});
