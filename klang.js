@@ -78,6 +78,8 @@
     kissen:function(p,t){rausch(p,t,'lowpass',900,160,.7,.6,.004,.2);ton(p,t,'sine',150,60,.4,.004,.14);rausch(p,t+.08,'bandpass',2600,1500,.8,.1,.05,.35);},
     wumm:function(p,t){ton(p,t,'sine',150,32,1,.002,.55);ton(p,t,'triangle',210,48,.6,.001,.2);rausch(p,t,'lowpass',3200,90,.7,.85,.001,.28);rausch(p,t,'highpass',2400,1500,.7,.35,.001,.035);},
     wusch:function(p,t){rausch(p,t,'bandpass',500,3400,1.300,.5,.3,.09);},
+    patsch:function(p,t){rausch(p,t,'bandpass',2600,900,.7,1,.001,.06);rausch(p,t,'highpass',3000,1800,.6,.5,.001,.03);rausch(p,t+.02,'lowpass',1300,280,2,.5,.002,.14);ton(p,t,'sine',420,130,.3,.001,.07);rausch(p,t+.09,'bandpass',900,500,3,.16,.01,.1);},
+    troete:function(p,t){[1,2.01,3].forEach(function(m,i){var o=A.createOscillator(),g=A.createGain();o.type='sawtooth';o.frequency.setValueAtTime(300*m,t);o.frequency.linearRampToValueAtTime(455*m,t+.09);o.frequency.setValueAtTime(455*m,t+.34);o.frequency.linearRampToValueAtTime(330*m,t+.48);huelle(g,t,.02,.17/(i+1),.46);o.connect(g);g.connect(p);o.start(t);o.stop(t+.55);});},
     hauch:function(p,t){[523,659,784,988].forEach(function(f,i){ton(p,t+i*.16,'sine',f,f*1.01,.09,.08,.7);});},
     puls:function(p,t){ton(p,t,'sine',78,52,.4,.008,.1);ton(p,t+.13,'sine',68,46,.28,.008,.1);},
     schnueff:function(p,t){[0,.2,.4].forEach(function(d){rausch(p,t+d,'bandpass',900,1900,2,.22,.09,.04);});},

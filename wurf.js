@@ -2,7 +2,7 @@
 (function(root){
   const DING={
     herz:{n:'Herz',ms:1700,p:2,gut:1,gibt:2},kuss:{n:'Kuss',ms:2300,p:3,gut:1,gibt:2},konfetti:{n:'Konfetti',p:3,gut:1,gibt:1},
-    kissen:{n:'Kissen',p:3},box:{n:'Boxschlag',ms:700,p:4},schnee:{n:'Schneeball',p:4},fisch:{n:'Fisch',ms:900,p:5},wasser:{n:'Wasserbombe',p:5},torte:{n:'Torte',p:6},
+    kissen:{n:'Kissen',p:3},box:{n:'Boxschlag',ms:700,p:4},schnee:{n:'Schneeball',p:4},fisch:{n:'Fisch',ms:1000,p:5},wasser:{n:'Wasserbombe',p:5},torte:{n:'Torte',p:6},
     huhn:{n:'Huhn',p:8,besuch:1},zombie:{n:'Zombie',p:10,besuch:1}
   };
   // Felder am Glücksrad. sek: so lange läuft die Aufgabe, danach dürfen die anderen nachhelfen
@@ -23,13 +23,13 @@
     wer(id){return this.h.leute().find(x=>x.id===id)||null;}
     konto(id){return this.k[id]||(this.k[id]={t:START,sch:0,z:0});}
     sag(id,extra){const c=this.konto(id),j=Date.now(),f=this.ff&&this.ff.id===id?(this.ff.bis?Math.max(1,this.ff.bis-j):-1):0,n=this.nach&&this.nach.id!==id&&this.nach.bis>j&&(this.nach.r[id]===undefined?3:this.nach.r[id])>0?{id:this.nach.id,r:this.nach.r[id]===undefined?3:this.nach.r[id]}:null;
-      const m={t:'wurf',an:this.an?1:0,k:c.t,s:c.sch<=j?1:0,f,n,test:this.test?(this.h.chef&&this.h.chef()===id?2:1):0,l:this.h.leute().map(x=>({id:x.id,n:x.name}))};if(m.test===2&&this.h.zustand)m.z=this.h.zustand();const q=JSON.stringify([m.an,m.k,m.s,f>0?1:f,n,m.test,m.z,m.l]);if(!extra&&this.stand[id]===q)return;this.stand[id]=q;this.h.handy(id,m);}
+      const m={t:'wurf',an:this.an?1:0,k:c.t,s:c.sch<=j?1:0,f,n,test:this.test?2:0,l:this.h.leute().map(x=>({id:x.id,n:x.name}))};if(m.test===2&&this.h.zustand)m.z=this.h.zustand();const q=JSON.stringify([m.an,m.k,m.s,f>0?1:f,n,m.test,m.z,m.l]);if(!extra&&this.stand[id]===q)return;this.stand[id]=q;this.h.handy(id,m);}
     alle(){this.h.leute().forEach(x=>x.bot||this.sag(x.id));}
     neu(id){delete this.stand[id];this.sag(id);}
     spaeter(ms,f){this.plan.push([Date.now()+ms,f]);}
     schalt(an){this.an=!!an;if(!an){this.flug=[];this.plan=[];this.rad=this.ff=this.nach=null;this.h.tv({e:'leer'});}this.alle();}
-    // Testmodus: nichts kostet, der Schild lädt nicht, der Spielleiter startet Freifeuer und Rad selbst (Felder der Reihe nach)
-    darf(id){return this.an&&this.test&&!!this.h.chef&&this.h.chef()===id;}
+    // Testmodus: nichts kostet, der Schild lädt nicht, jeder am Tisch startet Freifeuer und Rad selbst; einschalten kann ihn nur der Spielleiter (Felder der Reihe nach)
+    darf(id){return this.an&&this.test;}
     pruef(an){this.test=!!an;this.tf=0;if(an)Object.keys(this.k).forEach(i=>{this.k[i].sch=0;});this.alle();}
     // Ein Wurf. frei: kostet nichts (Rache vom Computer, Tortenregen)
     wirf(von,a,zu,j,frei){const d=Object.prototype.hasOwnProperty.call(DING,a)?DING[a]:null,w=this.wer(von),z=this.wer(zu);if(!this.an||!d||!z||!w||(von===zu&&!this.darf(von)))return'';const c=this.konto(von);
