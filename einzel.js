@@ -28,5 +28,5 @@
     c.on('data',function(d){if(d&&d.buffer&&d.byteLength!==undefined&&!(d instanceof ArrayBuffer))d=d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength);if(!(d instanceof ArrayBuffer)||d.byteLength<60||d.byteLength>150000)return;var n=new DataView(d).getUint32(0);if(n<=letzt&&letzt-n<1000)return;letzt=n;var we=wer();if(we)(t.ein=t.ein||{})[we]=Date.now();if(offen)naechst=d;else mal(d);});
     var weg=function(){var i=wer();setTimeout(function(){var e=i&&t.B[i];if(e&&e.c===c){delete t.B[i];if(e.parentNode)e.remove();t.neu();}},8000);};c.on('close',weg);c.on('error',weg);};
   Empfang.prototype.info=function(i){var e=this.B[i];if(!e)return'kein Bild angekommen';return'Weg '+((this.weg||0)+1)+' · '+(Date.now()-e.zeit>3000?'steht':e.fps+'/s')+' · '+Math.round(e.kb)+' KB · '+e.videoWidth+'x'+e.videoHeight+' · hell '+(e.hell===undefined?'?':e.hell)+' (Handy '+(e.ph===undefined?'?':e.ph)+')'+(e.err?' · Fehler '+e.err:'');};
-  root.Einzel={Sender:Sender,Empfang:Empfang};
+  root.Einzel={hell:hell,Sender:Sender,Empfang:Empfang};
 })(window);
