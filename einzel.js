@@ -1,5 +1,5 @@
-// Zweiter Bildweg für Fernseher: Einzelbilder statt Videos.
-// LG und andere Fernseher können offiziell nur ein Video auf einmal zeigen; ab mehreren werden sie schwarz. Bilder kann man beliebig viele malen
+// Zweiter Bildweg für Fernseher: Einzelbilder statt Videos, nur als Rückfall, wenn Videos stehen bleiben
+// (oder mit ?einzel in der Adresse)
 (function(root){
   // Hellster Wert eines Bildes, um echtes Schwarz von einem Anzeigefehler zu unterscheiden
   var hc=null;function hell(q){try{if(!hc){hc=document.createElement('canvas');hc.width=hc.height=8;}var k=hc.getContext('2d');k.clearRect(0,0,8,8);k.drawImage(q,0,0,8,8);var d=k.getImageData(0,0,8,8).data,m=0;for(var i=0;i<d.length;i+=4)m=Math.max(m,d[i],d[i+1],d[i+2]);return m;}catch(e){return 0;}}
