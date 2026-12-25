@@ -1,8 +1,8 @@
 // Werfen und Verschenken: Herz, Kissen, Torte, Zombie … Preise, Regeln und Glücksrad. Der Ablauf läuft nur auf dem Tisch-Gerät
 (function(root){
   const DING={
-    herz:{n:'Herz',p:2,gut:1,gibt:2},kuss:{n:'Kuss',p:3,gut:1,gibt:2},konfetti:{n:'Konfetti',p:3,gut:1,gibt:1},
-    kissen:{n:'Kissen',p:3},box:{n:'Boxschlag',p:4},schnee:{n:'Schneeball',p:4},fisch:{n:'Fisch',p:5},wasser:{n:'Wasserbombe',p:5},torte:{n:'Torte',p:6},
+    herz:{n:'Herz',ms:1700,p:2,gut:1,gibt:2},kuss:{n:'Kuss',ms:2300,p:3,gut:1,gibt:2},konfetti:{n:'Konfetti',p:3,gut:1,gibt:1},
+    kissen:{n:'Kissen',p:3},box:{n:'Boxschlag',ms:700,p:4},schnee:{n:'Schneeball',p:4},fisch:{n:'Fisch',ms:900,p:5},wasser:{n:'Wasserbombe',p:5},torte:{n:'Torte',p:6},
     huhn:{n:'Huhn',p:8,besuch:1},zombie:{n:'Zombie',p:10,besuch:1}
   };
   // Felder am Glücksrad. sek: so lange läuft die Aufgabe, danach dürfen die anderen nachhelfen
@@ -34,10 +34,10 @@
     // Ein Wurf. frei: kostet nichts (Rache vom Computer, Tortenregen)
     wirf(von,a,zu,j,frei){const d=Object.prototype.hasOwnProperty.call(DING,a)?DING[a]:null,w=this.wer(von),z=this.wer(zu);if(!this.an||!d||!z||!w||(von===zu&&!this.darf(von)))return'';const c=this.konto(von);
       if(!frei){const s=this.h.sperre();if(s)return s;const ff=this.ff&&this.ff.id===von&&this.ff.bis>j,n=this.nach,na=n&&n.bis>j&&n.id===zu&&!d.gut&&!d.besuch&&(n.r[von]===undefined?3:n.r[von]);
-        if(j-c.z<(ff?170:this.test?300:600))return'';if(this.flug.filter(f=>f.zu===zu).length>=(ff?7:4))return'Warte kurz, da fliegt schon genug.';if(d.besuch&&!this.test&&this.stand['b'+zu]>j)return z.name+' hat schon Besuch.';
+        if(j-c.z<(ff||this.test?70:250))return'';if(this.flug.filter(f=>f.zu===zu).length>=(ff||this.test?18:6))return'Warte kurz, da fliegt schon genug.';if(d.besuch&&!this.test&&this.stand['b'+zu]>j)return z.name+' hat schon Besuch.';
         if(!ff&&!this.test){if(na)n.r[von]=na-1;else{if(c.t<d.p)return'Dafür fehlen dir noch '+(d.p-c.t)+' Taler.';c.t-=d.p;}}c.z=j;c.ff=ff;}
-      if(d.besuch){this.stand['b'+zu]=j+7500;this.h.tv({e:'besuch',a,z:zu,v:von});this.kopf(zu,7500);if(!z.bot)this.h.handy(zu,{t:'warn',a,v:w.name,ms:0});this.sag(von);return'';}
-      const ms=(c.ff&&!frei?SCHNELL:FLUG)*this.tempo,f={n:++this.nr,a,von,zu,auf:j+ms,ms};this.flug.push(f);this.h.tv({e:'w',n:f.n,a,v:von,z:zu,ms});this.kopf(zu,ms+5500);
+      if(d.besuch){this.stand['b'+zu]=j+8000;this.h.tv({e:'besuch',a,z:zu,v:von});this.kopf(zu,8500);if(!z.bot)this.h.handy(zu,{t:'warn',a,v:w.name,ms:0});this.sag(von);return'';}
+      const ms=(c.ff&&!frei?SCHNELL:d.ms||FLUG)*this.tempo,f={n:++this.nr,a,von,zu,auf:j+ms,ms};this.flug.push(f);this.h.tv({e:'w',n:f.n,a,v:von,z:zu,ms});this.kopf(zu,ms+5500);
       if(!z.bot)this.h.handy(zu,{t:'warn',n:f.n,a,v:w.name,ms:d.gut?0:ms,s:this.konto(zu).sch<=j?1:0});else if(!d.gut&&Math.random()<.15)f.block=true;this.sag(von);return'';}
     kopf(id,ms){const x=this.wer(id);if(x&&!x.bot)this.h.handy(id,{t:'kopfan',ms});}
     block(id,n,j){const f=this.flug.find(x=>x.n===n),c=this.konto(id);if(!f||f.zu!==id||f.zurueck||DING[f.a].gut||c.sch>j)return false;if(!this.test)c.sch=j+SCHILD;f.block=true;this.sag(id);return true;}
