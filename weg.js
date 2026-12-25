@@ -3,7 +3,7 @@
 (function(root){
   var NAME=['Video','Einzelbilder','Umweg über den Haupttisch'],WARTE=12000;
   // h: leute() [{id,name,kam}], video(id), ruf(id) Anruf oder null, ez Einzel.Empfang, melde() Stufen haben sich geändert, zeig() neu zeichnen
-  function Weg(h){this.M={};this.h=h;this.st={};this.x={};this.um={};}
+  function Weg(h){this.M={};this.feld={};this.h=h;this.st={};this.x={};this.um={};}
   var P=Weg.prototype;
   P.stufe=function(i){return Math.max(this.h.ez.an?1:0,this.st[i]||0);};
   // Manche Fernseher (Philips mit Titan OS) entschlüsseln das Video, ihr Videofeld startet aber nie. Dann die fertigen Bilder selbst abholen und malen
@@ -11,16 +11,21 @@
   P.malen=function(i){var t=this,st=this.h.strom(i),tr=st&&st.getVideoTracks()[0];if(!tr||!this.kann())return false;var kl=tr.clone(),r;try{r=new root.MediaStreamTrackProcessor({track:kl}).readable.getReader();}catch(x){kl.stop();return false;}
     var e=document.createElement('div'),c=document.createElement('canvas'),k=c.getContext('2d');e.className='cam';e.bild=c;e.appendChild(c);e.readyState=4;e.paused=false;e.play=function(){return Promise.resolve();};e.n=e.fps=e.fn=0;e.ft=e.zeit=Date.now();e.strom=st;this.M[i]=e;
     var aus=function(){try{r.cancel().catch(function(){});}catch(x){}kl.stop();},f=function(){r.read().then(function(q){var b=q.value;if(q.done||t.M[i]!==e){if(b)b.close();return aus();}var w=b.displayWidth,h=b.displayHeight,neu=c.width!==w||c.height!==h||!e.n;if(neu){c.width=w;c.height=h;}try{k.drawImage(b,0,0,w,h);}catch(x){}b.close();e.videoWidth=w;e.videoHeight=h;e.n++;e.fn++;e.zeit=Date.now();if(e.zeit-e.ft>2000){e.fps=Math.round(e.fn/(e.zeit-e.ft)*1000);e.fn=0;e.ft=e.zeit;}if(neu)t.h.zeig();f();},aus);};f();return true;};
+  // Auf Fernsehern gar kein Videofeld benutzen: dort flackert es am Anfang, liegt über allem oder bleibt schwarz
+  P.gleich=function(i){if(root.Spiegel!==false||this.stufe(i)||this.feld[i]||!this.kann()||/[?&]feld/.test(location.search))return false;if(!this.M[i]&&!this.malen(i)){this.feld[i]=1;return false;}return true;};
   P.ohne=function(i){var e=this.M[i];delete this.M[i];if(e&&e.parentNode)e.remove();};
   P.setz=function(i,n){this.ohne(i);this.st[i]=n;this.x[i]=null;var e=this.h.ez.B[i];if(e){delete this.h.ez.B[i];if(e.parentNode)e.remove();}};
   // Bild, das der Haupttisch weiterreicht. Nach einer Pause zählt das Handy vielleicht wieder von vorn, deshalb frisch anfangen
   P.nimm=function(i,d){if(this.stufe(i)!==2)return;var j=Date.now(),u=this.um[i];if(!u||j-u.j>3000){u=this.um[i]={on:function(n,f){if(n==='data')this.f=f;}};this.h.ez.nimm(u,function(){return i;});}u.j=j;u.f(d);};
   P.bild=function(i){var m=this.M[i];if(m)return m.n>0&&Date.now()-m.zeit<4000;if(this.stufe(i)){var e=this.h.ez.B[i];return!!e&&e.n>0&&Date.now()-e.zeit<4000;}var v=this.h.video(i),q=v&&v.getVideoPlaybackQuality?v.getVideoPlaybackQuality().totalVideoFrames:v&&v.webkitDecodedFrameCount;return!!v&&v.videoWidth>0&&v.currentTime>0&&q!==0;};
-  P.takt=function(){var t=this,neu=false,j=Date.now();this.h.leute().forEach(function(p){var i=p.id,x=t.x[i]||(t.x[i]={seit:j,alt:t.x[i]&&t.x[i].alt});var ma=t.M[i],sm=t.h.strom(i);if(ma&&sm&&sm!==ma.strom){t.ohne(i);t.malen(i);x.seit=j;}if(!p.kam){x.seit=j;return;}if(t.bild(i)){x.ok=true;x.seit=j;return;}
+  P.takt=function(){var t=this,neu=false,j=Date.now();this.h.leute().forEach(function(p){var i=p.id,x=t.x[i]||(t.x[i]={seit:j,alt:t.x[i]&&t.x[i].alt});var ma=t.M[i],sm=t.h.strom(i);if(ma&&!sm){t.ohne(i);ma=null;}if(ma&&sm!==ma.strom){t.ohne(i);t.malen(i);x.seit=j;}if(!p.kam){x.seit=j;return;}if(ma&&!t.M[i])return;
+      if(t.M[i]&&!t.M[i].n&&j-x.seit>5000&&!t.feld[i]){t.merk(i,'selbst gemalt: es kommt nichts');t.ohne(i);t.feld[i]=1;x.seit=j;t.h.zeig();return;}
+      if(t.bild(i)){x.ok=true;x.seit=j;return;}
       // Stehendes Video hat einen eigenen Wächter in tisch.html, stehende Einzelbilder gehen hier weiter
       var s=t.stufe(i);if(x.ok&&!s&&!t.M[i])return;t.grund(i,x);
       var vf=t.h.video(i);if(!s&&!t.M[i]&&sm&&vf&&!vf.videoWidth&&j-x.seit>(merkt()?1500:5000)&&t.malen(i)){t.merk(i,x.g||'Videofeld startet nicht');merkt(1);x.seit=j;return;}if(j-x.seit<(x.ok?6000:WARTE))return;var da=s&&t.h.ez.ein&&j-(t.h.ez.ein[i]||0)<2500;
       if(da){/* kommt an, wird nur nicht gemalt: andere Art zu malen, der Weg selbst ist gut */if((t.mal||0)<2){t.mal=(t.mal||0)+1;t.merk(i,x.g);t.h.ez.weiter();t.x={};}return;}
+      if(!s&&x.ok&&!(x.fr&&j-x.fr<180000)){/* erst einmal frisch verbinden */x.fr=j;x.seit=j;t.h.frisch(i);return;}
       if(s<2){t.merk(i,(x.ok?'blieb stehen, ':'')+(x.g||'nichts angekommen'));t.setz(i,s+1);neu=true;}});if(neu){this.h.melde();this.h.zeig();}};
   P.merk=function(i,g){this.war=this.war||{};var l=this.war[i]=this.war[i]||[];l.push(NAME[this.stufe(i)]+': '+g);this.war[i]=l.slice(-4);};
   // Warum kein Bild? Für die Prüfung am Handy des Spielleiters
