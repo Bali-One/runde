@@ -1,11 +1,17 @@
 // Wie die Kamerabilder zu diesem Fernseher kommen, je Person: 0 Video, 1 Einzelbilder direkt vom Handy, 2 Einzelbilder über den Haupttisch.
 // Kommt auf einem Weg nichts an, geht es von selbst zum nächsten. Der letzte nutzt nur die Leitung, über die auch das Spiel läuft
 (function(root){
-  var NAME=['Video','Einzelbilder','Umweg über den Haupttisch'],WARTE=12000;
+  var NAME=['Video','Einzelbilder','Umweg über den Haupttisch'],WARTE=12000,ARTEN={feld:0,mal:0,einzel:1,umweg:2};
   // h: leute() [{id,name,kam}], video(id), ruf(id) Anruf oder null, ez Einzel.Empfang, melde() Stufen haben sich geändert, zeig() neu zeichnen
-  function Weg(h){this.M={};this.feld={};this.h=h;this.st={};this.x={};this.um={};this.hand={};this.basis=0;try{var g=(localStorage.getItem('mm_weg')||'').split('.');if((g[0]==='1'||g[0]==='2')&&Date.now()-g[1]<6048e5)this.basis=+g[0];}catch(e){}}
+  function Weg(h){this.M={};this.feld={};this.h=h;this.st={};this.x={};this.um={};this.hand={};this.basis=0;try{var g=(localStorage.getItem('mm_weg')||'').split('.');if((g[0]==='1'||g[0]==='2')&&Date.now()-g[1]<6048e5)this.basis=+g[0];g=(localStorage.getItem('mm_fest')||'').split('.');if(ARTEN[g[0]]!==undefined&&Date.now()-g[1]<2592e6)this.vorgabe(g[0],true);}catch(e){}}
   var P=Weg.prototype;
   P.stufe=function(i){return Math.max(this.h.ez.an?1:0,this.st[i]===undefined?this.basis:this.st[i]);};
+  // Auf welche Art kommt das Bild gerade: feld Videofeld, mal selbst gemalt, einzel, umweg
+  P.art=function(i){var s=this.stufe(i);return s===2?'umweg':s===1?'einzel':this.M[i]?'mal':'feld';};
+  // Womit neue Mitspieler hier anfangen. fest: von jemandem ausprobiert und für gut befunden, geht vor
+  P.vorgabe=function(a,fest){if(this.fest&&!fest)return;if(fest)this.fest=a;this.start=a;this.basis=ARTEN[a];};
+  P.merke=function(a){this.vorgabe(a,true);try{localStorage.setItem('mm_fest',a+'.'+Date.now());}catch(e){}};
+  P.nutze=function(a,i){this.setz(i,ARTEN[a]);this.hand[i]=Date.now();if(a==='feld')this.feld[i]=1;else delete this.feld[i];this.will=this.will||{};this.will[i]=a;/* Kommt der Strom erst gleich wieder, malt gleich() ihn dann selbst */var sm=this.h.strom(i),tr=sm&&sm.getVideoTracks()[0];if(a==='mal'&&tr&&tr.readyState==='live'&&!this.malen(i))this.feld[i]=1;this.h.melde();this.h.zeig();};
   // Manche Fernseher (Philips mit Titan OS) entschlüsseln das Video, ihr Videofeld startet aber nie. Dann die fertigen Bilder selbst abholen und malen
   P.kann=function(){return typeof root.MediaStreamTrackProcessor==='function';};
   P.malen=function(i){var t=this,st=this.h.strom(i),tr=st&&st.getVideoTracks()[0];if(!tr||!this.kann())return false;var kl=tr.clone(),r;try{r=new root.MediaStreamTrackProcessor({track:kl}).readable.getReader();}catch(x){kl.stop();return false;}
@@ -16,7 +22,7 @@
       if(e.halt&&jt<(e.haltBis||0)&&!neu&&wart.length<8){var z=frei.pop()||document.createElement('canvas');if(z.width!==w||z.height!==h){z.width=w;z.height=h;}try{z.getContext('2d').drawImage(b,0,0,w,h);}catch(x){}wart.push({c:z,t:tz});if(!lz){lz=true;requestAnimationFrame(zeigen);}}else{wart.length=0;try{k.drawImage(b,0,0,w,h);}catch(x){}e.tz=tz;}
       b.close();e.n++;e.fn++;e.zeit=Date.now();if(e.zeit-e.ft>2000){e.fps=Math.round(e.fn/(e.zeit-e.ft)*1000);e.fn=0;e.ft=e.zeit;}if(neu)t.h.zeig();f();},aus);};f();return true;};
   // Auf Fernsehern gar kein Videofeld benutzen: dort flackert es am Anfang, liegt über allem oder bleibt schwarz
-  P.gleich=function(i){if(root.Spiegel!==false||this.stufe(i)||this.feld[i]||!this.kann()||/[?&]feld/.test(location.search))return false;if(!this.M[i]&&!this.malen(i)){this.feld[i]=1;return false;}return true;};
+  P.gleich=function(i){if(this.start==='feld'||(root.Spiegel!==false&&this.start!=='mal'&&(this.will||{})[i]!=='mal')||this.stufe(i)||this.feld[i]||!this.kann()||/[?&]feld/.test(location.search))return false;if(!this.M[i]&&!this.malen(i)){this.feld[i]=1;return false;}return true;};
   // Wie lange braucht ein Bild vom Handy bis hierher: Verpacken und Auspacken fest, der Puffer gemessen
   P.puffer=function(){var t=this;Object.keys(this.M).forEach(function(i){var e=t.M[i],a=t.h.ruf(i),c=a&&a.peerConnection;if(!c||!c.getStats)return;c.getStats().then(function(st){st.forEach(function(q){if(q.type!=='inbound-rtp'||(q.kind||q.mediaType)!=='video'||!q.jitterBufferEmittedCount)return;var n=q.jitterBufferEmittedCount-(e.jn||0),d=q.jitterBufferDelay-(e.jd||0);e.jn=q.jitterBufferEmittedCount;e.jd=q.jitterBufferDelay;if(n>0&&d>=0)e.vz=e.vz*.4+.6*(45+Math.max(0,Math.min(400,d/n*1000)));});},function(){});});};
   P.ohne=function(i){var e=this.M[i];delete this.M[i];if(e&&e.parentNode)e.remove();};
@@ -35,11 +41,11 @@
       if(da){/* kommt an, wird nur nicht gemalt: andere Art zu malen, der Weg selbst ist gut */if((t.mal||0)<2){t.mal=(t.mal||0)+1;t.merk(i,x.g);t.h.ez.weiter();t.x={};}return;}
       if(!s&&x.ok&&!(x.fr&&j-x.fr<180000)){/* erst einmal frisch verbinden */x.fr=j;x.seit=j;t.h.frisch(i);return;}
       if(s<2){t.merk(i,(x.ok?'blieb stehen, ':'')+(x.g||'nichts angekommen'));t.setz(i,s+1);neu=true;}});if(neu){this.h.melde();this.h.zeig();}};
-  P.merk=function(i,g){this.war=this.war||{};var l=this.war[i]=this.war[i]||[];l.push(NAME[this.stufe(i)]+': '+g);this.war[i]=l.slice(-4);};
+  P.merk=function(i,g){this.mz=this.mz||{};this.mz[i]=(this.mz[i]||0)+1;this.war=this.war||{};var l=this.war[i]=this.war[i]||[];l.push(NAME[this.stufe(i)]+': '+g);this.war[i]=l.slice(-4);};
   // Warum kein Bild? Für die Prüfung am Handy des Spielleiters
   P.grund=function(i,x){if(this.M[i]){x.g='selbst gemalt, es kommt nichts';return;}if(this.stufe(i)){var ein=this.h.ez.ein&&this.h.ez.ein[i];x.g=ein&&Date.now()-ein<2500?'Bilder kommen an, werden aber nicht gemalt':ein?'es kommen keine Bilder mehr':'keine Verbindung';return;}var a=this.h.ruf(i),c=a&&a.peerConnection;if(!c){x.g='kein Anruf angekommen';return;}var z=c.iceConnectionState;if(z!=='connected'&&z!=='completed'){x.g='Leitung kommt nicht zustande ('+z+')';return;}if(!c.getStats)return;var v=this.h.video(i);c.getStats().then(function(st){var r=null,co={};st.forEach(function(e){if(e.type==='codec')co[e.id]=e.mimeType;if(e.type==='inbound-rtp'&&(e.kind||e.mediaType)==='video')r=e;});if(!r){x.g='Leitung steht, aber kein Video';return;}var f=String(co[r.codecId]||'').replace('video/','');x.g=!(r.packetsReceived>0)?'Leitung steht, es kommt nichts':!(r.framesDecoded>0)?'Video kommt an, der Fernseher kann es nicht lesen'+(f?' ('+f+')':''):'Video wird gelesen, aber nicht angezeigt ('+[f,v?v.videoWidth+'x'+v.videoHeight:'kein Videofeld',v&&v.paused?'angehalten':'',v&&v.pf||'',v?'Zustand '+v.readyState:''].filter(Boolean).join(', ')+')';},function(){});};
   // Von Hand weiter: Video, Einzelbilder, Umweg, dann zwei andere Arten zu malen, dann von vorn
-  P.weiter=function(i){var t=this;this.h.leute().forEach(function(p){if(i&&p.id!==i)return;delete t.feld[p.id];t.hand[p.id]=1;t.setz(p.id,(t.stufe(p.id)+1)%3);});this.h.melde();this.h.zeig();};
+  P.weiter=function(i){var t=this;this.h.leute().forEach(function(p){if(i&&p.id!==i)return;delete t.feld[p.id];t.hand[p.id]=Date.now();t.setz(p.id,(t.stufe(p.id)+1)%3);});this.h.melde();this.h.zeig();};
   // Welcher Weg auf diesem Fernseher klappt, wenn Video hier noch nie ging. Gilt eine Woche, danach wird Video wieder probiert
   P.lern=function(i){var s=this.stufe(i);try{if(!s){if(!this.gut){this.gut=true;this.basis=0;localStorage.setItem('mm_weg','video');}return;}if(this.gut||this.hand[i]||!(this.war&&this.war[i])||this.basis===s||localStorage.getItem('mm_weg')==='video')return;this.basis=s;localStorage.setItem('mm_weg',s+'.'+Date.now());}catch(e){}};
   P.lage=function(){var t=this,l=this.h.leute();return{g:geraet(),i:l.map(function(p){return p.id;}),l:l.map(function(p){var i=p.id,s=t.stufe(i),e=t.h.ez.B[i],x=t.x[i]||{},ok=t.bild(i),w=(t.war&&t.war[i]||[]).join('; ');return p.name+': '+(!p.kam?'Handy schickt kein Bild'+(KEIN[p.kg]?', '+KEIN[p.kg]:''):(ok?'Bild da':x.ok?'Bild steht':'noch kein Bild')+', '+NAME[s]+(t.M[i]?' selbst gemalt':'')+(s&&t.h.ez.weg?' (Anzeigeart '+(t.h.ez.weg+1)+')':'')+(ok&&(e=t.M[i]||s&&e)?', '+e.fps+' pro Sekunde':'')+(!ok&&x.g?' ('+x.g+')':''))+(w?'. Vorher ging nicht: '+w:'');})};};
@@ -47,5 +53,5 @@
   // Hat das Videofeld hier schon einmal versagt, beim nächsten Mal nicht mehr lange warten
   function merkt(n){try{if(n)localStorage.setItem('mm_malen','1');return localStorage.getItem('mm_malen')==='1';}catch(e){return false;}}
   var KEIN={aus:'Kamera ausgeschaltet',nein:'Kamera nicht erlaubt',belegt:'Kamera von einer anderen App belegt',fehlt:'keine Kamera gefunden',zu:'Seite nicht vorne offen oder Bildschirm aus',ende:'Kamera wurde unterbrochen'};
-  root.Weg=Weg;
+  Weg.geraet=geraet;Weg.KEIN=KEIN;root.Weg=Weg;
 })(window);
