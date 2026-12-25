@@ -23,7 +23,7 @@
     wer(id){return this.h.leute().find(x=>x.id===id)||null;}
     konto(id){return this.k[id]||(this.k[id]={t:START,sch:0,z:0});}
     sag(id,extra){const c=this.konto(id),j=Date.now(),f=this.ff&&this.ff.id===id?(this.ff.bis?Math.max(1,this.ff.bis-j):-1):0,n=this.nach&&this.nach.id!==id&&this.nach.bis>j&&(this.nach.r[id]===undefined?3:this.nach.r[id])>0?{id:this.nach.id,r:this.nach.r[id]===undefined?3:this.nach.r[id]}:null;
-      const m={t:'wurf',an:this.an?1:0,k:c.t,s:c.sch<=j?1:0,f,n,test:this.test?2:0,l:this.h.leute().map(x=>({id:x.id,n:x.name}))};if(m.test===2&&this.h.zustand)m.z=this.h.zustand();const q=JSON.stringify([m.an,m.k,m.s,f>0?1:f,n,m.test,m.z,m.l]);if(!extra&&this.stand[id]===q)return;this.stand[id]=q;this.h.handy(id,m);}
+      const m={t:'wurf',an:this.an?1:0,k:c.t,s:c.sch<=j?1:0,f,n,test:this.test?2:0,l:this.h.leute().map(x=>({id:x.id,n:x.name}))};if(m.test===2&&this.h.zustand)m.z=this.h.zustand(id);const q=JSON.stringify([m.an,m.k,m.s,f>0?1:f,n,m.test,m.z,m.l]);if(!extra&&this.stand[id]===q)return;this.stand[id]=q;this.h.handy(id,m);}
     alle(){this.h.leute().forEach(x=>x.bot||this.sag(x.id));}
     neu(id){delete this.stand[id];this.sag(id);}
     spaeter(ms,f){this.plan.push([Date.now()+ms,f]);}

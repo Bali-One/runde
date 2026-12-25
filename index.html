@@ -167,6 +167,8 @@ function wmal(){var m=wo,me=m.ich,f=me.frage,p=m.phase,hell=!(p==='nacht'||p==='
   wakts=A;wakt();}
 // ---------- Werfen und Gesichtserkennung ----------
 var WH=new WurfH(function(m){if(con&&con.open)con.send(m);},'s-'+id,function(h,p,k){blatt(h,p,k);}),GS=new Gesicht($('ich'),function(p){if(con&&con.open&&(!con.dataChannel||con.dataChannel.bufferedAmount<20000))con.send({t:'kopf',p:p});});
+// Testmodus: wie viele Bilder dieses Handy wirklich losschickt, und was es bremst
+var MES={};setInterval(function(){if(!WH.m||WH.m.test!==2||!con){WH.eig='';return;}var a=gerufen[con.peer],c=a&&a.peerConnection;if(!c||!c.getStats)return;c.getStats().then(function(st){st.forEach(function(e){if(e.type!=='outbound-rtp'||(e.kind||e.mediaType)!=='video')return;var j=performance.now(),n=e.framesEncoded||0;if(MES.j&&n>=MES.n)WH.eig=Math.round((n-MES.n)/(j-MES.j)*1000)+' pro Sekunde'+({cpu:', Handy ausgelastet',bandwidth:', WLAN bremst'}[e.qualityLimitationReason]||'');MES={j:j,n:n};});if(WH.offen)WH.mal();},function(){});},4000);
 function gesichtRaus(){if(!drin||!strom||!con||!con.open)return;var f=GS.foto(96);if(f){WH.fo['s-'+id]=f;con.send({t:'gesicht',d:f});}}GS.fertig=function(){setTimeout(gesichtRaus,300);};
 // Kurz nach dem Hinsetzen laden, solange noch kein Spiel läuft. Ein erstes Bild geht schon vorher raus
 function gesichtStart(){setTimeout(gesichtRaus,2200);setTimeout(function(){if(drin&&strom)GS.laden();},3000);}
