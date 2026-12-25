@@ -46,6 +46,6 @@
   function geraet(){var u=navigator.userAgent,m=/Titan|Philips|NETTV/i.test(u)?'Philips':/Web0S|webOS/i.test(u)?'LG':/Tizen/i.test(u)?'Samsung':/BRAVIA/i.test(u)?'Sony':/VIDAA|Hisense/i.test(u)?'Hisense':/AFT[A-Z]/.test(u)?'Fire TV':/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows|Macintosh|CrOS|Linux/.test(u)?'Computer':'Gerät',v=(u.match(/Chrome\/(\d+)/)||[])[1],s=(u.match(/Version\/([\d.]+)/)||[])[1];return m+(v?', Chrome '+v:s?', Safari '+s:'');}
   // Hat das Videofeld hier schon einmal versagt, beim nächsten Mal nicht mehr lange warten
   function merkt(n){try{if(n)localStorage.setItem('mm_malen','1');return localStorage.getItem('mm_malen')==='1';}catch(e){return false;}}
-  var KEIN={aus:'Kamera beim Hinsetzen ausgeschaltet',nein:'Kamera nicht erlaubt',belegt:'Kamera von einer anderen App belegt',fehlt:'keine Kamera gefunden',zu:'Seite nicht vorne offen oder Bildschirm aus',ende:'Kamera wurde unterbrochen'};
+  var KEIN={aus:'Kamera ausgeschaltet',nein:'Kamera nicht erlaubt',belegt:'Kamera von einer anderen App belegt',fehlt:'keine Kamera gefunden',zu:'Seite nicht vorne offen oder Bildschirm aus',ende:'Kamera wurde unterbrochen'};
   root.Weg=Weg;
 })(window);

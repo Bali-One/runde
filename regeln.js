@@ -9,15 +9,15 @@
     weg:function(id){var i=this.spieler.indexOf(this.finde(id));if(i<0)return;var s=this.spieler[i];this.stapel=mische(this.stapel.concat(s.hand));this.spieler.splice(i,1);if(this.phase!=='spiel')return;
       if(this.aktive().length<2){this.phase='lobby';this.spieler.forEach(function(x){x.hand=[];x.wartet=false;});return;}if(i<this.dran)this.dran--;else if(i===this.dran){this.dran=(this.dran+this.spieler.length-1)%this.spieler.length;this.weiter();}},
     aktive:function(){return this.spieler.filter(function(s){return !s.wartet;});},
-    start:function(){if(this.spieler.length<2)return false;var n=this.spieler.length>4?2:1,d=[],k=0;for(var i=0;i<n;i++)F.forEach(function(f){W.forEach(function(w){d.push({f:f,w:w,n:k++});});});this.stapel=mische(d);this.ablage=[];
-      this.spieler.forEach(function(s){s.hand=this.stapel.splice(0,5);s.mau=false;s.frist=0;s.wartet=false;},this);
+    start:function(){if(this.spieler.filter(function(s){return!s.aus;}).length<2)return false;var n=this.spieler.length>4?2:1,d=[],k=0;for(var i=0;i<n;i++)F.forEach(function(f){W.forEach(function(w){d.push({f:f,w:w,n:k++});});});this.stapel=mische(d);this.ablage=[];
+      this.spieler.forEach(function(s){s.hand=s.aus?[]:this.stapel.splice(0,5);s.mau=false;s.frist=0;s.wartet=!!s.aus;},this);
       // Startkarte ohne Sonderwirkung
       for(i=0;i<this.stapel.length;i++)if(['7','8','B'].indexOf(this.stapel[i].w)<0)break;this.ablage.push(this.stapel.splice(i,1)[0]);
-      this.phase='spiel';this.ziehen=0;this.wunsch=null;this.gezogen=false;this.sieger=null;this.dran=this.runde%this.spieler.length;this.runde++;this.melde({art:'start'});return true;},
+      this.phase='spiel';this.ziehen=0;this.wunsch=null;this.gezogen=false;this.sieger=null;this.dran=this.runde%this.spieler.length;while(this.spieler[this.dran].wartet)this.dran=(this.dran+1)%this.spieler.length;this.runde++;this.melde({art:'start'});return true;},
     oben:function(){return this.ablage[this.ablage.length-1];},
     passt:function(k){var o=this.oben();if(this.ziehen)return k.w==='7';if(k.w==='B')return o.w!=='B';if(this.wunsch)return k.f===this.wunsch;return k.f===o.f||k.w===o.w;},
     nimm:function(s,n){var g=[];for(var i=0;i<n;i++){if(!this.stapel.length){var o=this.ablage.pop();this.stapel=mische(this.ablage);this.ablage=[o];}if(!this.stapel.length)break;g.push(this.stapel.pop());}s.hand=s.hand.concat(g);if(s.hand.length>1){s.mau=false;s.frist=0;}return g.length;},
-    weiter:function(){this.gezogen=false;var n=this.spieler.length;for(var i=0;i<n;i++){this.dran=(this.dran+1)%n;if(!this.spieler[this.dran].wartet)return;}},
+    weiter:function(){this.gezogen=false;var n=this.spieler.length;for(var i=0;i<n;i++){this.dran=(this.dran+1)%n;if(!this.spieler[this.dran].wartet&&!this.spieler[this.dran].pause)return;}},
     istDran:function(id){return this.phase==='spiel'&&this.spieler[this.dran]&&this.spieler[this.dran].id===id;},
     lege:function(id,nr,wunsch,jetzt){if(!this.istDran(id))return false;var s=this.finde(id),i=-1;s.hand.forEach(function(k,q){if(k.n===nr)i=q;});if(i<0||!this.passt(s.hand[i]))return false;var k=s.hand[i];if(k.w==='B'&&s.hand.length>1&&F.indexOf(wunsch)<0)return false;
       s.hand.splice(i,1);this.ablage.push(k);this.wunsch=null;this.melde({art:'legen',wer:id,karte:k});

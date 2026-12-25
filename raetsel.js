@@ -6,7 +6,7 @@
   var GEMEIN={
     dran:function(){return null;},
     // Wer mitspielt; kurz Abwesende behalten ihre Hinweise, danach werden sie neu verteilt
-    anwesend:function(j){var t=this;this.wegS=this.wegS||{};return this.s.filter(function(x){if(x.p.da){delete t.wegS[x.id];return true;}if(!t.wegS[x.id])t.wegS[x.id]=j;return j-t.wegS[x.id]<20000;});},
+    anwesend:function(j){var t=this;this.wegS=this.wegS||{};return this.s.filter(function(x){if(x.p.da){delete t.wegS[x.id];return true;}if(x.p.weg)return false;if(!t.wegS[x.id])t.wegS[x.id]=j;return j-t.wegS[x.id]<20000;});},
     teile:function(id,n,j){var a=this.anwesend(j).map(function(x){return x.id;}),i=a.indexOf(id),r=[];if(i<0||!n)return r;if(a.length>=n)return[i%n];for(var k=i;k<n;k+=a.length)r.push(k);return r;},
     mehrheit:function(j){var t=this,a=this.anwesend(j);return a.length>0&&a.filter(function(x){return t.ok[x.id];}).length*2>a.length;}
   };

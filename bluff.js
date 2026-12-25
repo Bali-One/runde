@@ -24,7 +24,7 @@
       if(this.ok[id])return false;if(f.ziele){if(f.ziele.indexOf(m.ziel)<0)return false;this.wahl[id]=m.ziel;if(m.t!=='fest')return true;}
       if(m.t!=='fest')return false;if(f.art==='raten'){if(this.liste.indexOf(m.ziel)<0)return false;this.tipp=m.ziel;}this.ok[id]=true;return true;},
     fertig:function(j){var t=this,p=this.phase;if(p==='reihe'){var d=this.finde(this.dran());return this.ok[d.id]||(!d.p.da&&j-this.seit>8000);}
-      var g=this.s.filter(function(x){return t.frage(x.id);}),da=g.filter(function(x){return x.p.da||j-t.seit<12000;});if(p==='tag'||p==='fragen')return da.length>0&&da.filter(function(x){return t.ok[x.id];}).length*2>da.length;
+      var g=this.s.filter(function(x){return t.frage(x.id);}),da=g.filter(function(x){return x.p.da||(!x.p.weg&&j-t.seit<12000);});if(p==='tag'||p==='fragen')return da.length>0&&da.filter(function(x){return t.ok[x.id];}).length*2>da.length;
       if(['rollen','wahl','raten'].indexOf(p)<0)return false;return da.every(function(x){return t.ok[x.id];});},
     uhr:function(j){if(!this.laeuft()||(j<this.bis&&!this.fertig(j)))return false;var t=this;
       switch(this.phase){

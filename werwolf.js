@@ -32,7 +32,7 @@
       if(f.art==='sehen'){(this.blick[id]=this.blick[id]||[]).push({id:this.wahl[id],wolf:this.finde(this.wahl[id]).rolle==='wolf'});}
       this.ok[id]=true;return true;},
     fertig:function(j){var t=this,g=this.s.filter(function(x){return t.frage(x.id);});if(this.phase==='tag'){var m=g.filter(function(x){return!x.p.bot&&x.p.da;});return m.length?m.filter(function(x){return t.ok[x.id];}).length*2>m.length:j-this.seit>9000;}
-      if(['rollen','nacht','hexe','jaeger','wahl'].indexOf(this.phase)<0)return false;if(this.phase==='hexe'&&j-this.seit<5000)return false;return g.every(function(x){return t.ok[x.id]||(!x.p.bot&&!x.p.da&&j-t.seit>12000);});},
+      if(['rollen','nacht','hexe','jaeger','wahl'].indexOf(this.phase)<0)return false;if(this.phase==='hexe'&&j-this.seit<5000)return false;return g.every(function(x){return t.ok[x.id]||(!x.p.bot&&!x.p.da&&(x.p.weg||j-t.seit>12000));});},
     meiste:function(ids){var z={},t=this,m=0;ids.forEach(function(i){var w=t.wahl[i];if(w)z[w]=(z[w]||0)+1;});Object.keys(z).forEach(function(k){m=Math.max(m,z[k]);});return Object.keys(z).filter(function(k){return z[k]===m;});},
     nachts:function(j){this.nacht++;this.tote=[];this.stimmen=null;this.kand=null;this.opfer=null;this.geh('nacht',j);},
     danach:function(j){if(this.schuetze){this.geh('jaeger',j);return;}var g=this.gewinner();if(g){this.sieger=g;this.s.forEach(function(x){if((x.rolle==='wolf')===(g==='wolf'))x.p.siege++;});this.geh('ende',j);return;}if(this.nachTag)this.nachts(j);else{this.tote=[];this.geh('tag',j);}},

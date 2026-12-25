@@ -5,7 +5,7 @@
   var zahl=function(n){return Math.abs(n)<1000?String(n).replace('.',','):String(Math.abs(n)).replace(/\B(?=(\d{3})+$)/g,'.');};
   var GEM={
     beginn:function(pl){this.neu(pl);this.s.forEach(function(x){x.punkte=0;});this.nr=0;this.plus={};this.marke={};},
-    da:function(j){var l=j-this.seit;return this.s.filter(function(x){return x.p.da||l<8000;});},
+    da:function(j){var l=j-this.seit;return this.s.filter(function(x){return x.p.da||(!x.p.weg&&l<8000);});},
     gib:function(id,n){this.finde(id).punkte+=n;this.plus[id]=(this.plus[id]||0)+n;},
     schluss:function(j){var m=Math.max.apply(null,this.s.map(function(x){return x.punkte;}));this.sieger=m>0?this.s.filter(function(x){return x.punkte===m;}).map(function(x){return x.id;}):[];this.sieger.forEach(function(i){this.finde(i).p.siege++;},this);this.geh('ende',j);},
     dran:function(){return null;},

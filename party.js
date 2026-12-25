@@ -25,7 +25,7 @@
       if(p==='lesen'){this.ok[id]=true;return true;}
       if(p==='dran'&&id===this.dran()){if(m.was==='weiter'){this.weiter(j);return true;}if(m.was==='rate'){this.geh('pruefen',j);return true;}}
       if(p==='pruefen'&&id!==this.dran()&&!this.ok[id]&&(m.was==='ja'||m.was==='nein')){this.ok[id]=true;this.wahl[id]=m.was;return true;}return false;},
-    uhr:function(j){if(!this.laeuft())return false;var t=this,p=this.phase,ab=j>=this.bis,l=j-this.seit,da=this.s.filter(function(x){return x.p.da||l<12000;});
+    uhr:function(j){if(!this.laeuft())return false;var t=this,p=this.phase,ab=j>=this.bis,l=j-this.seit,da=this.s.filter(function(x){return x.p.da||(!x.p.weg&&l<12000);});
       if(p==='lesen'&&(ab||da.every(function(x){return t.ok[x.id];}))){this.geh('dran',j);return true;}
       if(p==='dran'&&(ab||(!this.finde(this.dran()).p.da&&l>10000))){if(!this.s.some(function(x){return x.p.da;}))return false;this.weiter(j);return true;}
       if(p==='pruefen'){var a=da.filter(function(x){return x.id!==t.dran();}),ja=0,nein=0;Object.keys(this.wahl).forEach(function(i){if(t.wahl[i]==='ja')ja++;else nein++;});if(ab||ja*2>a.length||nein*2>=a.length&&ja+nein>=a.length||nein*2>a.length){var r=ja>nein,d=this.finde(this.dran());if(r)d.platz=++this.plaetze;this.letzt=r;this.geh('antwort',j);return true;}}
@@ -50,7 +50,7 @@
       if(m.a!=='s'||!Array.isArray(m.p)||m.p.length>400)return false;var p=[];for(var i=0;i<m.p.length;i++){var v=+m.p[i];if(!isFinite(v))return false;p.push(Math.max(-20,Math.min(1020,Math.round(v))));}if(p.length%2)return false;if(!m.n&&this.striche.length){var l=this.striche[this.striche.length-1];if(l.p.length<6000)l.p=l.p.concat(p);}else if(this.striche.length<900)this.striche.push({f:/^#[0-9a-f]{6}$/i.test(m.f)?m.f:'#1d2430',b:Math.max(4,Math.min(60,+m.b||10)),p:p});return true;},
     uhr:function(j){if(!this.laeuft())return false;var t=this,p=this.phase,ab=j>=this.bis,l=j-this.seit,fort=!this.finde(this.maler).p.da;
       if(p==='waehlen'){if(fort&&l>8000){if(!this.s.some(function(x){return x.p.da;}))return false;this.naechster(j);return true;}if(ab){this.nimmWort(this.auswahl[0],j);return true;}return false;}
-      if(p==='malen'){var r=this.s.filter(function(x){return x.id!==t.maler&&(x.p.da||l<12000||t.hat[x.id]);});if(ab||(r.length&&r.every(function(x){return t.hat[x.id];}))||(fort&&l>25000)){this.geh('loesung',j);return true;}return false;}
+      if(p==='malen'){var r=this.s.filter(function(x){return x.id!==t.maler&&(x.p.da||(!x.p.weg&&l<12000)||t.hat[x.id]);});if(ab||(r.length&&r.every(function(x){return t.hat[x.id];}))||(fort&&l>25000)){this.geh('loesung',j);return true;}return false;}
       if(p==='loesung'&&ab){this.naechster(j);return true;}return false;},
     naechster:function(j){this.zug++;if(this.zug<this.zuege){this.zugStart(j);return;}var m=Math.max.apply(null,this.s.map(function(x){return x.punkte;}));this.sieger=m>0?this.s.filter(function(x){return x.punkte===m;}).map(function(x){return x.id;}):[];this.sieger.forEach(function(i){this.finde(i).p.siege++;},this);this.geh('ende',j);},
     offen:function(){var t=this,s={},p=this.phase,z=p==='loesung'||p==='ende';this.s.forEach(function(x){s[x.id]={z:x.punkte,m:p==='malen'&&t.hat[x.id]?'hat es!':p==='loesung'&&t.plus[x.id]?'+'+t.plus[x.id]:''};});return{spiel:'malen',dran:this.dran(),maler:this.maler,zug:this.zug,zuege:this.zuege,schild:s,muster:p==='malen'?this.wort.replace(/[^\s-]/g,'_'):null,wort:p==='loesung'?this.wort:null,sieger:p==='ende'?this.sieger:null};},
