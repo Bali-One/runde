@@ -254,7 +254,7 @@ setInterval(function(){if(gast||!modulAn())return;if(W2.uhr(Date.now()))alle();v
 var WTV=new WurfTV(b,$('r'),function(i){return S[i];},function(n,x,v){Klang.spiel(n,x,v);}),GF={};
 function wurfTv(e){WTV.nimm(e);Object.keys(TV).forEach(function(i){var c=TV[i];if(c.open&&(e.e!=='kopf'||!c.dataChannel||c.dataChannel.bufferedAmount<40000))try{c.send({t:'wf',m:e});}catch(x){}});}
 function anHandy(i,m){var c=C[i];if(c&&c.open)try{c.send(m);}catch(e){}}
-var WF=new Wurf.Ablauf({leute:function(){return G.spieler;},tv:wurfTv,handy:anHandy,chef:function(){return chef();},sperre:function(){return M==='wolf'&&(W2.phase==='nacht'||W2.phase==='hexe')?'Nachts wird geschlafen.':'';}});
+var WF=new Wurf.Ablauf({leute:function(){return G.spieler;},tv:wurfTv,handy:anHandy,chef:function(){return chef();},zustand:function(){return WTV.zustand();},sperre:function(){return M==='wolf'&&(W2.phase==='nacht'||W2.phase==='hexe')?'Nachts wird geschlafen.':'';}});
 // Wer hat gewonnen, wer ist Letzter? Bei Teams trifft es zufällig einen davon, gemeinsame Spiele haben keinen Letzten
 function wertung(){var zu=function(l){return l.length?l[Math.floor(Math.random()*l.length)]:null;},m=function(l){return l.filter(function(i){var x=G.finde(i);return x&&!x.bot&&x.da!==false;});},id=function(x){return x.id;};
   if(M==='mau'){var r=G.spieler.filter(function(x){return x.id!==G.sieger&&!x.wartet;}).sort(function(a,c){return c.hand.length-a.hand.length;});return{s:G.sieger,l:m(r.slice(0,1).map(id))[0]||null};}
