@@ -32,9 +32,9 @@
     darf(id){return this.an&&this.test&&!!this.h.chef&&this.h.chef()===id;}
     pruef(an){this.test=!!an;this.tf=0;if(an)Object.keys(this.k).forEach(i=>{this.k[i].sch=0;});this.alle();}
     // Ein Wurf. frei: kostet nichts (Rache vom Computer, Tortenregen)
-    wirf(von,a,zu,j,frei){const d=Object.prototype.hasOwnProperty.call(DING,a)?DING[a]:null,w=this.wer(von),z=this.wer(zu);if(!this.an||!d||!z||!w||von===zu)return'';const c=this.konto(von);
+    wirf(von,a,zu,j,frei){const d=Object.prototype.hasOwnProperty.call(DING,a)?DING[a]:null,w=this.wer(von),z=this.wer(zu);if(!this.an||!d||!z||!w||(von===zu&&!this.darf(von)))return'';const c=this.konto(von);
       if(!frei){const s=this.h.sperre();if(s)return s;const ff=this.ff&&this.ff.id===von&&this.ff.bis>j,n=this.nach,na=n&&n.bis>j&&n.id===zu&&!d.gut&&!d.besuch&&(n.r[von]===undefined?3:n.r[von]);
-        if(j-c.z<(ff?170:this.test?300:600))return'';if(this.flug.filter(f=>f.zu===zu).length>=(ff?7:4))return'Warte kurz, da fliegt schon genug.';if(d.besuch&&this.stand['b'+zu]>j)return z.name+' hat schon Besuch.';
+        if(j-c.z<(ff?170:this.test?300:600))return'';if(this.flug.filter(f=>f.zu===zu).length>=(ff?7:4))return'Warte kurz, da fliegt schon genug.';if(d.besuch&&!this.test&&this.stand['b'+zu]>j)return z.name+' hat schon Besuch.';
         if(!ff&&!this.test){if(na)n.r[von]=na-1;else{if(c.t<d.p)return'Dafür fehlen dir noch '+(d.p-c.t)+' Taler.';c.t-=d.p;}}c.z=j;c.ff=ff;}
       if(d.besuch){this.stand['b'+zu]=j+7500;this.h.tv({e:'besuch',a,z:zu,v:von});this.kopf(zu,7500);if(!z.bot)this.h.handy(zu,{t:'warn',a,v:w.name,ms:0});this.sag(von);return'';}
       const ms=(c.ff&&!frei?SCHNELL:FLUG)*this.tempo,f={n:++this.nr,a,von,zu,auf:j+ms,ms};this.flug.push(f);this.h.tv({e:'w',n:f.n,a,v:von,z:zu,ms});this.kopf(zu,ms+5500);
@@ -42,6 +42,7 @@
     kopf(id,ms){const x=this.wer(id);if(x&&!x.bot)this.h.handy(id,{t:'kopfan',ms});}
     block(id,n,j){const f=this.flug.find(x=>x.n===n),c=this.konto(id);if(!f||f.zu!==id||f.zurueck||DING[f.a].gut||c.sch>j)return false;if(!this.test)c.sch=j+SCHILD;f.block=true;this.sag(id);return true;}
     an_(f,j){const d=DING[f.a],z=this.wer(f.zu),v=this.wer(f.von);if(!z)return;
+      if(f.block&&f.von===f.zu){this.h.tv({e:'ab',n:f.n,a:f.a,v:f.von,z:f.zu,ms:SCHNELL*this.tempo});return;}
       if(f.block&&!f.zurueck&&v){this.h.tv({e:'ab',n:f.n,a:f.a,v:f.von,z:f.zu,ms:SCHNELL*this.tempo});this.flug.push({n:f.n,a:f.a,von:f.zu,zu:f.von,auf:j+SCHNELL*this.tempo,zurueck:true});this.kopf(f.von,SCHNELL+5500);if(!z.bot)this.h.handy(f.zu,{t:'ok'});return;}
       this.h.tv({e:'i',n:f.n,a:f.a,v:f.von,z:f.zu,b:f.zurueck?1:0});if(d.gibt&&!z.bot){this.konto(f.zu).t+=d.gibt;this.sag(f.zu);}
       if(z.bot&&v&&!v.bot&&!f.zurueck&&!d.gut&&Math.random()<.4&&!(this.rache>j)){this.rache=j+5000;this.spaeter(900+Math.random()*900,()=>this.wirf(f.zu,['kissen','kissen','schnee','fisch','torte'][Math.floor(Math.random()*5)],f.von,Date.now(),true));}}
@@ -64,7 +65,7 @@
       this.spaeter(DREH+(q.sek?q.sek*1000+1500:5500),()=>{this.rad=null;this.h.tv({e:'radweg'});});}
     wirf2(a,zu){const l=this.h.leute().filter(x=>x.id!==zu);if(l.length)this.wirf(l[Math.floor(Math.random()*l.length)].id,a,zu,Date.now(),true);}
     hut(id,a){this.h.tv({e:'hut',a,z:id,ms:HUT});this.kopf(id,HUT);}
-    befehl(id,m,j){let t='';if(m.a==='w')t=this.wirf(id,String(m.d),String(m.z),j);else if(m.a==='s')this.block(id,+m.n,j);else if(m.a==='ff')this.feuer(id,j);else if(m.a==='rad')this.dreh(id,j);if(t)this.h.handy(id,{t:'wnein',x:t});}
+    befehl(id,m,j){let t='';if(m.a==='w')t=this.wirf(id,String(m.d),String(m.z),j);else if(m.a==='s')this.block(id,+m.n,j);else if(m.a==='ff')this.feuer(id,j);else if(m.a==='rad')this.dreh(id,j);else if(m.a==='hut'&&this.darf(id)&&(m.d==='esel'||m.d==='clown'))this.hut(id,m.d);if(t)this.h.handy(id,{t:'wnein',x:t});}
   }
   // Zeichen für das Handy, 48 x 48
   const Z={
