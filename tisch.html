@@ -259,7 +259,7 @@ setInterval(function(){if(gast||!modulAn())return;if(W2.uhr(Date.now()))alle();v
 // ---------- Werfen, Besuch, Glücksrad (wurf.js) ----------
 var WTV=new WurfTV(b,$('r'),function(i){return S[i];},function(n,x,v){Klang.spiel(n,x,v);}),GF={};
 // Alle Kamerabilder neu anhängen, falls der Fernseher sie verloren hat
-WTV.rette=function(){EZI=Date.now()+60000;if(EZ.an)return EZ.weiter();if(window.Spiegel===false)return einzelAn();Object.keys(S).forEach(function(i){var v=S[i].querySelector('video');if(v&&V[i]){v.srcObject=null;v.srcObject=V[i];v.play().catch(function(){});}});};
+WTV.rette=function(knopf){if(knopf)EZI=Date.now()+60000;if(EZ.an){if(knopf)EZ.weiter();return;}if(window.Spiegel===false)return einzelAn();Object.keys(S).forEach(function(i){var v=S[i].querySelector('video');if(v&&V[i]){v.srcObject=null;v.srcObject=V[i];v.play().catch(function(){});}});};
 function wurfTv(e){WTV.nimm(e);Object.keys(TV).forEach(function(i){var c=TV[i];if(c.open&&(e.e!=='kopf'||!c.dataChannel||c.dataChannel.bufferedAmount<40000))try{c.send({t:'wf',m:e});}catch(x){}});}
 function anHandy(i,m){var c=C[i];if(c&&c.open)try{c.send(m);}catch(e){}}
 var WF=new Wurf.Ablauf({leute:function(){return G.spieler;},tv:wurfTv,handy:anHandy,chef:function(){return chef();},zustand:function(){return WTV.zustand();},sperre:function(){return M==='wolf'&&(W2.phase==='nacht'||W2.phase==='hexe')?'Nachts wird geschlafen.':'';}});
