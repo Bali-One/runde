@@ -3,7 +3,8 @@
   const DING={
     herz:{n:'Herz',ms:1700,p:2,gut:1,gibt:2},kuss:{n:'Kuss',ms:2300,p:3,gut:1,gibt:2},konfetti:{n:'Tröte',ms:120,p:3,gut:1,gibt:1},
     kissen:{n:'Kissen',p:3},box:{n:'Boxschlag',ms:700,p:4},schnee:{n:'Schneeball',p:4},fisch:{n:'Fisch',ms:1000,p:5},wasser:{n:'Wasserbombe',p:5},torte:{n:'Torte',p:6},
-    huhn:{n:'Huhn',p:8,besuch:1},zombie:{n:'Zombie',p:10,besuch:1}
+    huhn:{n:'Huhn',p:8,besuch:1},zombie:{n:'Zombie',p:10,besuch:1},
+    ente:{n:'Gummiente',p:4,shop:1},socke:{n:'Nasse Socke',p:5,shop:1},schleim:{n:'Schleim',p:6,shop:1},drache:{n:'Drache',p:10,besuch:1,shop:1}
   };
   // Felder am Glücksrad. sek: so lange läuft die Aufgabe, danach dürfen die anderen nachhelfen
   const RAD=[
@@ -19,7 +20,7 @@
   const START=12,FLUG=1200,SCHNELL=600,SCHILD=120000,HUT=90000,FEUER=10000,DREH=4600;
   class Wurf{
     // h: leute() alle am Tisch, tv(e) an alle Fernseher, handy(id,m) an ein Handy, sperre() Grund, warum gerade nicht geworfen wird
-    constructor(h){this.h=h;this.k={};this.flug=[];this.plan=[];this.nr=0;this.lief=false;this.an=true;this.zul=0;this.rad=null;this.ff=null;this.nach=null;this.stand={};this.tempo=1;this.test=false;this.tf=0;}
+    constructor(h){this.h=h;this.k={};this.flug=[];this.plan=[];this.nr=0;this.lief=false;this.an=true;this.zul=0;this.rad=null;this.ff=null;this.nach=null;this.stand={};this.tempo=1;this.test=false;this.tf=0;this.hab={};this.seit=0;}
     wer(id){return this.h.leute().find(x=>x.id===id)||null;}
     konto(id){return this.k[id]||(this.k[id]={t:START,sch:0,z:0});}
     sag(id,extra){const c=this.konto(id),j=Date.now(),f=this.ff&&this.ff.id===id?(this.ff.bis?Math.max(1,this.ff.bis-j):-1):0,n=this.nach&&this.nach.id!==id&&this.nach.bis>j&&(this.nach.r[id]===undefined?3:this.nach.r[id])>0?{id:this.nach.id,r:this.nach.r[id]===undefined?3:this.nach.r[id]}:null;
@@ -33,7 +34,7 @@
     pruef(an){this.test=!!an;this.tf=0;if(an)Object.keys(this.k).forEach(i=>{this.k[i].sch=0;});this.alle();}
     // Ein Wurf. frei: kostet nichts (Rache vom Computer, Tortenregen)
     wirf(von,a,zu,j,frei){const d=Object.prototype.hasOwnProperty.call(DING,a)?DING[a]:null,w=this.wer(von),z=this.wer(zu);if(!this.an||!d||!z||!w||(von===zu&&!this.darf(von)))return'';const c=this.konto(von);
-      if(!frei){const s=this.h.sperre();if(s)return s;const ff=this.ff&&this.ff.id===von&&this.ff.bis>j,n=this.nach,na=n&&n.bis>j&&n.id===zu&&!d.gut&&!d.besuch&&(n.r[von]===undefined?3:n.r[von]);
+      if(!frei){const s=this.h.sperre();if(s)return s;if(d.shop&&!this.test&&!(this.hab[von]||[]).includes(a))return d.n+' gibt es im Shop.';const ff=this.ff&&this.ff.id===von&&this.ff.bis>j,n=this.nach,na=n&&n.bis>j&&n.id===zu&&!d.gut&&!d.besuch&&(n.r[von]===undefined?3:n.r[von]);
         if(j-c.z<(ff||this.test?70:250))return'';if(this.flug.filter(f=>f.zu===zu).length>=(ff||this.test?18:6))return'Warte kurz, da fliegt schon genug.';if(d.besuch&&!this.test&&this.stand['b'+zu]>j)return z.name+' hat schon Besuch.';
         if(!ff&&!this.test){if(na)n.r[von]=na-1;else{if(c.t<d.p)return'Dafür fehlen dir noch '+(d.p-c.t)+' Taler.';c.t-=d.p;}}c.z=j;c.ff=ff;}
       if(d.besuch){this.stand['b'+zu]=j+8000;this.h.tv({e:'besuch',a,z:zu,v:von});this.kopf(zu,8500);if(!z.bot)this.h.handy(zu,{t:'warn',a,v:w.name,ms:0});this.sag(von);return'';}
@@ -55,8 +56,10 @@
       const p=this.plan.filter(x=>j>=x[0]);if(p.length){this.plan=this.plan.filter(x=>j<x[0]);p.forEach(x=>x[1]());}
       if(this.ff&&this.ff.bis&&j>=this.ff.bis)this.ff=null;if(this.ff&&!this.ff.bis&&j>this.ff.weg)this.ff=null;if(this.nach&&j>this.nach.bis)this.nach=null;if(this.rad&&!this.rad.los&&j>this.rad.weg)this.rad=null;
       if(!this.z2||j-this.z2>900){this.z2=j;this.alle();}}
-    beginn(j){this.plan=[];this.rad=this.ff=this.nach=null;this.zul=j;this.h.leute().forEach(x=>{const c=this.konto(x.id);c.sch=0;if(c.t<START)c.t=START;});this.h.tv({e:'los'});this.alle();}
-    schluss(j,s){const mensch=i=>{const x=i&&this.wer(i);return x&&!x.bot&&x.da!==false;};this.h.leute().forEach(x=>{if(!x.bot)this.konto(x.id).t+=x.id===s.sieger?20:10;});if(!this.an)return;
+    // Was sich jemand im Shop freigeschaltet hat, meldet das Handy
+    shop(id,l){this.hab[id]=(Array.isArray(l)?l:[]).filter(a=>typeof a==='string'&&Object.prototype.hasOwnProperty.call(DING,a)&&DING[a].shop).slice(0,30);}
+    beginn(j){this.seit=j;this.plan=[];this.rad=this.ff=this.nach=null;this.zul=j;this.h.leute().forEach(x=>{const c=this.konto(x.id);c.sch=0;if(c.t<START)c.t=START;});this.h.tv({e:'los'});this.alle();}
+    schluss(j,s){const mensch=i=>{const x=i&&this.wer(i);return x&&!x.bot&&x.da!==false;};const mi=Math.min(30,Math.floor((j-this.seit)/60000));this.h.leute().forEach(x=>{if(!x.bot){this.konto(x.id).t+=x.id===s.sieger?20:10;/* Punkte zum Behalten: lange Runden zählen mehr */if(!x.aus&&x.da!==false)this.h.handy(x.id,{t:'punkte',n:(x.id===s.sieger?20:10)+mi});}});if(!this.an)return;
       if(mensch(s.sieger)&&this.h.leute().length>1)this.ff={id:s.sieger,bis:0,weg:j+90000};
       if(mensch(s.letzter)&&s.letzter!==s.sieger){this.rad={id:s.letzter,weg:j+90000};this.spaeter(3800,()=>{if(this.rad&&!this.rad.los)this.h.handy(this.rad.id,{t:'raddran'});});}this.alle();}
     feuer(id,j){if(this.darf(id)&&!(this.ff&&this.ff.bis))this.ff={id,bis:0,weg:j+90000};const f=this.ff;if(!f||f.id!==id||f.bis)return;f.bis=j+FEUER;const w=this.wer(id);this.h.tv({e:'ff',id,n:w?w.name:'',ms:FEUER});this.sag(id);}
@@ -82,6 +85,10 @@
     torte:'<path d="M6 28h36l-4 13H10z" fill="#d9964a"/><path d="M5 28c-1-6 4-7 6-7 0-6 6-8 10-6 3-7 12-5 12 1 5-1 7 3 6 6 4 0 5 3 4 6z" fill="#fffaf0"/><circle cx="25" cy="10" r="4" fill="#e0402f"/><path d="M14 31l2 8M24 31v8M34 31l-2 8" stroke="#a8682a" stroke-width="2"/>',
     huhn:'<path d="M8 27c0-6 6-3 10-6 4-4 4-13 11-13 6 0 8 6 7 11 3 12-3 21-13 21S8 34 8 27z" fill="#fff8ea"/><path d="M25 8c0-4 3-4 4-2 1-3 5-2 4 1 3 0 3 3 0 4z" fill="#e0402f"/><path d="M36 15l7 3-7 3z" fill="#e8a02c"/><circle cx="31" cy="15" r="2" fill="#12242a"/><path d="M14 28c5 6 12 5 14-1" fill="none" stroke="#d9c7a0" stroke-width="3" stroke-linecap="round"/><path d="M20 40v5M27 40v5" stroke="#e8a02c" stroke-width="3" stroke-linecap="round"/>',
     zombie:'<path d="M10 20C10 9 16 4 24 4s14 5 14 16v11c0 5-4 7-6 7v5H16v-5c-3 0-6-2-6-7z" fill="#8fb36a"/><path d="M10 18C9 6 18 3 24 3s15 3 14 15l-5-7-4 4-5-6-5 6-3-4z" fill="#39452e"/><circle cx="18" cy="23" r="5" fill="#f7f3d8"/><circle cx="31" cy="23" r="4" fill="#f7f3d8"/><circle cx="19" cy="24" r="1.800" fill="#1d241a"/><circle cx="31" cy="23" r="1.500" fill="#1d241a"/><path d="M16 33h16" stroke="#2b331f" stroke-width="5"/><path d="M19 31v4M24 31v4M29 31v4" stroke="#f7f3d8" stroke-width="2"/>',
+    ente:'<path d="M5 25c4 2 8 1 12-1 3-2 4-4 4-7a9 9 0 0 1 18 0c0 4-1 6-2 8 3 4 3 15-9 16H17C9 41 4 34 5 25z" fill="#ffd21f"/><path d="M14 30c4 5 11 5 15-1-1 9-14 10-15 1z" fill="#e0a800"/><path d="M38 16l7 2-1 3-6 1z" fill="#f2791b"/><circle cx="33" cy="15" r="3" fill="#fff"/><circle cx="34" cy="15" r="1.600" fill="#10191c"/>',
+    socke:'<path d="M15 5h14v20l11 7c4 3 3 11-4 11h-8c-2 0-4-1-6-2l-5-5c-2-2-2-4-2-6z" fill="#e9e2cf"/><path d="M15 10h14v4H15zM15 17h14v4H15z" fill="#2f8f8b"/><path d="M34 28l6 4c4 3 3 11-4 11h-2c3-4 3-10 0-15z" fill="#d99a34"/><path d="M8 26c-2 3-3 4-3 6a3 3 0 0 0 6 0c0-2-1-3-3-6zM10 38c-1 2-2 3-2 4a2 2 0 0 0 4 0c0-1-1-2-2-4z" fill="#7cc6dd"/>',
+    schleim:'<path d="M5 18C5 9 14 5 24 5s19 4 19 13c0 4-3 4-3 8v8a3.500 3.500 0 0 1-7 0v-5a2.500 2.500 0 0 0-5 0v11a4 4 0 0 1-8 0V29a2.500 2.500 0 0 0-5 0v3a3.500 3.500 0 0 1-7 0c0-8-3-8-3-14z" fill="#7ed321"/><path d="M12 15c3-4 7-5 12-5" fill="none" stroke="#d6f7a6" stroke-width="3.500" stroke-linecap="round"/>',
+    drache:'<path d="M9 20C7 12 10 6 14 3c0 5 2 7 5 8h8c4-1 6-3 7-8 4 4 6 10 3 17 1 9-3 14-6 16l-3 6h-9l-3-6c-4-3-8-8-7-16z" fill="#1f8f7a"/><path d="M14 3c0 5 2 7 5 8l-5 4C11 11 12 6 14 3zM34 3c0 5-3 7-7 8l6 4c3-4 3-9 1-12z" fill="#fff3d6"/><path d="M13 20l8 3c-1 5-7 5-8-3zM34 20l-8 3c1 5 7 5 8-3z" fill="#ffb01f"/><circle cx="17.500" cy="23" r="1.700" fill="#10191c"/><circle cx="29.500" cy="23" r="1.700" fill="#10191c"/><path d="M18 34h11l-2 8c-1 4-6 4-7 0z" fill="#ff7a1f"/><path d="M21 35h5l-1 6c-1 2-3 2-3 0z" fill="#ffd75e"/>',
     schild:'<path d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z" fill="#2f8f8b"/><path d="M24 9l11 4v9c0 8-5 13-11 16z" fill="#6fd0c4"/>',
     taler:'<circle cx="24" cy="24" r="18" fill="#b57e1c"/><circle cx="24" cy="22" r="18" fill="#f0c25a"/><circle cx="24" cy="22" r="12.500" fill="none" stroke="#b57e1c" stroke-width="2.500"/><path d="M24 14.500l2.300 4.900 5.300.6-3.900 3.700 1 5.300-4.700-2.600-4.700 2.600 1-5.300-3.900-3.700 5.300-.6z" fill="#b57e1c"/>'
   };
