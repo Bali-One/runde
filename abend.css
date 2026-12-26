@@ -11,3 +11,6 @@
 #rlink{position:absolute;left:130px;bottom:44px;z-index:71;font-size:24px;font-weight:700;color:#a9c4be;display:none}#menu.an~#rlink{display:block}
 .recht{color:#a9c4be;font-size:14px;font-weight:700;padding:8px}#shop .recht{display:block;text-align:center;margin-top:22px}
 .haken{display:flex;gap:12px;align-items:flex-start;text-align:left;font-size:15px;line-height:1.35;font-weight:700;background:rgba(11,47,51,.065);border-radius:14px;padding:12px 14px}.haken input{width:26px;height:26px;flex:none;accent-color:#1f7f7c}#karte .rl{font-size:14px;color:#1f6f6c;font-weight:800}
+/* Ansicht für OBS: zeigt nichts vom Tisch, solange am Handy nicht gestartet ist */
+#svleer{position:absolute;inset:0;z-index:69;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;background:radial-gradient(ellipse at 50% 34%,#1a6a6b,#0d3f45 52%,#052024);color:#fff3d6}#svleer h2{font:400 104px/1.05 'Yeseva One',serif;color:#ffd36b}#svleer p{font-size:34px;line-height:1.5;font-weight:700;color:#c9ddd6}body.sv:not(.svan) #svleer{display:flex}body.sv:not(.svan) #r{visibility:hidden}
+body.sv:not(.svan):not(.svend) #abend{display:none}
