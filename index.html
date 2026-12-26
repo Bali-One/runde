@@ -127,16 +127,15 @@ function blattZu(){$('blende').className='';blA=false;}
 var blA=false;$('blende').onclick=function(e){if(e.target===$('blende')&&!blA)blattZu();};
 // Dasselbe Handy hat den Tisch in einem anderen Fenster geöffnet: hier Schluss machen, statt sich gegenseitig rauszuwerfen
 // „Alle da?“, „Kurz weg“ und „Bist du noch da?“
-var dbk='',dbE=0;function dsag(a,w){if(con&&con.open)con.send({t:'dabei',a:a,w:w});if(navigator.vibrate)navigator.vibrate(18);}
+var dbk='';function dsag(a,w){if(con&&con.open)con.send({t:'dabei',a:a,w:w});if(navigator.vibrate)navigator.vibrate(18);}
 function dabei(d,m){var e=$('dab'),c=e.firstChild,ch=m.chef&&m.chef.id==='s-'+id,h='',p='',l='',k=[],f=d.f;
-  if(f){dbE=Date.now()+f.re;var da=f.l.filter(function(x){return x[1]===1;}).length;if(f.ich===2){h='Bist du dabei?';p=f.n+' startet gleich.';k=[['Ja, ich spiele mit','ja'],['Diese Runde nicht','nein','leer']];}
-    else{h=f.ich?'Du bist dabei':'Du setzt aus';p=f.ich?f.n+' startet, sobald alle geantwortet haben.':'In der nächsten Runde wirst du wieder gefragt.';l='<ul>'+f.l.map(function(x){var i=document.createElement('i');i.textContent=x[0];return'<li class="a'+x[1]+'"><span>'+i.innerHTML+'</span><b>'+['setzt aus','ist dabei','noch offen'][x[1]]+'</b></li>';}).join('')+'</ul>';if(ch)k.push(['Jetzt starten','los']);k.push(f.ich?['Diese Runde ohne mich','nein','leer']:['Doch mitspielen','ja','leer']);if(ch)k.push(['Abbrechen','ab','leer']);}}
+  if(f){var fe=f.l.filter(function(x){return x[1]===2;}).map(function(x){return x[0];}),fn=fe.length>2?fe.length+' Leute':fe.join(' und ');if(f.ich===2){h='Bist du dabei?';p=f.n+' startet gleich.';k=[['Ja, ich spiele mit','ja'],['Diese Runde nicht','nein','leer']];}
+    else{h=f.ich?'Du bist dabei':'Du setzt aus';p=f.ich?f.n+' startet, sobald alle geantwortet haben.':'In der nächsten Runde wirst du wieder gefragt.';l='<ul>'+f.l.map(function(x){var i=document.createElement('i');i.textContent=x[0];return'<li class="a'+x[1]+'"><span>'+i.innerHTML+'</span><b>'+['setzt aus','ist dabei','noch offen'][x[1]]+'</b></li>';}).join('')+'</ul>';if(ch&&f.o&&fe.length)k.push(['Ohne '+fn+' starten','los','leer']);k.push(f.ich?['Diese Runde ohne mich','nein','leer']:['Doch mitspielen','ja','leer']);if(ch)k.push(['Abbrechen','ab','leer']);}}
   else if(d.w){h='Bist du noch da?';p='Die anderen warten auf dich.';k=[['Ja, bin da','da'],['Ich bin kurz weg','weg','leer']];}
   else if(d.p){h='Du bist kurz weg';p='Die anderen spielen ohne dich weiter.';k=[['Ich bin wieder da','da']];}
   else if(d.o){h=d.o[1]+' reagiert nicht';p='Ohne '+d.o[1]+' weiterspielen?';k=[['Ja, ohne '+d.o[1]+' weiter','ohne'],['Noch warten','warte','leer']];}
   var s=JSON.stringify([h,p,l,k]);if(s===dbk)return;var neu=!dbk||JSON.parse(dbk)[0]!==h;dbk=h?s:'';if(!h){e.className='';return;}
-  c.innerHTML='<h2></h2><p></p>'+l+(f?'<em></em>':'');c.children[0].textContent=h;c.children[1].textContent=p;k.forEach(function(x){var b=document.createElement('button');b.className='kn '+(x[2]||'');b.textContent=x[0];b.onclick=function(){dsag(x[1],d.o&&d.o[0]);};c.appendChild(b);});e.className='an';if(neu&&navigator.vibrate)navigator.vibrate(f&&f.ich!==2?25:[70,60,70]);dabUhr();}
-function dabUhr(){var u=$('dab').querySelector('em');if(u)u.textContent=Math.max(0,Math.ceil((dbE-Date.now())/1000));}setInterval(dabUhr,250);
+  c.innerHTML='<h2></h2><p></p>'+l;c.children[0].textContent=h;c.children[1].textContent=p;k.forEach(function(x){var b=document.createElement('button');b.className='kn '+(x[2]||'');b.textContent=x[0];b.onclick=function(){dsag(x[1],d.o&&d.o[0]);};c.appendChild(b);});e.className='an';if(neu&&navigator.vibrate)navigator.vibrate(f&&f.ich!==2?25:[70,60,70]);}
 function dabWeg(){dbk='';$('dab').className='';}
 function werWeg(){blatt('Wer ist kurz weg?','Das Spiel überspringt die Person, bis sie wieder da ist.',(st.weg||[]).map(function(x){return[x[2]?x[1]+' ist wieder da':x[1],function(){dsag(x[2]?'zurueck':'ohne',x[0]);},'leer'];}).concat([['Schließen',null,'leer']]));}
 // Jede Berührung zeigt dem Tisch, dass hier jemand ist
