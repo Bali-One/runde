@@ -3,6 +3,8 @@
 (function(root){
   var U='https://puiminvcplnfqfvrcqqt.supabase.co/',KEY='sb_publishable_jkutk0FYHxibwa6FxI9p1A_6F6uOuxh';
   var ls={g:function(k){try{return localStorage.getItem('mm_'+k);}catch(e){return null;}},s:function(k,v){try{localStorage.setItem('mm_'+k,v);}catch(e){}}};
+  // Solange Mails nur an die eigene Adresse gehen: Der Knopf „Mit E-Mail sichern“ erscheint nur auf Geräten, die einmal ?mailtest geöffnet haben (?mailtest=aus nimmt ihn weg)
+  var mq=new URLSearchParams(location.search).get('mailtest');if(mq!==null)ls.s('mailtest',mq==='aus'?'':'1');var MT=ls.g('mailtest')==='1';
   var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';';});},zahl=function(n){return String(n|0).replace(/\B(?=(\d{3})+$)/g,'.');};
   // h: blatt(titel,text,knoepfe), hab(liste) freigeschaltete Dinge an den Tisch melden, neu() Anzeige auffrischen
   function Punkte(h){this.h=h;this.st=null;try{this.st=JSON.parse(ls.g('pstand')||'null');}catch(e){}this.offen=+ls.g('poffen')||0;this.lauf=false;
@@ -10,7 +12,7 @@
   var P=Punkte.prototype;
   P.key=function(neu){var k=ls.g('konto');if(!k&&neu){k=Array.from(crypto.getRandomValues(new Uint8Array(24)),function(x){return('0'+x.toString(16)).slice(-2);}).join('');ls.s('konto',k);if(ls.g('konto')!==k)this.fluechtig=k;}return k||this.fluechtig||null;};
   P.ruf=function(was,d,marke){return fetch(U+'rest/v1/rpc/'+was,{method:'POST',headers:Object.assign({'Content-Type':'application/json',apikey:KEY},marke?{Authorization:'Bearer '+marke}:{}),body:JSON.stringify(d)}).then(function(a){return a.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null;}catch(e){}if(!a.ok)throw new Error(j&&j.message||'Verbindung');return j;});});};
-  P.nimm=function(s){if(!s||typeof s.punkte!=='number')return s;this.st=s;ls.s('pstand',JSON.stringify(s));this.h.hab(s.habe||[]);this.h.neu();if(this.auf_)this.mal();return s;};
+  P.nimm=function(s){if(!s||typeof s.punkte!=='number')return s;if(MT)s.mail=true;this.st=s;ls.s('pstand',JSON.stringify(s));this.h.hab(s.habe||[]);this.h.neu();if(this.auf_)this.mal();return s;};
   P.anzahl=function(){return(this.st?this.st.punkte:0)+this.offen;};
   P.habe=function(){return this.st&&this.st.habe||[];};
   P.hat=function(a){return this.habe().indexOf(a)>=0;};
