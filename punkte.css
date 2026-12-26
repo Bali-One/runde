@@ -13,3 +13,4 @@
 @media(prefers-reduced-motion:reduce){#ptoast{transition:none}}
 
 #shop .vtk em{font-style:normal;word-break:break-all;font-size:13px}#shop .vtk p{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0;min-height:0}#shop .kn2+.kl{margin-top:12px}
+#shop .zlink{display:block;background:rgba(255,250,240,.13);color:#fff3d6;font-weight:900;border-radius:12px;padding:13px;text-align:center;text-decoration:none}
