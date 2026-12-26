@@ -20,3 +20,6 @@
 #wrad .rb{position:absolute;left:0;top:0;width:1340px;height:1080px;transform-origin:0 50%}
 .s .cam img,.s .cam canvas{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}.s .pz{position:absolute;left:10px;right:10px;top:10px;z-index:3;background:rgba(0,0,0,.78);color:#fff;font:700 21px/1.3 Nunito,sans-serif;padding:8px 12px;border-radius:8px}
 .s .cam{z-index:0}
+/* Fernseher: Hinweis für Zuschauer. In der Stream-Ansicht steht er dort, wo sonst der QR-Code ist, der hier nie erscheint */
+#chat{position:absolute;left:18px;top:252px;width:218px;z-index:32;display:none;background:rgba(4,30,34,.88);color:#fff3d6;border-radius:18px;padding:12px 14px 14px;font-family:Nunito,sans-serif;text-align:left}#chat.an{display:block}#chat b{display:block;font-size:27px;font-weight:900;color:#f1c766;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#chat p{font-size:22px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}#chat.wer{background:#1f7f7c}#chat.wer b{color:#fff3d6}
+body:not(.sv) #chat:not(.wer),body.lobby:not(.sv) #chat{display:none}body.sv #chat{top:18px}body.sv #qr,body.sv #qk,body.sv #code,body.sv #adr{display:none!important}

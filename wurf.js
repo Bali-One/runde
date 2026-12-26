@@ -40,9 +40,11 @@
       if(d.besuch){this.stand['b'+zu]=j+8000;this.h.tv({e:'besuch',a,z:zu,v:von});this.kopf(zu,8500);if(!z.bot)this.h.handy(zu,{t:'warn',a,v:w.name,ms:0});this.sag(von);return'';}
       const ms=(c.ff&&!frei?SCHNELL:d.ms||FLUG)*this.tempo,f={n:++this.nr,a,von,zu,auf:j+ms,ms};this.flug.push(f);this.h.tv({e:'w',n:f.n,a,v:von,z:zu,ms});this.kopf(zu,ms+5500);
       if(!z.bot)this.h.handy(zu,{t:'warn',n:f.n,a,v:w.name,ms:d.gut?0:ms,s:this.konto(zu).sch<=j?1:0});else if(!d.gut&&Math.random()<.15)f.block=true;this.sag(von);return'';}
+    // Ein Wurf aus dem Chat. Kostet niemanden etwas, kein Schild, und nie mehr als hoechst auf einmal bei einer Person
+    gast(name,a,zu,j,hoechst){const d=Object.prototype.hasOwnProperty.call(DING,a)?DING[a]:null,z=this.wer(zu);if(!this.an||!d||d.besuch||d.shop||!z||this.h.sperre()||this.flug.filter(f=>f.zu===zu).length>=hoechst)return false;const ms=(d.ms||FLUG)*this.tempo,f={n:++this.nr,a,von:'chat',zu,auf:j+ms,ms};this.flug.push(f);this.h.tv({e:'w',n:f.n,a,v:'chat',z:zu,ms});this.kopf(zu,ms+5500);if(!z.bot)this.h.handy(zu,{t:'warn',n:f.n,a,v:name,ms:d.gut?0:ms,s:0,g:1});return true;}
     // Der Auftrag wird alle vier Sekunden erneuert: Lädt das Handy neu oder verliert kurz die Verbindung, geht die Erkennung trotzdem weiter
     kopf(id,ms){const x=this.wer(id),j=Date.now(),b=this.kb||(this.kb={});if(x&&!x.bot){b[id]=Math.max(b[id]||0,j+ms);this.h.handy(id,{t:'kopfan',ms});}}
-    block(id,n,j){const f=this.flug.find(x=>x.n===n),c=this.konto(id);if(!f||f.zu!==id||f.zurueck||DING[f.a].gut||c.sch>j)return false;if(!this.test)c.sch=j+SCHILD;f.block=true;this.sag(id);return true;}
+    block(id,n,j){const f=this.flug.find(x=>x.n===n),c=this.konto(id);if(!f||f.von==='chat'||f.zu!==id||f.zurueck||DING[f.a].gut||c.sch>j)return false;if(!this.test)c.sch=j+SCHILD;f.block=true;this.sag(id);return true;}
     an_(f,j){const d=DING[f.a],z=this.wer(f.zu),v=this.wer(f.von);if(!z)return;
       if(f.block&&f.von===f.zu){this.h.tv({e:'ab',n:f.n,a:f.a,v:f.von,z:f.zu,ms:SCHNELL*this.tempo});return;}
       if(f.block&&!f.zurueck&&v){this.h.tv({e:'ab',n:f.n,a:f.a,v:f.von,z:f.zu,ms:SCHNELL*this.tempo});this.flug.push({n:f.n,a:f.a,von:f.zu,zu:f.von,auf:j+SCHNELL*this.tempo,zurueck:true});this.kopf(f.von,SCHNELL+5500);if(!z.bot)this.h.handy(f.zu,{t:'ok'});return;}

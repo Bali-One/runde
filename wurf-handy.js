@@ -23,7 +23,7 @@
     if(m.t==='wnein'){this.hinweis(m.x);if(navigator.vibrate)navigator.vibrate(70);return true;}
     if(m.t==='ok'){return true;}
     if(m.t==='raddran'){var r=[['Rad drehen',function(){ich.send({t:'wurf',a:'rad'});}]];this.blatt('Du bist Letzter','Dreh am Glücksrad. Was herauskommt, zeigt der Fernseher.',r);if(navigator.vibrate)navigator.vibrate([80,60,80]);return true;}
-    if(m.t==='warn'){var w=this.warn,d=D[m.a];if(!d)return true;clearTimeout(this.wz);this.wn=m.n;this.ws=m.ms&&m.s;var gut=d.gut;w.innerHTML='<span class="wi">'+Z(this.ws?'schild':m.a)+'</span><span><b>'+d.n+' von '+esc(m.v)+'!</b><small>'+(this.ws?'Schnell hier tippen, dann fliegt es zurück':gut?'Für dich':m.ms?'Dein Schild lädt noch':'')+'</small></span><i></i>';w.className='an'+(gut?' gut':'')+(this.ws?'':' ohne');
+    if(m.t==='warn'){var w=this.warn,d=D[m.a];if(!d)return true;clearTimeout(this.wz);this.wn=m.n;this.ws=m.ms&&m.s;var gut=d.gut;w.innerHTML='<span class="wi">'+Z(this.ws?'schild':m.a)+'</span><span><b>'+d.n+' von '+esc(m.v)+'!</b><small>'+(this.ws?'Schnell hier tippen, dann fliegt es zurück':gut?'Für dich':m.g?'Aus dem Chat':m.ms?'Dein Schild lädt noch':'')+'</small></span><i></i>';w.className='an'+(gut?' gut':'')+(this.ws?'':' ohne');
       if(m.ms){var b=w.querySelector('i');b.style.transition='none';b.style.transform='scaleX(1)';void b.offsetWidth;b.style.transition='transform '+m.ms+'ms linear';b.style.transform='scaleX(0)';}if(navigator.vibrate)navigator.vibrate(gut?25:[70,50,70]);if(!gut){this.rand.className='';void this.rand.offsetWidth;this.rand.className='an';}this.wz=setTimeout(function(){w.className='';ich.wn=0;ich.ws=0;},m.ms?m.ms+150:1900);return true;}
     return false;};
   root.WurfH=WurfH;
