@@ -1,6 +1,7 @@
 // Zweiter Bildweg für Fernseher: Einzelbilder statt Videos, nur als Rückfall, wenn Videos stehen bleiben
 // (oder mit ?einzel in der Adresse)
 (function(root){
+  var GRENZE=190;/* höchstens so viele Bytes je Millisekunde, also 190 KB in der Sekunde: knapp über dem Üblichen */
   // Hellster Wert eines Bildes, um echtes Schwarz von einem Anzeigefehler zu unterscheiden
   var hc=null;function hell(q){try{if(!hc){hc=document.createElement('canvas');hc.width=hc.height=8;}var k=hc.getContext('2d');k.clearRect(0,0,8,8);k.drawImage(q,0,0,8,8);var d=k.getImageData(0,0,8,8).data,m=0;for(var i=0;i<d.length;i+=4)m=Math.max(m,d[i],d[i+1],d[i+2]);return m;}catch(e){return 0;}}
   // ---------- Handy: Kamera klein rechnen und schicken ----------
@@ -9,7 +10,7 @@
   Sender.prototype.auf=function(p,k,ich,an){var t=this;if(!p||p.destroyed)return;var c=p.connect(k,{serialization:'raw',reliable:false,metadata:{art:'bild',id:ich}});if(!c)return;this.z[k]=c;var weg=function(){if(t.z[k]!==c)return;t.z[k]=null;setTimeout(function(){if(t.z[k]===null){delete t.z[k];if(an(k,p))t.auf(p,k,ich,an);}},1500);};c.on('close',weg);c.on('error',weg);c.on('open',function(){t.lauf();});setTimeout(function(){if(t.z[k]===c&&!c.open){try{c.close();}catch(e){}weg();}},15000);};
   Sender.prototype.zu=function(k){var c=this.z[k];delete this.z[k];if(c)try{c.close();}catch(e){}};
   Sender.prototype.alleZu=function(){var t=this;Object.keys(this.z).forEach(function(k){t.zu(k);});};
-  Sender.prototype.lauf=function(){if(this.an)return;this.an=true;var t=this,f=function(){var o=Object.keys(t.z).map(function(k){return t.z[k];}).filter(Boolean);if(!o.length){t.an=false;return;}var a=performance.now(),dann=function(){setTimeout(f,Math.max(20,82-(performance.now()-a)));};
+  Sender.prototype.lauf=function(){if(this.an)return;this.an=true;var t=this,f=function(){var o=Object.keys(t.z).map(function(k){return t.z[k];}).filter(Boolean);if(!o.length){t.an=false;return;}var a=performance.now(),dann=function(){setTimeout(f,Math.max(20,Math.max(82,(t.kb||0)*1024/GRENZE)-(performance.now()-a)));};
       o=o.filter(function(c){return c.open&&c.dataChannel&&c.dataChannel.bufferedAmount<(c.eng||24000);});var v=t.v;if(!o.length||!v.videoWidth||v.readyState<2||document.hidden)return dann();
       var s=Math.min(1,440/Math.max(v.videoWidth,v.videoHeight)),w=Math.round(v.videoWidth*s),h=Math.round(v.videoHeight*s),c=t.c||(t.c=document.createElement('canvas'));if(c.width!==w||c.height!==h){c.width=w;c.height=h;}try{c.getContext('2d').drawImage(v,0,0,w,h);}catch(e){return dann();}
       c.toBlob(function(b){if(!b)return dann();b.arrayBuffer?b.arrayBuffer().then(raus,dann):new Response(b).arrayBuffer().then(raus,dann);function raus(d){var u=new Uint8Array(d.byteLength+8);new DataView(u.buffer).setUint32(0,++t.nr);if(t.nr%12===1)t.hell=hell(c);u[4]=t.hell||0;u[5]=1;u.set(new Uint8Array(d),8);o.forEach(function(x){try{if(x.open)x.send(u.buffer);}catch(e){}});t.kb=d.byteLength/1024;dann();}},'image/jpeg',.5);};f();};
