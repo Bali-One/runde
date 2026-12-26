@@ -8,3 +8,4 @@
 @media(max-width:400px){#ton{gap:6px;padding-left:10px;padding-right:8px}#ton button{min-width:42px;padding:0 8px}#ton #tgr button{min-width:36px;padding:0 6px}}
 @media(max-width:330px){#ton #twer{display:none}#ton #tgr button{min-width:32px;padding:0 4px}#ton svg{width:21px;height:21px}}
 @media(max-width:400px){.livh.an+#twer{visibility:hidden}}
+@media(max-width:360px){#twer{visibility:hidden}}
