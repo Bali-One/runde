@@ -221,6 +221,8 @@ var MES={};setInterval(function(){if(!WH.m||WH.m.test!==2||!con){WH.eig='';retur
 // Dem Tisch sagen, ob von hier überhaupt ein Bild kommen kann: keine Kamera erlaubt oder Handy gerade weggelegt
 var kamA=1,kamB='',kamGe=false;function kamGr(){return kamera1()?'':!strom?kamF||'aus':document.hidden?'zu':'ende';}function kamera1(){var t=strom&&strom.getVideoTracks()[0];return t&&t.readyState==='live'&&!document.hidden?1:0;}
 function kamSag(){var a=kamera1(),g=kamGr();if(drin&&con&&con.open&&(a!==kamA||g!==kamB)){kamA=a;kamB=g;con.send({t:'kam',a:a,g:g});tonZeig();}}setInterval(kamSag,1000);document.addEventListener('visibilitychange',kamSag);
+// Browser im Hintergrund oder zugemacht: dem Fernseher sofort Bescheid geben, sonst bliebe das letzte Bild stehen
+function sichtSag(w){if(drin&&con&&con.open)try{con.send({t:'sicht',w:w});}catch(e){}}document.addEventListener('visibilitychange',function(){sichtSag(document.hidden?1:0);});addEventListener('pagehide',function(){sichtSag(2);});
 // Prüfung für den Spielleiter: was jeder Fernseher gerade zeigt, auch der bei Freunden
 // Bildhilfe: melden, Vorschlag ausprobieren, sagen ob es besser ist
 var hiP='',hiK;function hiSag(a,w){if(con&&con.open)con.send({t:'hilfe',a:a,p:hiP,w:w,k:hiK});}
