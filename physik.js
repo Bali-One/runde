@@ -116,5 +116,5 @@
         const f=()=>{this.af=requestAnimationFrame(f);const j=performance.now();let b=this.ba;if(b&&!b.aus){let n=0;while(this.bz<j&&n++<6){this.bz+=DT;b.schritt();}if(b.aus){this.tx=b.aus==='durch'?'Geschafft! '+b.punkte()+' Punkte.':b.aus==='weg'?'Ins Loch gefallen. Bau um!':'Die Kugel steckt fest. Bau um!';dr();if(navigator.vibrate)navigator.vibrate(b.aus==='durch'?[40,40,40]:120);}}x.setTransform(1,0,0,1,0,0);feldM(x,this.auf,this.l,{an:this.an,t:j,st:b&&b.st,dy:b&&b.dy.map(w=>[w.i,w.position.x,w.position.y,w.angle,w.label==='wippe'?1:0])});if(b)ballM(x,b.ball.position.x,b.ball.position.y,b.ball.angle);else ballM(x,46,70,0);};f();}
       weg(){cancelAnimationFrame(this.af);clearTimeout(this.ti);}}};
   // Aufgaben, die nachweislich lösbar sind (mit tausenden Zufallsbauten geprüft)
-  root.KetteOK=[1,2,3,4,6,7,8,9,10,11,12,13,14,15,17,18,19,20,21,22,23,24,25,26,27,30,31,33,34,35,36,37,38,40,41,42,43,46,47,49,50,51,53,54,56,57,58,59,60];root.Physik={Bahn,aufgabe,zufallsBau,TEIL,Flaeche};
+  root.KetteOK=[1,2,3,4,6,7,8,9,10,11,12,13,14,15,17,18,19,20,21,22,23,24,25,26,27,30,31,33,34,35,36,37,38,40,41,42,43,46,47,49,50,51,53,54,56,57,58,59,60];root.MerkArt=Object.assign(root.MerkArt||{},{Bahn});root.Physik={Bahn,aufgabe,zufallsBau,TEIL,Flaeche};
 })(typeof window!=='undefined'?window:global);
