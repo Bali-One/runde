@@ -13,8 +13,10 @@
       reakt:function(v){if(v.l){b.appendChild(liste(v.l,true));return;}if(!v.s){b.appendChild(el('div','fr',v.f));if(v.vor){var s0=signal(v.vor);s0.style.height='400px';b.appendChild(s0);}return;}var d=el('div');b.appendChild(d);d.appendChild(signal(null));v.s.forEach(function(s){lauf.push(setTimeout(function(){d.innerHTML='';d.appendChild(signal(s));H.klack(.25);},s.ab));});},
       grim:function(v){b.appendChild(el('div','fr',tx(v.f)));if(v.b){b.appendChild(el('div','em',v.b));b.appendChild(el('div','fr',v.x));}else b.appendChild(el('div','wert','?'));},
       rang:function(v){b.appendChild(liste(v.l,true));},
+      akten:function(v){RaumBild.regalTV(b,v);},
       raum:function(v){var l=el('div','lampen');for(var i=0;i<v.n;i++)l.appendChild(el('i',i<v.nr?'an':i===v.nr&&v.d?'jetzt':''));b.appendChild(l);var w=el('div','wand'),d=v.d;b.appendChild(w);
         if(!d){w.innerHTML=v.ende==='gut'?'<svg viewBox="0 0 400 260"><rect width="400" height="260" fill="#ffe9b0"/><circle cx="200" cy="120" r="60" fill="#ffd36b"/><path d="M0 200q200-60 400 0v60H0z" fill="#6f9f5a"/><path d="M60 0h50v260H60z" fill="#8a5432"/><path d="M60 0L110 24v212L60 260z" fill="#5a3220"/></svg>':'<svg viewBox="0 0 400 260"><rect x="130" y="10" width="140" height="240" rx="6" fill="#8a5432"/><path d="M145 25h50v95h-50zM205 25h50v95h-50zM145 135h50v100h-50zM205 135h50v100h-50z" fill="#6b3f24"/><circle cx="252" cy="130" r="8" fill="#ffd36b"/><rect x="120" y="112" width="160" height="22" rx="8" fill="#3a3a44"/><rect x="180" y="104" width="40" height="44" rx="8" fill="#c9a77a"/></svg>';return;}
+        if(RaumBild.tv[d.a])RaumBild.tv[d.a](d,w,Z);
         if(d.a==='symbole')d.s.forEach(function(s){var e=el('div','sy');e.innerHTML=Z.sym(s);w.appendChild(e);});
         if(d.a==='uhr'){var t='';for(var k=1;k<13;k++){var a=k*Math.PI/6;t+='<text x="'+(200+150*Math.sin(a)).toFixed(0)+'" y="'+(212-150*Math.cos(a)).toFixed(0)+'" text-anchor="middle" font-size="34" font-weight="900" fill="#3b1018">'+k+'</text>';}w.innerHTML='<svg viewBox="0 0 400 400" style="height:100%;width:auto"><circle cx="200" cy="200" r="190" fill="#8a6a3a"/><circle cx="200" cy="200" r="176" fill="#fffaf0"/>'+t+'<circle cx="200" cy="200" r="12" fill="#7a1d32"/><text x="200" y="275" text-anchor="middle" font-size="60" fill="#7a1d32">?</text></svg>';}
         if(d.a==='draht')w.innerHTML=Z.drahtBild(d.d,860,460);
@@ -41,8 +43,8 @@
     };
     this.boden=function(d,fal){var g=el('div','bod');for(var i=0;i<36;i++){var e=el('i',(d.kaputt||[]).indexOf(i)>=0?'kap':(fal||[]).indexOf(i)>=0?'fal':(d.spur||[]).indexOf(i)>=0?'spur':'');if(i===d.pos)e.innerHTML='<svg viewBox="0 0 64 64"><path d="M22 18h20v-6a10 10 0 0 0-20 0z" fill="none" stroke="#3b1018" stroke-width="4"/><rect x="16" y="18" width="32" height="38" rx="6" fill="#3b1018"/><rect x="22" y="24" width="20" height="26" rx="4" fill="#ffd36b"/></svg>';else if(i===5)e.innerHTML=Z.sym('schluessel');g.appendChild(e);}return g;};
     this.titel=function(v,o,sieger){if(v.k==='rang'){var s=sieger||[];return[s.length?s.map(H.nm).join(' und ')+(s.length>1?' gewinnen!':' gewinnt!'):'Niemand hat Punkte','Die meisten Punkte zählen.'];}if(v.k==='fall')return[v.t,v.intro?'Lest die Geschichte. Dann schaut jeder aufs Handy.':v.u];return[tx(v.kopf||v.t),tx(v.u)];};
-    this.mal=function(v){var j=JSON.stringify(v,function(k,x){return k==='u'||k==='kopf'?undefined:x;})+(v&&v.intro?v.u:'')+(v&&v.k!=='raum'?v.kopf||'':'');if(j===alt)return;alt=j;lauf.forEach(clearTimeout);lauf=[];b.innerHTML='';b.className=v&&v.intro?'intro':'';if(v&&K[v.k])K[v.k](v);};
-    this.weg=function(){alt='';lauf.forEach(clearTimeout);lauf=[];b.innerHTML='';};
+    this.mal=function(v){var j=JSON.stringify(v,function(k,x){return k==='u'||k==='kopf'?undefined:x;})+(v&&v.intro?v.u:'')+(v&&v.k!=='raum'?v.kopf||'':'');if(j===alt)return;alt=j;lauf.forEach(clearTimeout);lauf=[];b.innerHTML='';b.className=v&&v.intro?'intro':'';document.body.dataset.raum=v&&v.ra||'';document.body.classList.toggle('wahl',!!v&&v.k==='akten');if(v&&K[v.k])K[v.k](v);};
+    this.weg=function(){alt='';document.body.dataset.raum='';document.body.classList.remove('wahl');lauf.forEach(clearTimeout);lauf=[];b.innerHTML='';};
   }
   root.BuehneTV=BuehneTV;
 })(window);
