@@ -61,7 +61,7 @@
     // Was sich jemand im Shop freigeschaltet hat, meldet das Handy
     shop(id,l){this.hab[id]=(Array.isArray(l)?l:[]).filter(a=>typeof a==='string'&&Object.prototype.hasOwnProperty.call(DING,a)&&DING[a].shop).slice(0,30);}
     beginn(j){this.seit=j;this.plan=[];this.rad=this.ff=this.nach=null;this.zul=j;this.h.leute().forEach(x=>{const c=this.konto(x.id);c.sch=0;if(c.t<START)c.t=START;});this.h.tv({e:'los'});this.alle();}
-    schluss(j,s){const mensch=i=>{const x=i&&this.wer(i);return x&&!x.bot&&x.da!==false;};const mi=Math.min(30,Math.floor((j-this.seit)/60000));this.h.leute().forEach(x=>{if(!x.bot){this.konto(x.id).t+=x.id===s.sieger?20:10;/* Punkte zum Behalten: lange Runden zählen mehr */if(!x.aus&&x.da!==false)this.h.handy(x.id,{t:'punkte',n:(x.id===s.sieger?20:10)+mi});}});if(!this.an)return;
+    schluss(j,s){this.gut={};const mensch=i=>{const x=i&&this.wer(i);return x&&!x.bot&&x.da!==false;};const mi=Math.min(30,Math.floor((j-this.seit)/60000));this.h.leute().forEach(x=>{if(!x.bot){this.konto(x.id).t+=x.id===s.sieger?20:10;/* Punkte zum Behalten: lange Runden zählen mehr */if(!x.aus&&x.da!==false){const n=(x.id===s.sieger?20:10)+mi;this.gut[x.id]=n;this.h.handy(x.id,{t:'punkte',n:n});}}});if(!this.an)return;
       if(mensch(s.sieger)&&this.h.leute().length>1)this.ff={id:s.sieger,bis:0,weg:j+90000};
       if(mensch(s.letzter)&&s.letzter!==s.sieger){this.rad={id:s.letzter,weg:j+90000};this.spaeter(3800,()=>{if(this.rad&&!this.rad.los)this.h.handy(this.rad.id,{t:'raddran'});});}this.alle();}
     feuer(id,j){if(this.darf(id)&&!(this.ff&&this.ff.bis))this.ff={id,bis:0,weg:j+90000};const f=this.ff;if(!f||f.id!==id||f.bis)return;f.bis=j+FEUER;const w=this.wer(id);this.h.tv({e:'ff',id,n:w?w.name:'',ms:FEUER});this.sag(id);}
