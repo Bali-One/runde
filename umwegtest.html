@@ -1,0 +1,11 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Umweg-Test</title><body style="font:20px/1.5 sans-serif;background:#0d4b52;color:#fff3d6;padding:24px"><h1>Umweg-Test</h1><p id="t">Hole Zugang …</p>
+<script src="lib/peerjs.min.js"></script><script src="netz.js"></script><script>
+// Schickt eine Nachricht von diesem Gerät über den Umweg-Server an sich selbst. Direkte Wege sind gesperrt
+var t=document.getElementById('t'),n=0,sag=function(x){t.textContent=x;};Netz.holIce();
+var w=setInterval(function(){if(!Netz.ice){if(++n>40){clearInterval(w);sag('Kein Zugang bekommen (Tageslimit oder Fehler). Runde läuft trotzdem.');}return;}clearInterval(w);pruef();},250);
+function pruef(){sag('Zugang da, gültig bis '+new Date(Netz.ice.bis).toLocaleTimeString('de-DE')+'. Teste die Leitung …');var k={iceServers:Netz.ice.s,iceTransportPolicy:'relay'},a=new RTCPeerConnection(k),b=new RTCPeerConnection(k),c=a.createDataChannel('x'),t0=0,ok=false,typ={};
+  [[a,b],[b,a]].forEach(function(p){p[0].onicecandidate=function(e){if(e.candidate){var m=/typ (\w+)/.exec(e.candidate.candidate);if(m)typ[m[1]]=(typ[m[1]]||0)+1;p[1].addIceCandidate(e.candidate);}};});
+  b.ondatachannel=function(e){e.channel.onmessage=function(m){e.channel.send(m.data);};};c.onopen=function(){t0=performance.now();c.send('hallo');};c.onmessage=function(){ok=true;sag('Der Umweg-Server funktioniert. Hin und zurück: '+Math.round(performance.now()-t0)+' ms. Wege: '+JSON.stringify(typ));a.close();b.close();};
+  a.createOffer().then(function(o){return a.setLocalDescription(o).then(function(){return b.setRemoteDescription(o);});}).then(function(){return b.createAnswer();}).then(function(o){return b.setLocalDescription(o).then(function(){return a.setRemoteDescription(o);});});
+  setTimeout(function(){if(!ok)sag('Zugang da, aber die Leitung kam nicht zustande. Wege: '+JSON.stringify(typ));},20000);}
+</script>
