@@ -284,7 +284,7 @@ var WACH={v:null,takt:60000,seit:Date.now(),ende:/[?&]schoner/.test(location.sea
 WACH.an();setInterval(function(){WACH.an();},5000);
 // Erster Druck hängt die Videos neu an, ein zweiter binnen einer Minute wechselt auf Einzelbilder
 var RT=0;WTV.rette=function(knopf){if(knopf)WACH.aus();var j=Date.now(),nochmal=knopf&&j-RT<60000;if(knopf)RT=j;if(nochmal)return WG.weiter();Object.keys(S).forEach(function(i){var v=S[i].querySelector('video');if(v&&V[i]){v.srcObject=null;v.srcObject=V[i];v.play().catch(function(){});}});};
-function wurfTv(e){WTV.nimm(e);Object.keys(TV).forEach(function(i){var c=TV[i];if(c.open&&(e.e!=='kopf'||!c.dataChannel||c.dataChannel.bufferedAmount<40000))try{c.send({t:'wf',m:e});}catch(x){}});}
+function wurfTv(e){WTV.nimm(e);Object.keys(TV).forEach(function(i){var c=TV[i];if(c.open&&(e.e!=='kopf'||!c.dataChannel||c.dataChannel.bufferedAmount<6000))try{c.send({t:'wf',m:e});}catch(x){}});}
 function anHandy(i,m){var c=C[i];if(c&&c.open)try{c.send(m);}catch(e){}}
 var WF=new Wurf.Ablauf({leute:function(){return G.spieler;},tv:wurfTv,handy:anHandy,chef:function(){return chef();},zustand:function(i){return WTV.zustand().split(',')[0]+(MESS[i]&&MESS[i].t?'. Dein Bild am Fernseher: '+MESS[i].t:'');},sperre:function(){return M==='wolf'&&(W2.phase==='nacht'||W2.phase==='hexe')?'Nachts wird geschlafen.':'';}});
 // Wer hat gewonnen, wer ist Letzter? Bei Teams trifft es zufällig einen davon, gemeinsame Spiele haben keinen Letzten
