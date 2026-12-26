@@ -12,7 +12,7 @@
   var P=Punkte.prototype;
   P.key=function(neu){var k=ls.g('konto');if(!k&&neu){k=Array.from(crypto.getRandomValues(new Uint8Array(24)),function(x){return('0'+x.toString(16)).slice(-2);}).join('');ls.s('konto',k);if(ls.g('konto')!==k)this.fluechtig=k;}return k||this.fluechtig||null;};
   P.ruf=function(was,d,marke){return fetch(U+'rest/v1/rpc/'+was,{method:'POST',headers:Object.assign({'Content-Type':'application/json',apikey:KEY},marke?{Authorization:'Bearer '+marke}:{}),body:JSON.stringify(d)}).then(function(a){return a.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null;}catch(e){}if(!a.ok)throw new Error(j&&j.message||'Verbindung');return j;});});};
-  P.nimm=function(s){if(!s||typeof s.punkte!=='number')return s;if(MT)s.mail=true;this.st=s;ls.s('pstand',JSON.stringify(s));this.h.hab(s.habe||[]);this.h.neu();if(this.auf_)this.mal();return s;};
+  P.nimm=function(s){if(!s||typeof s.punkte!=='number')return s;if(MT||s.leitung)s.mail=true;/* Der Betreiber darf schon, seine Adresse kennt der Maildienst */this.st=s;ls.s('pstand',JSON.stringify(s));this.h.hab(s.habe||[]);this.h.neu();if(this.auf_)this.mal();return s;};
   P.anzahl=function(){return(this.st?this.st.punkte:0)+this.offen;};
   P.habe=function(){return this.st&&this.st.habe||[];};
   P.hat=function(a){return this.habe().indexOf(a)>=0;};
