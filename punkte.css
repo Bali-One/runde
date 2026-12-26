@@ -11,3 +11,5 @@
 #karte .pcode{font-family:Nunito,sans-serif;font-weight:900;letter-spacing:.04em;font-size:29px;white-space:nowrap}.pform{display:flex;flex-direction:column;gap:12px}.pfeld{font:700 19px Nunito,sans-serif;height:54px;border-radius:14px;border:0;background:#e9e2cf;color:#0b2f33;padding:0 16px;text-align:center;width:100%}
 .pshop{background:none;color:#f1c766;font-weight:900;font-size:18px;min-height:44px;padding:0 14px}.pshop svg{width:24px;height:24px;display:inline-block;vertical-align:-6px;margin:0 7px 0 0}#wpan .wd button.zu>svg{opacity:.42}#wpan .wd button.zu i{background:#1f7f7c;color:#fff3d6}
 @media(prefers-reduced-motion:reduce){#ptoast{transition:none}}
+
+#shop .vtk em{font-style:normal;word-break:break-all;font-size:13px}#shop .vtk p{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 0;min-height:0}#shop .kn2+.kl{margin-top:12px}
