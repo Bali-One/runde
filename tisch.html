@@ -337,7 +337,7 @@ function zeitSag(t,nur){hinweis(t);clearTimeout(hinweis.t);hinweis.t=setTimeout(
 setInterval(function(){if(!gast&&peer&&!SCHLUSS)VZ.takt(Date.now());},1000);
 var LIVE='',LX=false,JA={},JS={};function chb(){var b=CH.bild();if(!b&&LX)b={k:'',s:'live',an:0};if(b)b.l=LIVE?1:0;return b;}
 function liveNeu(){var v=LIVE;if(CH.kanal){if(CH.stand==='an')LIVE=CH.kanal;}else LIVE=LX?'*':'';if(!LIVE&&!CH.kanal)JA={};if(v!==LIVE&&peer)alle();}
-function liveOhne(id,an){if(CH.kanal)CH.ende();LX=an;JA={};if(an)JA[id]=1;liveNeu();chatZeig(chb());sag({t:'chat',b:chb()});streamSag();alle();}
+/* Läuft der Stream weiter und nur der Chat ist weg, gelten die Zustimmungen weiter */function liveOhne(id,an){var ja=LIVE&&an?JA:{};LX=an;if(CH.kanal)CH.ende();JA=ja;if(an&&JA[id]===undefined)JA[id]=1;liveNeu();chatZeig(chb());sag({t:'chat',b:chb()});streamSag();alle();}
 function streamSag(i){var b=chb();(i?[i]:Object.keys(C)).forEach(function(x){var m={t:'stream',b:b?{k:b.k,s:b.s,an:b.an,l:b.l,j:JA[x]===undefined?-1:JA[x]}:null},j=JSON.stringify(m);if(!i&&JS[x]===j)return;JS[x]=j;anHandy(x,m);});}
 var tk=/[?&]twitch=([a-zA-Z0-9_]+)/.exec(location.search);var cz;function chatZeig(b){var e=$('chat'),D=Wurf.DING;$('live').className=b&&b.l?'an':'';clearTimeout(cz);if(!b||b.s!=='an'||!b.an){e.className='';return;}e.className='an';var p=e.querySelector('p'),n=G.spieler.filter(function(s){return!s.bot;})[0];if(b.w&&D[b.w[1]]){e.querySelector('b').textContent=b.w[0];p.textContent=D[b.w[1]].n+' für '+b.w[2];e.classList.add('wer');cz=setTimeout(function(){b.w=null;chatZeig(b);},4500);}else{e.querySelector('b').textContent='Werft mit!';p.textContent='Schreib in den Chat: !fisch '+(n?n.name:'Name');}}
 var ORT={},CHEF=null,WIRT0=null,WUNSCH={},chefWeg=0;
