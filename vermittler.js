@@ -30,6 +30,7 @@
   function Beide(peer){var me=this;me.p=peer;me.h={};me.weg={};me.post={};me.A=new Eigen(function(w,m){me.eigen(w,m);});me.an=false;me.zu=true;me.bAn=false;me.reserve();}
   Beide.prototype.on=function(n,f){(this.h[n]=this.h[n]||[]).push(f);return this;};
   Beide.prototype.emit=function(n,x){(this.h[n]||[]).slice().forEach(function(f){f(x);});};
+  Beide.prototype.removeAllListeners=function(){this.h={};return this;};
   // Reserve: die ursprüngliche Verbindung, deren Meldungen hier ankommen statt direkt bei PeerJS
   Beide.prototype.reserve=function(){var me=this,o={_options:me.p._options,disconnected:false,_handleMessage:function(m){if(me.B===b)me.fremd(m);},emitError:function(){},disconnect:function(){if(me.B===b)me.bWeg();},_abort:function(){if(me.B===b)me.bWeg();}},b=alt.call(o);me.B=b;return b;};
   Beide.prototype.bWeg=function(){var me=this;me.bAn=false;me.bTot=true;try{me.B.close();}catch(e){}me.B=null;if(me.zu)return;me.pruef();clearTimeout(me.bNeu);me.bNeu=setTimeout(function(){if(me.zu)return;me.reserve().start(me.id,me.tok);},15000+Math.random()*5000);};
