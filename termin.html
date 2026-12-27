@@ -4,7 +4,7 @@
 body{background:radial-gradient(ellipse at 50% 22%,#0c3a3f,#062226 58%,#031518);color:#fff3d6;min-height:100vh;margin:0}main{max-width:430px;margin:0 auto;padding:max(48px,env(safe-area-inset-top)) 20px 30px;display:flex;flex-direction:column;gap:14px;text-align:center;box-sizing:border-box;min-height:100vh;justify-content:center}
 h1{font:400 34px/1.15 'Yeseva One',serif;margin:0}p{margin:0;font-size:18px;line-height:1.4}.gr{font-size:23px;font-weight:900;color:#ffd36b}main .kn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:10px 18px;border:0;border-radius:16px;background:#e8b44a;color:#3a0b13;font:900 19px/1.2 Nunito,sans-serif;text-decoration:none;box-sizing:border-box;width:100%}main .kn.leer{background:rgba(255,250,240,.14);color:#fff3d6}#tisch{display:flex;flex-direction:column;gap:12px;margin-top:10px}#code{font:400 64px/1 'Yeseva One',serif;color:#ffd36b}small{font-size:15px;opacity:.8}
 </style></head><body><main id="m"></main>
-<script src="punkte-ruf.js?v=4fddc128"></script><script src="naechster.js?v=9ddada46"></script><script>
+<script src="punkte-ruf.js?v=4fddc128"></script><script src="naechster.js?v=f8558850"></script><script>
 (function(){var M=document.getElementById('m'),a=location.hash.slice(1).split('.'),z=/^\d{7,9}$/.test(a[0])?+a[0]:0,t=/^[0-9a-f]{24}$/.test(a[1]||'')?a[1]:'',j=Date.now(),b=z*6e4;
 if(!z||!t){M.innerHTML='<h1>Diese Einladung stimmt nicht</h1><p>Lass dir den Link noch einmal schicken.</p>';return;}
 if(j>b+10*36e5){M.innerHTML='<h1>Dieser Abend ist vorbei</h1><p>Frag euren Gastgeber nach dem nächsten Termin.</p>';return;}

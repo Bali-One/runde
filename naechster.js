@@ -1,6 +1,8 @@
 // Nächster Abend: Der Gastgeber legt am Ende den nächsten Termin fest, lädt per WhatsApp ein und trägt ihn in den Kalender ein.
 // Der Termin selbst steht nur im Link. Erst am Abend meldet das Handy des Gastgebers, welcher Tisch dazu gehört
 (function(root){
+  // WhatsApp direkt öffnen, ohne Umweg über eine Browserseite. Ist es nicht da, kommt das Teilen-Menü vom Handy
+  function whatsapp(t){var weg=false,f=function(){weg=true;};document.addEventListener('visibilitychange',f);root.addEventListener('blur',f);setTimeout(function(){document.removeEventListener('visibilitychange',f);root.removeEventListener('blur',f);if(weg||document.hidden)return;if(navigator.share)navigator.share({text:t}).catch(function(){});else root.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');},1500);location.href='whatsapp://send?text='+encodeURIComponent(t);}
   var TERMIN='https://puiminvcplnfqfvrcqqt.supabase.co/functions/v1/termin',TAG=864e5;
   function lies(){try{var l=JSON.parse(localStorage.getItem('mm_treffen')||'[]');return Array.isArray(l)?l.filter(function(x){return x&&/^[0-9a-f]{48}$/.test(x.s)&&/^[0-9a-f]{24}$/.test(x.t)&&x.z*6e4>Date.now()-TAG;}):[];}catch(e){return[];}}
   function merk(l){try{localStorage.setItem('mm_treffen',JSON.stringify(l.slice(-5)));}catch(e){}}
@@ -20,7 +22,7 @@
         function zeig(){var z=wann();tx.textContent=z?tagText(z):'Bitte einen Termin wählen, der noch kommt.';b[0].disabled=b[1].disabled=!z;[].forEach.call(ch.children,function(k){k.className=k.dataset.d===dt.value?'an':'';});}
         function fest(){var z=wann();if(!z)return 0;merk(lies().filter(function(x){return x.t!==a.t;}).concat([{s:a.s,t:a.t,z:z}]));return z;}
         dt.oninput=ti.oninput=dt.onchange=ti.onchange=zeig;zeig();
-        b[0].onclick=function(){var z=fest();if(z)root.open('https://wa.me/?text='+encodeURIComponent('Nächster Runde-Abend: '+tagText(z)+'. Hier in den Kalender eintragen, und am Abend geht es über denselben Link an den Tisch:\n'+N.link(z,a.t)),'_blank');};
+        b[0].onclick=function(){var z=fest();if(z)whatsapp('Nächster Runde-Abend: '+tagText(z)+'. Hier in den Kalender eintragen, und am Abend geht es über denselben Link an den Tisch:\n'+N.link(z,a.t));};
         b[1].onclick=function(){var z=fest();if(z)root.open(N.kalender(z,a.t),'_blank');};});},
     // Am Abend selbst: Tisch zur Einladung melden, solange der Gastgeber dran sitzt
     melde:function(code,ort,ruf){if(!/^\d{3}$/.test(code))return;var j=Date.now();lies().forEach(function(x){var a=x.z*6e4;if(j>a-3*36e5&&j<a+8*36e5)ruf('runde_treffen_an',{s:x.s,c:code,o:/^[A-Za-z0-9]{0,8}$/.test(ort)?ort:''}).catch(function(){});});}};
