@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Vermittlung prüfen</title><body style="font:18px sans-serif;background:#06282f;color:#fff3d6;padding:20px"><h1>Vermittlung prüfen</h1><pre id="p" style="white-space:pre-wrap">läuft …</pre>
+<script src="lib/peerjs.min.js"></script><script src="netz.js"></script><script src="vermittler.js"></script><script>
+var P=document.getElementById('p'),t0=Date.now(),z=function(t){P.textContent+='\n'+((Date.now()-t0)/1000).toFixed(1)+' s  '+t;};
+var ia=Netz.lang(),a=new Peer(ia,Netz.opt),b;a.on('error',function(e){z('A: '+e.type);});
+a.on('open',function(){z('Tisch bereit');setTimeout(function(){z('Eigener Weg: '+(Vermittler.stand()[0].eigen?'ja':'nein')+', Reserve: '+(Vermittler.stand()[0].reserve?'ja':'nein'));b=new Peer(Netz.lang(),Netz.opt);b.on('error',function(e){z('B: '+e.type);});b.on('open',function(){z('Handy bereit');setTimeout(function(){var c=b.connect(ia,{reliable:true});c.on('open',function(){z('Verbunden über '+(Vermittler.stand()[1].wege[ia]==='A'?'eigenen Weg':'Reserve'));c.send('hallo');});},2500);});},3000);});
+a.on('connection',function(c){c.on('data',function(d){z('Nachricht angekommen: '+d);var f=b.connect('gibtesnicht-'+Netz.lang());b.on('error',function(){z('Fertig');});});});
+</script></body></html>

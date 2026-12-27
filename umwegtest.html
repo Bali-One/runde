@@ -1,5 +1,5 @@
 <!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Umweg-Test</title><body style="font:20px/1.5 sans-serif;background:#0d4b52;color:#fff3d6;padding:24px"><h1>Umweg-Test</h1><p id="t">Hole Zugang …</p>
-<script src="lib/peerjs.min.js?v=71b71452"></script><script src="netz.js?v=9c99e81c"></script><script>
+<script src="lib/peerjs.min.js?v=71b71452"></script><script src="netz.js?v=9c99e81c"></script><script src="vermittler.js?v=98e574c3"></script><script>
 // Schickt eine Nachricht von diesem Gerät über den Umweg-Server an sich selbst. Direkte Wege sind gesperrt
 var t=document.getElementById('t'),n=0,sag=function(x){t.textContent=x;};Netz.holIce();
 var w=setInterval(function(){if(!Netz.ice){if(++n>40){clearInterval(w);sag('Kein Zugang bekommen (Tageslimit oder Fehler). Runde läuft trotzdem.');}return;}clearInterval(w);pruef();},250);
