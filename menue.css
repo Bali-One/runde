@@ -9,3 +9,5 @@
 @media(max-width:330px){#ton #twer{display:none}#ton #tgr button{min-width:32px;padding:0 4px}#ton svg{width:21px;height:21px}}
 @media(max-width:400px){.livh.an+#twer{visibility:hidden}}
 @media(max-width:360px){#twer{visibility:hidden}}
+
+#karte .idf{height:auto;min-height:150px;padding:14px 16px;text-align:left;font-size:17px;line-height:1.4;resize:none;-webkit-user-select:text;user-select:text}#karte .idh{font-size:14px;line-height:1.35}#idee{margin-top:18px;font-size:16px}

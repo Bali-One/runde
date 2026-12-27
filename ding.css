@@ -1,0 +1,9 @@
+/* Das falsche Ding */
+.m-ding{--a:#6a5a8c;--b:#33284f;--c:#150f24}body.ding #dorf{background:radial-gradient(ellipse at 50% 30%,#6a5a8c,#33284f 55%,#150f24)}
+.drm{position:absolute;left:30px;right:30px;top:290px;width:calc(100% - 60px);height:calc(100% - 320px)}.drm.nacht{filter:brightness(.1)}
+.dl{position:absolute;left:0;right:0;top:590px;text-align:center}.dl b{display:block;font:400 100px/1.1 'Yeseva One',serif;color:#ffd36b}.dl span{font-size:36px;font-weight:800}
+.dx{fill:none;stroke:#d8503e;stroke-width:15;stroke-linecap:round}.dg.nix{opacity:.4}.dk{fill:none;stroke:#ffd36b;stroke-width:11;transform-box:fill-box;transform-origin:50% 50%;animation:dk .7s cubic-bezier(.2,1.6,.4,1) both}@keyframes dk{from{transform:scale(3);opacity:0}}
+.zapp{transform-box:fill-box;transform-origin:50% 100%;animation:zapp .75s ease-in-out}@keyframes zapp{0%,100%{transform:none}20%{transform:rotate(-6deg)}45%{transform:rotate(5deg)}70%{transform:rotate(-3deg)}}
+.dh{width:100%;display:block;border-radius:14px;touch-action:manipulation}.dt{display:block;height:0}.mfe .dq{font-size:23px}.m-ding .mfe{gap:9px}
+.dp rect{fill:rgba(255,211,107,.32);stroke:#8a5a00;stroke-width:6;stroke-dasharray:14 10}.dp path{stroke:#5a3a00;stroke-width:12;stroke-linecap:round}
+.dwa{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.dwa button{background:rgba(255,250,240,.9);color:#2a2140;border-radius:15px;padding:6px 4px 9px;font-size:13.5px;line-height:1.15;overflow-wrap:anywhere}.dwa svg{width:100%;height:74px;display:block}.dgr svg{display:block;margin:0 auto;width:170px;height:200px;background:rgba(255,250,240,.9);border-radius:24px;padding:14px}
