@@ -24,10 +24,10 @@
   P.rat=function(){var st=this.o.st(),da=(st&&st.spieler||[]).filter(function(s){return!s.bot;}).map(function(s){return s.name.toLowerCase();}),b=null,bw=0;(this.l||[]).forEach(function(g){var n=g.leute.filter(function(x){return da.indexOf(String(x).toLowerCase())>=0;}).length,w=n/Math.max(da.length,1)+n/Math.max(g.leute.length,1);if(n>1&&w>bw){b=g;bw=w;}});return b;};
   P.karte=function(){var me=this,e=me.el,st=me.o.st();if(!e)return;var an=!!(st&&st.t==='stand'&&me.o.chef()&&!(st.ich&&st.ich.wartet));if(an&&me.l===null&&!me.laed){me.laed=1;me.lade().catch(function(){me.l=null;}).then(function(){setTimeout(function(){me.laed=0;},15000);});}
     if(!an||me.l===null||me.ohne&&!me.jetzt){e.innerHTML='';me.alt='';return;}var r=me.jetzt?null:me.rat(),k=JSON.stringify([me.jetzt,r&&r.id]);if(k===me.alt&&e.firstChild)return;me.alt=k;
-    e.innerHTML='<button class="grk"><span><small></small><b></b></span><i></i></button>'+(r?'<button class="ga">Andere</button>':'');var b=e.firstChild,s=function(q,t){b.querySelector(q).textContent=t;};
-    if(me.jetzt){s('small','Heute spielt');s('b',me.jetzt.name);s('i','Ändern');b.onclick=function(){me.waehle();};}
+    e.className=r?'rat':'';e.innerHTML='<button class="grk"><span><small></small><b></b></span><i></i></button>'+(r?'<button class="ga">Andere</button>':'');var b=e.firstChild,s=function(q,t){b.querySelector(q).textContent=t;};
+    if(me.jetzt){s('small','Heute spielt');s('b',me.jetzt.name);s('i','');b.onclick=function(){me.waehle();};}
     else if(r){s('small','Spielt heute diese Gruppe?');s('b',r.name);s('i','Ja');b.onclick=function(){me.setz(r);};e.lastChild.onclick=function(){me.waehle();};}
-    else{s('small','Rangliste, freiwillig');s('b','Wer spielt heute?');s('i','Wählen');b.onclick=function(){me.waehle();};}};
+    else{s('small','Wer spielt heute?');s('b','Auswählen');s('i','');b.onclick=function(){me.waehle();};}};
   P.fehler=function(e){this.o.blatt('Das hat nicht geklappt',/zu viele/.test(e&&e.message)?'Mehr als zwölf Gruppen gehen nicht. Lösche erst eine, die ihr nicht mehr braucht.':'Gerade keine Verbindung. Versuch es gleich noch einmal.',[['Alles klar',null]]);};
   P.waehle=function(zur){var me=this;(me.l?Promise.resolve(me.l):me.lade()).then(function(l){me.o.menue('Wer spielt heute?',[l.map(function(g){var j=me.jetzt&&me.jetzt.id===g.id;return[j?'haken':'leute',g.name,function(){me.setz(g);},{k:j?'Spielt gerade':g.leute.length?und(g.leute.slice(0,5)):'Noch niemand dabei'}];}),
       [['plus','Neue Gruppe',function(){me.neu();},{u:1}],['zu','Ohne Rangliste spielen',function(){me.ohne=true;me.o.send({t:'gruppe',g:null});me.jetzt=null;me.karte();}]]],typeof zur==='function'?zur:null);}).catch(function(e){me.fehler(e);});};
