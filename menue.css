@@ -11,3 +11,5 @@
 @media(max-width:360px){#twer{visibility:hidden}}
 
 #karte .idf{height:auto;min-height:150px;padding:14px 16px;text-align:left;font-size:17px;line-height:1.4;resize:none;-webkit-user-select:text;user-select:text}#karte .idh{font-size:14px;line-height:1.35}#idee{margin-top:18px;font-size:16px}
+/* Nächster Abend */
+.nab{display:flex;flex-direction:column;gap:12px}.nch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nch button{min-height:46px;border-radius:14px;background:rgba(11,47,51,.08);color:#0b2f33;font-size:15px;font-weight:900;padding:0 2px}.nch .an{background:#1f7f7c;color:#fff}.nfe{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:8px}.nfe .pfeld{width:100%;box-sizing:border-box;font-size:17px;padding:0 10px;text-align:center;min-width:0}#karte .ntx{font-weight:900;font-size:18px}#karte .kn:disabled{opacity:.4}
